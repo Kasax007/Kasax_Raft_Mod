@@ -1,0 +1,14 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "net.kasax.raft.compat.betterend.mixin",
+  "plugin": "net.kasax.raft.compat.betterend.BetterEndCompatPlugin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "EndTreeHelperMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
