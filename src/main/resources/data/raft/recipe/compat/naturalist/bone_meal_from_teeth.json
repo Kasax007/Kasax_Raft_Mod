@@ -1,0 +1,21 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "naturalist"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "bonemeal",
+  "ingredients": [
+    "naturalist:tooth",
+    "naturalist:tooth"
+  ],
+  "result": {
+    "id": "minecraft:bone_meal",
+    "count": 4
+  }
+}
