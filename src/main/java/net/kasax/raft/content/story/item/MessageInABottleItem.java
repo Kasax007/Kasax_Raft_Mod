@@ -53,7 +53,11 @@ public class MessageInABottleItem extends Item {
             }
             server.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0F, 1.0F);
             stack.consume(1, player);
-            StoryUtil.give(player, new ItemStack(Items.GLASS_BOTTLE));
+            ItemStack bottle = new ItemStack(Items.GLASS_BOTTLE);
+            // The last message turns into the empty bottle in the hand, like a drunk potion. Given to the inventory, the
+            // bottle could land in the slot the message just left, and the game empties that slot after the use.
+            if (stack.isEmpty()) return InteractionResult.SUCCESS.heldItemTransformedTo(bottle);
+            StoryUtil.give(player, bottle);
         }
         return InteractionResult.SUCCESS;
     }

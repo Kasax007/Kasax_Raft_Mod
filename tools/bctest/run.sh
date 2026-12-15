@@ -5,8 +5,9 @@ SCRIPT=$(readlink -f "$1"); OUT=$(readlink -f "$2")
 [ -f "$SCRIPT" ] || { echo "no script $1"; exit 1; }
 mkdir -p "$OUT"
 cd "$(dirname "$0")/../.." || exit 1
-LOCK=${BC_LOCK:-/tmp/claude-0/-home-user/4ca9508b-4f8c-5a8e-91dc-6059d6cc887c/scratchpad/ref/build.lock}
-export JAVA_HOME=/opt/jdk25/jdk-25.0.5+8
+LOCK=${BC_LOCK:-${SP:-/tmp}/ref/build.lock}
+[ -n "$JAVA_HOME" ] && [ -x "$JAVA_HOME/bin/java" ] && "$JAVA_HOME/bin/java" -version 2>&1 | grep -q '"25' || JAVA_HOME=$(ls -d /opt/jdk25/jdk-25* | head -1)
+export JAVA_HOME
 flock "$LOCK" sh -c "
   Xvfb :97 -screen 0 1920x1080x24 >/dev/null 2>&1 &
   XPID=\$!

@@ -1,0 +1,53 @@
+# Message in a Bottle in survival: the letter and the empty bottle must arrive, also from the last bottle of a stack.
+# Up to 3.4.11 the empty bottle of the last message went into the slot the message had just left, and the game emptied
+# that slot after the use (the same bug as Quest Icons' loot crates, report of 15.12.2026).
+world
+cmd gamemode survival @p
+cmd effect give @p minecraft:resistance infinite 4 true
+cmd scoreboard objectives add bottles dummy
+cmd scoreboard objectives add letters dummy
+pcmd tp @s ~ ~ ~ 0 -90
+wait 20
+
+log case 1: one bottle, empty inventory
+cmd clear @p
+cmd item replace entity @p hotbar.0 with raft:message_in_a_bottle
+slot 1
+wait 10
+use
+wait 20
+check one bottle: the letter arrives | execute if items entity @p container.* minecraft:written_book
+check one bottle: the empty bottle arrives | execute if items entity @p container.* minecraft:glass_bottle
+check one bottle: the empty bottle is in the hand | execute if items entity @p weapon.mainhand minecraft:glass_bottle
+check one bottle: nothing on the ground | execute unless entity @e[type=item,distance=..8]
+shot bottle_one
+
+log case 2: tools in front of the bottle
+cmd clear @p
+cmd item replace entity @p hotbar.0 with minecraft:iron_pickaxe
+cmd item replace entity @p hotbar.1 with minecraft:bread 8
+cmd item replace entity @p hotbar.2 with raft:message_in_a_bottle
+slot 3
+wait 10
+use
+wait 20
+check behind tools: the letter arrives | execute if items entity @p container.* minecraft:written_book
+check behind tools: the empty bottle arrives | execute if items entity @p container.* minecraft:glass_bottle
+
+log case 3: a stack of two
+cmd clear @p
+cmd item replace entity @p hotbar.0 with raft:message_in_a_bottle 2
+slot 1
+wait 10
+use
+wait 20
+check stack of two, first: one message is left in the hand | execute if items entity @p weapon.mainhand raft:message_in_a_bottle
+check stack of two, first: the empty bottle arrives | execute if items entity @p container.* minecraft:glass_bottle
+use
+wait 20
+pcmd execute store result score @s bottles if items entity @s container.* minecraft:glass_bottle
+pcmd execute store result score @s letters if items entity @s container.* minecraft:written_book
+check stack of two, second: two empty bottles | execute if score @p bottles matches 2
+check stack of two, second: two letters | execute if score @p letters matches 2
+check stack of two, second: no message left | execute unless items entity @p container.* raft:message_in_a_bottle
+checks
