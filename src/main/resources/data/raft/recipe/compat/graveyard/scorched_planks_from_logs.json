@@ -1,0 +1,20 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "graveyard"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    "#graveyard:scorched_logs"
+  ],
+  "result": {
+    "id": "graveyard:scorched_planks",
+    "count": 4
+  }
+}

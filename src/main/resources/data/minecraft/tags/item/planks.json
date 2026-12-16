@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "graveyard:charred_planks",
+      "required": false
+    },
+    {
+      "id": "graveyard:scorched_planks",
+      "required": false
+    }
+  ]
+}
