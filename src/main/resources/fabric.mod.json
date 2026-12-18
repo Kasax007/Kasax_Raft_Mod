@@ -45,9 +45,7 @@
 		"raft-audio.mixins.json",
 		"raft-cozy.mixins.json",
 		"raft-food.mixins.json",
-		"raft-gear.mixins.json",
-		"raft-compat.mixins.json",
-		"raft-compat-market.mixins.json"
+		"raft-gear.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.19.5",
