@@ -3,6 +3,7 @@ package net.kasax.raft.content.food.block;
 import net.kasax.raft.Raft;
 import net.kasax.raft.content.food.FoodContent;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleTypes;
@@ -21,6 +22,7 @@ import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -85,6 +87,11 @@ public class CookingPotBlockEntity extends BlockEntity {
             pot.progress = 0;
             pot.dish = new ItemStack(recipe.result().get());
             pot.servings = recipe.servings();
+            // an ingredient that came in a bowl (Farmer's Delight's cooked rice) leaves it behind
+            for (ItemStack s : pot.ingredients) {
+                ItemStackTemplate rest = s.isEmpty() ? null : s.getItem().getCraftingRemainder();
+                if (rest != null) Block.popResourceFromFace(level, pos, Direction.UP, rest.create());
+            }
             pot.ingredients.replaceAll(s -> ItemStack.EMPTY);
             level.playSound(null, pos, FoodContent.COOKING_POT_DONE, SoundSource.BLOCKS, 1.0F, 1.0F);
             level.playSound(null, pos, SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, SoundSource.BLOCKS, 0.8F, 0.9F);

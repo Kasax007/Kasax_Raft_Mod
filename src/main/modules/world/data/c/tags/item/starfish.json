@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#c:starfish/orange",
+    "#c:starfish/purple",
+    "#c:starfish/red",
+    "#c:starfish/blue",
+    {
+      "id": "rocks:starfish",
+      "required": false
+    }
+  ]
+}

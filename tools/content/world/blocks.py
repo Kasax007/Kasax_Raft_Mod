@@ -4,9 +4,15 @@ blockstates, item definitions, loot tables, recipes, tags and lang. The Java sid
 from collections import OrderedDict
 
 from bclib import assets, extrude, tex
+from content.cozy.recipes import Book
 from content.world import art as A
 
 M = 'world'
+
+
+# starfish colours: our own, and those only other mods have (Naturalist blue, This Rocks pink), used for the glowing ones
+STARFISH = {'orange': '#f08a2a', 'purple': '#9a4ad8', 'red': '#d8283a'}
+STARFISH_FOREIGN = {'blue': '#3f8cf0', 'pink': '#f07ab0'}
 
 
 def R(x):
@@ -317,15 +323,20 @@ def sea_life():
     assets.block_item(M, 'giant_clam', 'block/giant_clam_open_pearl')
     drop_self('giant_clam')
 
-    # starfish: flat on the floor, wall or ceiling (button-style rotations)
-    for colour, base in (('orange', '#f08a2a'), ('purple', '#9a4ad8'), ('red', '#d8283a')):
-        b = f'starfish_{colour}'
-        save(A.starfish(base), f'block/{b}')
+    # starfish: flat on the floor, wall or ceiling (button-style rotations); the glowing ones are drawn at full
+    # brightness (light_emission) and also come in blue and pink, for the starfish of other mods
+    starfish = [(f'starfish_{colour}', A.starfish(base), False) for colour, base in STARFISH.items()]
+    starfish += [(f'glowing_starfish_{colour}', A.glowing_starfish(base), True)
+                 for colour, base in {**STARFISH, **STARFISH_FOREIGN}.items()]
+    for b, texture, glows in starfish:
+        save(texture, f'block/{b}')
+        star = el((0, 0, 0), (16, 0.5, 16), OrderedDict([
+            ('up', face('#star', (0, 0, 16, 16))),
+            ('down', face('#star', (0, 16, 16, 0), cullface='down'))]))
+        if glows:
+            star['light_emission'] = 15
         model(b, OrderedDict(parent='minecraft:block/block', ambientocclusion=False,
-                             textures={'star': R(f'block/{b}'), 'particle': R(f'block/{b}')},
-                             elements=[el((0, 0, 0), (16, 0.5, 16), OrderedDict([
-                                 ('up', face('#star', (0, 0, 16, 16))),
-                                 ('down', face('#star', (0, 16, 16, 0), cullface='down'))]))]))
+                             textures={'star': R(f'block/{b}'), 'particle': R(f'block/{b}')}, elements=[star]))
         v = OrderedDict()
         rots = {('floor', 'north'): {}, ('floor', 'east'): {'y': 90}, ('floor', 'south'): {'y': 180},
                 ('floor', 'west'): {'y': 270},
@@ -340,6 +351,8 @@ def sea_life():
         assets.blockstate(M, b, v)
         assets.flat_item(M, b, f'block/{b}')
         drop_self(b)
+        if glows:
+            NAMES[f'block.raft.{b}'] = f"Glowing {b.rsplit('_', 1)[1].title()} Starfish"
 
     # sea urchin: spiny ball (core + crossed spine planes)
     core, spines = A.sea_urchin()
@@ -462,9 +475,60 @@ NAMES = {
     'tooltip.raft.giant_clam': 'Opens and closes under water. Some hide a pearl.',
     'tooltip.raft.giant_clam.2': 'Use an open clam to take its pearl. A new one grows in time.',
     'tooltip.raft.sea_urchin': 'Prickly! It hurts to touch.',
+    'tooltip.raft.glowing_starfish': 'A soft light for floors, walls and ceilings, also under water.',
+    'tag.item.c.starfish': 'Starfish', 'tag.item.raft.glowing_starfish': 'Glowing Starfish',
+    'tag.item.raft.glow_materials': 'Glow Ink, Glow Jelly or Glow Goop',
     'tooltip.raft.pearl': 'A shiny pearl from a giant clam.',
     'tooltip.raft.urchin_spine': 'Sharp and light. Good for hooks and harpoon tips.',
 }
+
+
+def optional(item):
+    """Tag entry of another mod's item: ignored when that mod is not installed."""
+    return {'id': item, 'required': False}
+
+
+def starfish_uses():
+    """What starfish are good for: dye, a light, Water Breathing. Everything goes by the common tag c:starfish (one tag
+    per colour below it), so the starfish of Naturalist and This Rocks work like ours. The colours only other mods
+    have (blue, and the variants of This Rocks' starfish) are in content/compat."""
+    foreign = {'orange': ['naturalist:orange_starfish'], 'purple': ['naturalist:purple_starfish'],
+               'red': ['naturalist:red_starfish'], 'blue': ['naturalist:blue_starfish']}
+    for colour, items in foreign.items():
+        own = [f'starfish_{colour}'] if colour in STARFISH else []
+        assets.tag(M, 'item', f'c:starfish/{colour}', own + [optional(i) for i in items])
+        NAMES[f'tag.item.c.starfish.{colour}'] = f'{colour.title()} Starfish'
+    assets.tag(M, 'item', 'c:starfish', [f'#c:starfish/{c}' for c in foreign] + [optional('rocks:starfish')])
+    glowing = [f'glowing_starfish_{c}' for c in {**STARFISH, **STARFISH_FOREIGN}]
+    assets.tag(M, 'item', 'raft:glowing_starfish', glowing)
+    assets.tag(M, 'item', 'raft:glow_materials', ['minecraft:glow_ink_sac', 'raft:glow_jelly',
+                                                  optional('naturalist:glow_goop')])
+
+    b = Book(M, {k.split('.')[2] for k in NAMES if k.startswith(('block.raft.', 'item.raft.'))})
+    for colour in STARFISH:
+        star, dye = f'#c:starfish/{colour}', f'minecraft:{colour}_dye'
+        b.shapeless(f'{colour}_dye_from_starfish', [star], dye, group=f'{colour}_dye')
+        name = f'{colour}_dye_from_smelting_starfish'
+        assets.recipe_cooking(M, name, star, dye, xp=0.1, time=200, kind='smelting', category='misc')
+        b.unlocks.append((name, [star]))
+        name = f'glowing_starfish_{colour}'
+        b.shapeless(name, [star, '#raft:glow_materials'], name, category='building', group='glowing_starfish')
+        b.unlocks[-1] = (name, [star])
+    # any glowing starfish takes on the colour of a dye: this is how blue and pink are made without other mods
+    for g in glowing:
+        colour, others = g.rsplit('_', 1)[1], [f'raft:{x}' for x in glowing if x != g]
+        b.shapeless(f'{g}_from_dye', [others, f'minecraft:{colour}_dye'], g, category='building', group='glowing_starfish')
+        b.unlocks[-1] = (f'{g}_from_dye', ['#raft:glowing_starfish'])
+    b.finish('misc')
+
+    # like a pufferfish: awkward potion -> Potion of Water Breathing (plain, splash and lingering)
+    for potion in ('potion', 'splash_potion', 'lingering_potion'):
+        assets.write_json(M, f'data/raft/recipe/brewing/{potion}_awkward_starfish.json', OrderedDict([
+            ('type', 'minecraft:brewing'),
+            ('input', {'item': f'minecraft:{potion}', 'potion_contents': {'potions': 'minecraft:awkward'}}),
+            ('output', {'components': {'minecraft:potion_contents': {'potion': 'minecraft:water_breathing'}},
+                        'id': f'minecraft:{potion}'}),
+            ('reagent', {'item': '#c:starfish'})]))
 
 
 def write(module):
@@ -472,4 +536,5 @@ def write(module):
     ground()
     island_plants()
     sea_life()
+    starfish_uses()
     assets.lang(M, NAMES)

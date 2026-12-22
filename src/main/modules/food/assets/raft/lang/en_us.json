@@ -1,7 +1,7 @@
 {
-  "almanac.raft.kitchen.dishes.text": "Hunger in drumsticks; a full bar is 10.\n* Banana 2, Cooked Rice 2, Sea Grapes 1 (quick)\n* Baked Sweet Potato 3\n* Sushi Roll 1.5, quick: 3 from cooked rice, raw fish and dried kelp\n* Banana Bread 3.5: 2 bananas, 3 wheat, sugar\n* Fruit Salad 4 and Regeneration: banana, pineapple, melon slice, bowl\n* Chili Crab 4.5 and 90 s Fire Resistance: cooked crab claw, chili, bowl\n* Island Curry 5 and Regeneration\n* Seafood Chowder 5 and 60 s Water Breathing\n* Sweet Potato Soup 4\n* Coconut Ice Cream 3: coconut, snowball, sugar, bowl\n* Tropical Smoothie 3 and 60 s Haste: banana, pineapple, sugar, fresh water",
+  "almanac.raft.kitchen.dishes.text": "Hunger in drumsticks; a full bar is 10.\n* Banana 2, Cooked Rice 2, Sea Grapes 1 (quick)\n* Baked Sweet Potato 3\n* Sushi Roll 1.5, quick: 3 from cooked rice, raw fish and dried kelp\n* Banana Bread 3.5: 2 bananas, 3 wheat, sugar\n* Fruit Salad 4 and Regeneration: banana, pineapple, melon slice, bowl\n* Chili Crab 4.5 and 90 s Fire Resistance: cooked crab claw, chili, bowl\n* Island Curry 5 and Regeneration\n* Seafood Chowder 5 and 60 s Water Breathing\n* Sweet Potato Soup 4\n* Starfish Stew 4 and 5 minutes of Luck II, for fishing\n* Coconut Ice Cream 3: coconut, snowball, sugar, bowl\n* Tropical Smoothie 3 and 60 s Haste: banana, pineapple, sugar, fresh water",
   "almanac.raft.kitchen.dishes.title": "Dishes and Treats",
-  "almanac.raft.kitchen.pot.text": "# The Cooking Pot\nSet it on a campfire, fire, brazier, simple grill, magma block or lava. Right-click it with up to 4 ingredients. It only takes what fits a dish, and the action bar tells you what is still missing.\nWhen the ingredients make a dish it cooks in 10 seconds: the water turns the colour of the dish, and a chime rings when it is done. Serve it with bowls.\nChanged your mind? Sneak-click the pot with an empty hand and you get every ingredient back.\n* Island Curry, 3 bowls: cooked rice, chili pepper, sweet potato, coconut\n* Seafood Chowder, 3 bowls: a fish, crab claw or eel fillet, sweet potato, kelp, sea grapes\n* Sweet Potato Soup, 2 bowls: 2 sweet potatoes, chili pepper\n---\n# The Fish Trap\nPut it in water with open water around it. Every 1 to 2 minutes it catches cod, salmon, tropical fish, crab claws, shells, kelp or sea grapes, now and then a pufferfish or a nautilus shell.\nFish Bait or a Golden Lure inside makes it twice as fast; it uses one per catch. Hoppers can empty it.",
+  "almanac.raft.kitchen.pot.text": "# The Cooking Pot\nSet it on a campfire, fire, brazier, simple grill, magma block or lava. Right-click it with up to 4 ingredients. It only takes what fits a dish, and the action bar tells you what is still missing.\nWhen the ingredients make a dish it cooks in 10 seconds: the water turns the colour of the dish, and a chime rings when it is done. Serve it with bowls.\nChanged your mind? Sneak-click the pot with an empty hand and you get every ingredient back.\n* Island Curry, 3 bowls: cooked rice, chili pepper, sweet potato, coconut\n* Seafood Chowder, 3 bowls: a fish, crab claw or eel fillet, sweet potato, kelp, sea grapes\n* Sweet Potato Soup, 2 bowls: 2 sweet potatoes, chili pepper\n* Starfish Stew, 3 bowls: a starfish, coconut, chili pepper, kelp\n---\n# The Fish Trap\nPut it in water with open water around it. Every 1 to 2 minutes it catches cod, salmon, tropical fish, crab claws, shells, kelp or sea grapes, now and then a pufferfish or a nautilus shell.\nFish Bait or a Golden Lure inside makes it twice as fast; it uses one per catch. Hoppers can empty it.",
   "almanac.raft.kitchen.pot.title": "Cooking Pot and Fish Trap",
   "almanac.raft.kitchen.text": "# Island crops\nPlant them on farmland or a crop plot. They have four stages and grow about as fast as wheat.\n* Sweet Potato: plant the potato itself; bake it for a filling meal.\n* Chili Pepper: from chili seeds. A raw chili gives 10 seconds of Fire Resistance; one chili makes 2 seeds.\n* Banana Plant: from a banana shoot; you get bananas and the shoot back.\n* Rice: plant rice and cook it into Cooked Rice.\n* Sea Grapes: plant them on sand or gravel under water. When ripe, right-click to pick 2 or 3 bunches; they grow back.\n---\n# Finding seeds\nWild sweet potatoes, chilis, bananas and rice grow on the Palm, Jungle, Mangrove and Volcanic Isles. Break them for food and seeds.\nSea grapes grow in the Coral Shallows and the Glowing Lagoon.\nSeeds also float by in flotsam barrels, hide in supply barrels and island chests, and in overworld shipwrecks.",
   "almanac.raft.kitchen.title": "Island Kitchen",
@@ -31,6 +31,7 @@
   "item.raft.rice": "Rice",
   "item.raft.sea_grapes": "Sea Grapes",
   "item.raft.seafood_chowder": "Seafood Chowder",
+  "item.raft.starfish_stew": "Starfish Stew",
   "item.raft.sushi_roll": "Sushi Roll",
   "item.raft.sweet_potato": "Sweet Potato",
   "item.raft.sweet_potato_soup": "Sweet Potato Soup",
@@ -64,9 +65,13 @@
   "message.raft.pot.ready": "%s is ready: use a bowl to serve it (%s left)",
   "message.raft.pot.recipe": "Cooking %s - keep it on the fire",
   "message.raft.pot.seafood": "a fish, crab claw or eel fillet",
+  "message.raft.pot.starfish": "a starfish",
   "message.raft.pot.taken": "You took the ingredients back",
   "message.raft.pot.unknown": "No dish with %s: sneak-use with an empty hand to take them back",
   "subtitles.raft.cooking_pot.done": "Cooking Pot: dish ready",
+  "tag.item.c.crops.coconut": "Coconuts",
+  "tag.item.c.crops.rice": "Rice",
+  "tag.item.c.foods.cooked_rice": "Cooked Rice",
   "tooltip.raft.chili_pepper": "Hot! Fire Resistance for a moment",
   "tooltip.raft.cooking_pot": "Put up to 4 ingredients in, over a fire",
   "tooltip.raft.cooking_pot.1": "Serve the dish with bowls",
@@ -75,5 +80,6 @@
   "tooltip.raft.fish_trap.1": "Bait inside makes it twice as fast",
   "tooltip.raft.plant_farmland": "Plant on farmland or a crop plot",
   "tooltip.raft.sea_grapes": "Plant on sand or gravel under water",
+  "tooltip.raft.starfish_stew": "Luck II for 5 minutes: more treasure and less junk when you fish",
   "tooltip.raft.wild_plant": "Break it for food and seeds"
 }

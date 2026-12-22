@@ -122,7 +122,9 @@ public final class BcTabOrder {
                 "hibiscus bird_of_paradise plumeria beach_morning_glory tropical_orchid spider_lily heliconia",
                 // under water
                 "glow_kelp sea_anemone_red sea_anemone_purple sea_anemone_glow tube_worms giant_clam starfish_orange"
-                        + " starfish_purple starfish_red sea_urchin urchin_spine barnacles",
+                        + " starfish_purple starfish_red glowing_starfish_orange glowing_starfish_purple"
+                        + " glowing_starfish_red glowing_starfish_blue glowing_starfish_pink sea_urchin urchin_spine"
+                        + " barnacles",
                 // finds
                 "seashell pearl sea_glass_shard");
         tab(BcTabs.Tab.KITCHEN,
@@ -137,7 +139,7 @@ public final class BcTabOrder {
                 // treats and drinks
                 "fruit_salad coconut_ice_cream tropical_smoothie pina_colada",
                 // dishes from the pot and the bowl
-                "chili_crab sweet_potato_soup island_curry seafood_chowder");
+                "chili_crab sweet_potato_soup island_curry seafood_chowder starfish_stew");
         tab(BcTabs.Tab.GEAR,
                 // weapons
                 "shark_tooth_spear machete boomerang",

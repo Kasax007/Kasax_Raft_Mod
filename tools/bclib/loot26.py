@@ -11,6 +11,8 @@ import os
 
 
 def _cond(c):
+    if not isinstance(c, dict):
+        return c                       # a reference to a predicate file, e.g. "minecraft:tool/can_shear"
     c = dict(c)
     if 'condition' in c and isinstance(c['condition'], str):
         c['type'] = c.pop('condition')

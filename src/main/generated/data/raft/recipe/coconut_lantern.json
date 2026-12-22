@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "C": "raft:coconut",
+    "C": "#c:crops/coconut",
     "R": "raft:rope",
     "T": "minecraft:torch"
   },

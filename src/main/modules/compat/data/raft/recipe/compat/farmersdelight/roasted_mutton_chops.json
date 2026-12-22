@@ -1,0 +1,31 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "farmersdelight"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "farmersdelight:cooked_mutton_chops",
+        "farmersdelight:roasted_mutton_chops"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "farmersdelight:cooked_mutton_chops",
+    "#c:crops/beetroot",
+    "minecraft:bowl",
+    "raft:cooked_rice",
+    "#c:crops/tomato"
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmersdelight:roasted_mutton_chops"
+  }
+}

@@ -2,6 +2,8 @@ package net.kasax.raft.content.food.block;
 
 import net.kasax.raft.Raft;
 import net.kasax.raft.content.food.FoodContent;
+import net.kasax.raft.item.ModItems;
+import net.kasax.raft.util.ModTags;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -47,9 +49,19 @@ public final class PotRecipes {
         return new Need(() -> new ItemStack(item.get()).getHoverName(), s -> s.is(item.get()), () -> List.of(new ItemStack(item.get())));
     }
 
-    private static Need raft(String id) {
-        Supplier<Item> item = () -> BuiltInRegistries.ITEM.getValue(Raft.id(id));
-        return new Need(() -> new ItemStack(item.get()).getHoverName(), s -> s.is(item.get()), () -> List.of(new ItemStack(item.get())));
+    /** Any item of a tag. */
+    private static Need tagged(Supplier<Component> label, TagKey<Item> tag) {
+        return new Need(label, s -> s.is(tag), () -> tagItems(tag));
+    }
+
+    /** Whole coconuts, ours and those of other mods. */
+    private static Need coconut() {
+        return tagged(() -> new ItemStack(ModItems.COCONUT).getHoverName(), ModTags.Items.COCONUTS);
+    }
+
+    private static Need kelp() {
+        return new Need(() -> new ItemStack(Items.KELP).getHoverName(), s -> s.is(Items.KELP) || s.is(Items.DRIED_KELP),
+                () -> List.of(new ItemStack(Items.KELP), new ItemStack(Items.DRIED_KELP)));
     }
 
     private static List<ItemStack> tagItems(TagKey<Item> tag) {
@@ -60,17 +72,17 @@ public final class PotRecipes {
 
     static {
         RECIPES.add(new Recipe("island_curry", () -> FoodContent.ISLAND_CURRY, 3, 0xD98A2B, List.of(
-                item(() -> FoodContent.COOKED_RICE), item(() -> FoodContent.CHILI_PEPPER),
-                item(() -> FoodContent.SWEET_POTATO), raft("coconut"))));
+                tagged(() -> new ItemStack(FoodContent.COOKED_RICE).getHoverName(), ModTags.Items.COOKED_RICE),
+                item(() -> FoodContent.CHILI_PEPPER), item(() -> FoodContent.SWEET_POTATO), coconut())));
         RECIPES.add(new Recipe("seafood_chowder", () -> FoodContent.SEAFOOD_CHOWDER, 3, 0xE6DCC2, List.of(
-                new Need(() -> Component.translatable("message.raft.pot.seafood"), s -> s.is(SEAFOOD), () -> tagItems(SEAFOOD)),
-                item(() -> FoodContent.SWEET_POTATO),
-                new Need(() -> new ItemStack(Items.KELP).getHoverName(), s -> s.is(Items.KELP) || s.is(Items.DRIED_KELP),
-                        () -> List.of(new ItemStack(Items.KELP), new ItemStack(Items.DRIED_KELP))),
-                item(() -> FoodContent.SEA_GRAPES))));
+                tagged(() -> Component.translatable("message.raft.pot.seafood"), SEAFOOD),
+                item(() -> FoodContent.SWEET_POTATO), kelp(), item(() -> FoodContent.SEA_GRAPES))));
         RECIPES.add(new Recipe("sweet_potato_soup", () -> FoodContent.SWEET_POTATO_SOUP, 2, 0xE5772C, List.of(
                 item(() -> FoodContent.SWEET_POTATO), item(() -> FoodContent.SWEET_POTATO),
                 item(() -> FoodContent.CHILI_PEPPER))));
+        RECIPES.add(new Recipe("starfish_stew", () -> FoodContent.STARFISH_STEW, 3, 0xE8B880, List.of(
+                tagged(() -> Component.translatable("message.raft.pot.starfish"), ModTags.Items.STARFISH),
+                coconut(), item(() -> FoodContent.CHILI_PEPPER), kelp())));
     }
 
     private PotRecipes() {

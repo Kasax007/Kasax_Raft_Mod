@@ -1,0 +1,31 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "ubesdelight",
+        "farmersdelight"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "ubesdelight:leaf_feast",
+        "ubesdelight:leaf_feast_cooked_rice_half"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "raft:cooked_rice",
+    "#c:foods/cooked_rice",
+    "#c:foods/cooked_rice",
+    "ubesdelight:leaf_feast"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ubesdelight:leaf_feast_cooked_rice_half"
+  }
+}

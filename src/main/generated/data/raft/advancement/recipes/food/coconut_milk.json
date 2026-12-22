@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "raft:coconut"
+            "items": "#c:crops/coconut"
           }
         ]
       },

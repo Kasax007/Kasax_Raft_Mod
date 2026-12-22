@@ -3,7 +3,7 @@
   "category": "food",
   "cookingtime": 200,
   "experience": 0.2,
-  "ingredient": "raft:rice",
+  "ingredient": "#c:crops/rice",
   "result": {
     "id": "raft:cooked_rice"
   }

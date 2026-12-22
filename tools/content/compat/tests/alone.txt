@@ -1,0 +1,319 @@
+# Beach Craft without any other mod: no compat recipe is loaded, the common tags hold only our items, and everything new works.
+# (No jars in build/run/bctest/mods.) See compat.txt for the test with the other mods.
+deadline 20
+world alone
+rd 4
+gui 2
+chat off
+cmd gamerule spawn_monsters false
+cmd gamerule random_tick_speed 0
+cmd tp @p 4.5 201 0.5 0 20
+settle 60
+cmd fill -8 200 -10 20 200 16 minecraft:spruce_planks
+cmd fill -8 201 -10 20 212 16 air
+swait 5
+cmd effect give @p resistance 9999 255 true
+recipes compat_recipes | raft:compat/ 0
+tagis tag_rice | c:foods/cooked_rice raft:cooked_rice
+tagis tag_raw_rice | c:crops/rice raft:rice
+tagis tag_coconut | c:crops/coconut raft:coconut
+tagis tag_starfish | c:starfish raft:starfish_orange raft:starfish_purple raft:starfish_red
+tagis tag_starfish_red | c:starfish/red raft:starfish_red
+tagis tag_glow | raft:glow_materials minecraft:glow_ink_sac raft:glow_jelly
+craft sushi | 3 raft:sushi_roll | raft:cooked_rice; minecraft:cod; minecraft:dried_kelp
+craft ice_cream | 1 raft:coconut_ice_cream | raft:coconut; minecraft:snowball; minecraft:sugar; minecraft:bowl
+craft milk | 1 raft:coconut_milk | raft:coconut; minecraft:glass_bottle
+craft pina_colada | 1 raft:pina_colada | -; minecraft:sugar; -; -; raft:coconut; -; -; minecraft:bowl; -
+craft lantern | 1 raft:coconut_lantern | raft:rope; -; -; raft:coconut; -; -; minecraft:torch; -; -
+craft scarecrow | 1 raft:scarecrow | -; raft:coconut; -; minecraft:stick; raft:palm_thatch; minecraft:stick; -; minecraft:stick; -
+craft planter | 1 raft:coconut_planter | raft:coconut; minecraft:dirt; minecraft:poppy
+craft coconut_alone | nothing | raft:coconut
+craft rice_and_bowl | nothing | raft:cooked_rice; minecraft:bowl
+craft dye_raft_orange | 1 minecraft:orange_dye | raft:starfish_orange
+craft glow_raft_orange_glow_ink_sac | 1 raft:glowing_starfish_orange | raft:starfish_orange; minecraft:glow_ink_sac
+craft glow_raft_orange_glow_jelly | 1 raft:glowing_starfish_orange | raft:starfish_orange; raft:glow_jelly
+craft dye_raft_purple | 1 minecraft:purple_dye | raft:starfish_purple
+craft glow_raft_purple_glow_ink_sac | 1 raft:glowing_starfish_purple | raft:starfish_purple; minecraft:glow_ink_sac
+craft glow_raft_purple_glow_jelly | 1 raft:glowing_starfish_purple | raft:starfish_purple; raft:glow_jelly
+craft dye_raft_red | 1 minecraft:red_dye | raft:starfish_red
+craft glow_raft_red_glow_ink_sac | 1 raft:glowing_starfish_red | raft:starfish_red; minecraft:glow_ink_sac
+craft glow_raft_red_glow_jelly | 1 raft:glowing_starfish_red | raft:starfish_red; raft:glow_jelly
+craft dye_orange_to_orange | nothing | raft:glowing_starfish_orange; minecraft:orange_dye
+craft dye_purple_to_orange | 1 raft:glowing_starfish_orange | raft:glowing_starfish_purple; minecraft:orange_dye
+craft dye_red_to_orange | 1 raft:glowing_starfish_orange | raft:glowing_starfish_red; minecraft:orange_dye
+craft dye_blue_to_orange | 1 raft:glowing_starfish_orange | raft:glowing_starfish_blue; minecraft:orange_dye
+craft dye_pink_to_orange | 1 raft:glowing_starfish_orange | raft:glowing_starfish_pink; minecraft:orange_dye
+craft dye_orange_to_purple | 1 raft:glowing_starfish_purple | raft:glowing_starfish_orange; minecraft:purple_dye
+craft dye_purple_to_purple | nothing | raft:glowing_starfish_purple; minecraft:purple_dye
+craft dye_red_to_purple | 1 raft:glowing_starfish_purple | raft:glowing_starfish_red; minecraft:purple_dye
+craft dye_blue_to_purple | 1 raft:glowing_starfish_purple | raft:glowing_starfish_blue; minecraft:purple_dye
+craft dye_pink_to_purple | 1 raft:glowing_starfish_purple | raft:glowing_starfish_pink; minecraft:purple_dye
+craft dye_orange_to_red | 1 raft:glowing_starfish_red | raft:glowing_starfish_orange; minecraft:red_dye
+craft dye_purple_to_red | 1 raft:glowing_starfish_red | raft:glowing_starfish_purple; minecraft:red_dye
+craft dye_red_to_red | nothing | raft:glowing_starfish_red; minecraft:red_dye
+craft dye_blue_to_red | 1 raft:glowing_starfish_red | raft:glowing_starfish_blue; minecraft:red_dye
+craft dye_pink_to_red | 1 raft:glowing_starfish_red | raft:glowing_starfish_pink; minecraft:red_dye
+craft dye_orange_to_blue | 1 raft:glowing_starfish_blue | raft:glowing_starfish_orange; minecraft:blue_dye
+craft dye_purple_to_blue | 1 raft:glowing_starfish_blue | raft:glowing_starfish_purple; minecraft:blue_dye
+craft dye_red_to_blue | 1 raft:glowing_starfish_blue | raft:glowing_starfish_red; minecraft:blue_dye
+craft dye_blue_to_blue | nothing | raft:glowing_starfish_blue; minecraft:blue_dye
+craft dye_pink_to_blue | 1 raft:glowing_starfish_blue | raft:glowing_starfish_pink; minecraft:blue_dye
+craft dye_orange_to_pink | 1 raft:glowing_starfish_pink | raft:glowing_starfish_orange; minecraft:pink_dye
+craft dye_purple_to_pink | 1 raft:glowing_starfish_pink | raft:glowing_starfish_purple; minecraft:pink_dye
+craft dye_red_to_pink | 1 raft:glowing_starfish_pink | raft:glowing_starfish_red; minecraft:pink_dye
+craft dye_blue_to_pink | 1 raft:glowing_starfish_pink | raft:glowing_starfish_blue; minecraft:pink_dye
+craft dye_pink_to_pink | nothing | raft:glowing_starfish_pink; minecraft:pink_dye
+craft two_starfish_are_nothing | nothing | raft:starfish_orange; raft:starfish_orange
+cmd setblock -6 201 14 minecraft:furnace[facing=north]
+cmd item replace block -6 201 14 container.0 with raft:starfish_orange
+cmd item replace block -6 201 14 container.1 with minecraft:coal
+cmd setblock -6 201 12 minecraft:brewing_stand
+cmd item replace block -6 201 12 container.0 with minecraft:potion[potion_contents={potion:"minecraft:awkward"}]
+cmd item replace block -6 201 12 container.1 with minecraft:splash_potion[potion_contents={potion:"minecraft:awkward"}]
+cmd item replace block -6 201 12 container.2 with minecraft:lingering_potion[potion_contents={potion:"minecraft:awkward"}]
+cmd item replace block -6 201 12 container.3 with raft:starfish_orange 2
+cmd item replace block -6 201 12 container.4 with minecraft:blaze_powder
+cmd setblock -4 201 14 minecraft:furnace[facing=north]
+cmd item replace block -4 201 14 container.0 with raft:starfish_purple
+cmd item replace block -4 201 14 container.1 with minecraft:coal
+cmd setblock -4 201 12 minecraft:brewing_stand
+cmd item replace block -4 201 12 container.0 with minecraft:potion[potion_contents={potion:"minecraft:awkward"}]
+cmd item replace block -4 201 12 container.1 with minecraft:splash_potion[potion_contents={potion:"minecraft:awkward"}]
+cmd item replace block -4 201 12 container.2 with minecraft:lingering_potion[potion_contents={potion:"minecraft:awkward"}]
+cmd item replace block -4 201 12 container.3 with raft:starfish_purple 2
+cmd item replace block -4 201 12 container.4 with minecraft:blaze_powder
+cmd setblock -2 201 14 minecraft:furnace[facing=north]
+cmd item replace block -2 201 14 container.0 with raft:starfish_red
+cmd item replace block -2 201 14 container.1 with minecraft:coal
+cmd setblock -2 201 12 minecraft:brewing_stand
+cmd item replace block -2 201 12 container.0 with minecraft:potion[potion_contents={potion:"minecraft:awkward"}]
+cmd item replace block -2 201 12 container.1 with minecraft:splash_potion[potion_contents={potion:"minecraft:awkward"}]
+cmd item replace block -2 201 12 container.2 with minecraft:lingering_potion[potion_contents={potion:"minecraft:awkward"}]
+cmd item replace block -2 201 12 container.3 with raft:starfish_red 2
+cmd item replace block -2 201 12 container.4 with minecraft:blaze_powder
+cmd gamemode survival @p
+cmd clear @p
+cmd setblock 6 201 4 minecraft:campfire
+cmd setblock 6 202 4 raft:cooking_pot[facing=north]
+cmd setblock 6 201 2 minecraft:spruce_planks
+cmd tp @p 6.5 202 2.5 0 50
+swait 3
+pose 6.5 202 2.5 0 50
+face 6.5 202.35 4.6
+swait 2
+cmd item replace entity @p weapon.mainhand with raft:starfish_red
+wait 2 render
+use
+swait 4
+cmd item replace entity @p weapon.mainhand with raft:coconut
+wait 2 render
+use
+swait 4
+cmd item replace entity @p weapon.mainhand with raft:chili_pepper
+wait 2 render
+use
+swait 4
+cmd item replace entity @p weapon.mainhand with minecraft:kelp
+wait 2 render
+use
+swait 4
+check stew_cooking | execute if block 6 202 4 raft:cooking_pot[contents=cooking]
+swaitfor 400 execute if block 6 202 4 raft:cooking_pot[contents=ready]
+check stew_no_left_overs | execute unless entity @e[type=item,nbt={Item:{id:"minecraft:bowl"}}]
+cmd item replace entity @p weapon.mainhand with minecraft:bowl 3
+wait 2 render
+use
+swait 4
+wait 2 render
+use
+swait 4
+wait 2 render
+use
+swait 4
+check stew_served | execute if items entity @p container.* raft:starfish_stew[count=3]
+check stew_pot_empty | execute if block 6 202 4 raft:cooking_pot[contents=empty]
+swaitfor 500 execute if items block -2 201 12 container.0 minecraft:potion[potion_contents={potion:"minecraft:water_breathing"}]
+check smelt_raft_orange | execute if items block -6 201 14 container.2 minecraft:orange_dye[count=1]
+check brew_raft_orange_potion | execute if items block -6 201 12 container.0 minecraft:potion[potion_contents={potion:"minecraft:water_breathing"}]
+check brew_raft_orange_splash_potion | execute if items block -6 201 12 container.1 minecraft:splash_potion[potion_contents={potion:"minecraft:water_breathing"}]
+check brew_raft_orange_lingering_potion | execute if items block -6 201 12 container.2 minecraft:lingering_potion[potion_contents={potion:"minecraft:water_breathing"}]
+check brew_raft_orange_used_one | execute if items block -6 201 12 container.3 *[count=1]
+check smelt_raft_purple | execute if items block -4 201 14 container.2 minecraft:purple_dye[count=1]
+check brew_raft_purple_potion | execute if items block -4 201 12 container.0 minecraft:potion[potion_contents={potion:"minecraft:water_breathing"}]
+check brew_raft_purple_splash_potion | execute if items block -4 201 12 container.1 minecraft:splash_potion[potion_contents={potion:"minecraft:water_breathing"}]
+check brew_raft_purple_lingering_potion | execute if items block -4 201 12 container.2 minecraft:lingering_potion[potion_contents={potion:"minecraft:water_breathing"}]
+check brew_raft_purple_used_one | execute if items block -4 201 12 container.3 *[count=1]
+check smelt_raft_red | execute if items block -2 201 14 container.2 minecraft:red_dye[count=1]
+check brew_raft_red_potion | execute if items block -2 201 12 container.0 minecraft:potion[potion_contents={potion:"minecraft:water_breathing"}]
+check brew_raft_red_splash_potion | execute if items block -2 201 12 container.1 minecraft:splash_potion[potion_contents={potion:"minecraft:water_breathing"}]
+check brew_raft_red_lingering_potion | execute if items block -2 201 12 container.2 minecraft:lingering_potion[potion_contents={potion:"minecraft:water_breathing"}]
+check brew_raft_red_used_one | execute if items block -2 201 12 container.3 *[count=1]
+# --- fishing without luck, then after a real bowl of stew (expected 5 % treasure and 10 % junk, then 9.2 and 6.1)
+cmd clear @p
+cmd effect clear @p
+cmd tp @p 4.5 201 -6.5 180 0
+cmd kill @e[type=item]
+cmd kill @e[type=experience_orb]
+cmd item replace entity @p weapon.mainhand with minecraft:fishing_rod
+swait 3
+fishstat fishing_no_luck | 50000 4.6 5.4 9.4 10.6
+cmd effect give @p minecraft:hunger 4 255 true
+swait 100
+cmd effect clear @p
+cmd item replace entity @p weapon.mainhand with raft:starfish_stew
+wait 3 render
+checktip stew_tooltip | Luck II for 5 minutes
+pose 4.5 201 -6.5 180 0
+wait 2 render
+hold use 40
+swait 6
+check stew_eaten_bowl_back | execute if items entity @p container.* minecraft:bowl[count=1]
+check stew_gone | execute unless items entity @p container.* raft:starfish_stew
+check stew_gives_luck_2 | execute if entity @p[nbt={active_effects:[{id:"minecraft:luck",amplifier:1b}]}]
+check stew_luck_ticks_left | data get entity @p active_effects[{id:"minecraft:luck"}].duration
+cmd item replace entity @p weapon.mainhand with minecraft:fishing_rod
+swait 3
+fishstat fishing_after_stew | 50000 8.65 9.7 5.65 6.6
+cmd effect clear @p
+swait 2
+fishstat fishing_luck_over | 50000 4.6 5.4 9.4 10.6
+# --- glowing starfish: floor, wall, ceiling, under water; light at night; drops
+cmd clear @p
+cmd time set 18000
+cmd setblock 14 201 -4 minecraft:stone
+cmd setblock 14 202 -4 minecraft:stone
+cmd setblock 14 203 -4 minecraft:stone
+cmd setblock 12 204 -5 minecraft:stone
+cmd fill 9 199 -9 13 200 -7 minecraft:stone
+cmd fill 10 200 -8 12 200 -8 minecraft:water
+cmd tp @p 12.5 201 -5.5 -90 20
+swait 3
+pose 12.5 201 -5.5 -90 20
+cmd item replace entity @p weapon.mainhand with raft:glowing_starfish_orange 2
+face 14.5 201.0 -5.5
+wait 2 render
+use
+swait 4
+check place_floor | execute if block 14 201 -6 raft:glowing_starfish_orange[face=floor,waterlogged=false]
+check place_floor_used_one | execute if items entity @p weapon.mainhand raft:glowing_starfish_orange[count=1]
+check light_floor | execute positioned 14 201 -6 if predicate {type:"minecraft:location_check",predicate:{light:{light:10}}}
+pose 12.5 201 -5.5 -90 20
+cmd item replace entity @p weapon.mainhand with raft:glowing_starfish_purple 2
+face 14.02 202.5 -3.5
+wait 2 render
+use
+swait 4
+check place_wall | execute if block 13 202 -4 raft:glowing_starfish_purple[face=wall,waterlogged=false]
+check place_wall_used_one | execute if items entity @p weapon.mainhand raft:glowing_starfish_purple[count=1]
+check light_wall | execute positioned 13 202 -4 if predicate {type:"minecraft:location_check",predicate:{light:{light:10}}}
+pose 12.5 201 -5.5 -90 20
+cmd item replace entity @p weapon.mainhand with raft:glowing_starfish_red 2
+face 12.5 204.0 -4.5
+wait 2 render
+use
+swait 4
+check place_ceiling | execute if block 12 203 -5 raft:glowing_starfish_red[face=ceiling,waterlogged=false]
+check place_ceiling_used_one | execute if items entity @p weapon.mainhand raft:glowing_starfish_red[count=1]
+check light_ceiling | execute positioned 12 203 -5 if predicate {type:"minecraft:location_check",predicate:{light:{light:10}}}
+check no_light_far_away | execute positioned -6 201 -9 if predicate {type:"minecraft:location_check",predicate:{light:{light:{max:4}}}}
+cmd tp @p 11.5 201 -6.5 180 60
+swait 3
+pose 11.5 201 -6.5 180 60
+cmd item replace entity @p weapon.mainhand with raft:glowing_starfish_blue 2
+face 11.5 200.0 -7.5
+wait 2 render
+use
+swait 4
+check place_under_water | execute if block 11 200 -8 raft:glowing_starfish_blue[face=floor,waterlogged=true]
+check light_under_water | execute positioned 11 200 -8 if predicate {type:"minecraft:location_check",predicate:{light:{light:10}}}
+check water_stays | execute if block 10 200 -8 minecraft:water
+cmd clear @p
+cmd tp @p 12.5 201 -5.5 -90 20
+swait 3
+pose 12.5 201 -5.5 -90 20
+face 14.5 201.05 -5.5
+wait 2 render
+attack
+swait 4
+check broken | execute unless block 14 201 -6 raft:glowing_starfish_orange
+check drops_itself | execute if entity @e[type=item,nbt={Item:{id:"raft:glowing_starfish_orange",count:1}},distance=..6]
+cmd setblock 14 202 -4 air
+swait 4
+check falls_without_support | execute unless block 13 202 -4 raft:glowing_starfish_purple
+check fallen_item | execute if entity @e[type=item,nbt={Item:{id:"raft:glowing_starfish_purple",count:1}}]
+checkloot loot_orange | raft:blocks/glowing_starfish_orange 20 raft:glowing_starfish_orange some
+checktabs tab_orange | raft:glowing_starfish_orange present
+checkloot loot_purple | raft:blocks/glowing_starfish_purple 20 raft:glowing_starfish_purple some
+checktabs tab_purple | raft:glowing_starfish_purple present
+checkloot loot_red | raft:blocks/glowing_starfish_red 20 raft:glowing_starfish_red some
+checktabs tab_red | raft:glowing_starfish_red present
+checkloot loot_blue | raft:blocks/glowing_starfish_blue 20 raft:glowing_starfish_blue some
+checktabs tab_blue | raft:glowing_starfish_blue present
+checkloot loot_pink | raft:blocks/glowing_starfish_pink 20 raft:glowing_starfish_pink some
+checktabs tab_pink | raft:glowing_starfish_pink present
+checktabs tab_stew | raft:starfish_stew present
+cmd item replace entity @p weapon.mainhand with raft:glowing_starfish_pink
+wait 3 render
+checktip glowing_tooltip | A soft light for floors, walls and ceilings
+# --- the new lines in the Almanac: kitchen, gear, tips
+cmd gamemode creative @p
+cmd effect clear @p
+cmd time set 6000
+cmd item replace entity @p weapon.mainhand with raft:seafarers_almanac
+cmd tp @p 4.5 201 -6.5 180 0
+swait 3
+pose 4.5 201 -6.5 180 0
+wait 2 render
+use
+wait 10 render
+shot a0_contents
+click 788 402
+wait 6 render
+shot a_kitchen_1
+arrow right
+wait 4 render
+shot a_kitchen_2
+arrow right
+wait 4 render
+shot a_kitchen_3
+arrow right
+wait 4 render
+shot a_kitchen_4
+arrow right
+wait 4 render
+shot a_kitchen_5
+arrow right
+wait 4 render
+shot a_kitchen_6
+click 640 558
+wait 6 render
+click 788 434
+wait 6 render
+shot a_gear_1
+arrow right
+wait 4 render
+shot a_gear_2
+arrow right
+wait 4 render
+shot a_gear_3
+arrow right
+wait 4 render
+shot a_gear_4
+arrow right
+wait 4 render
+shot a_gear_5
+arrow right
+wait 4 render
+shot a_gear_6
+click 640 558
+wait 6 render
+click 788 466
+wait 6 render
+shot a_tips_1
+arrow right
+wait 4 render
+shot a_tips_2
+click 640 558
+wait 6 render
+esc
+checks

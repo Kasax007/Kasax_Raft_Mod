@@ -61,8 +61,12 @@ public final class FoodContent {
     }
 
     private static Consumable eat(float seconds, Holder<MobEffect> effect, int ticks) {
+        return eat(seconds, effect, ticks, 0);
+    }
+
+    private static Consumable eat(float seconds, Holder<MobEffect> effect, int ticks, int amplifier) {
         Consumable.Builder b = Consumables.defaultFood().consumeSeconds(seconds);
-        if (effect != null) b.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(effect, ticks, 0), 1.0F));
+        if (effect != null) b.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(effect, ticks, amplifier), 1.0F));
         return b.build();
     }
 
@@ -76,7 +80,12 @@ public final class FoodContent {
     }
 
     private static Item dish(String name, int nutrition, float saturation, Holder<MobEffect> effect, int ticks, String... tooltips) {
-        return food(name, new Item.Properties().stacksTo(16).food(food(nutrition, saturation), eat(1.6F, effect, ticks))
+        return dish(name, nutrition, saturation, effect, ticks, 0, tooltips);
+    }
+
+    private static Item dish(String name, int nutrition, float saturation, Holder<MobEffect> effect, int ticks, int amplifier,
+                             String... tooltips) {
+        return food(name, new Item.Properties().stacksTo(16).food(food(nutrition, saturation), eat(1.6F, effect, ticks, amplifier))
                 .usingConvertsTo(Items.BOWL), tooltips);
     }
 
@@ -123,6 +132,8 @@ public final class FoodContent {
     public static final Item ISLAND_CURRY = dish("island_curry", 10, 0.9F, MobEffects.REGENERATION, 200);
     public static final Item SEAFOOD_CHOWDER = dish("seafood_chowder", 10, 0.8F, MobEffects.WATER_BREATHING, 1200);
     public static final Item SWEET_POTATO_SOUP = dish("sweet_potato_soup", 8, 0.7F, null, 0);
+    /** The angler's meal: Luck II for 5 minutes, which FishingHook adds to the luck of the rod for every catch. */
+    public static final Item STARFISH_STEW = dish("starfish_stew", 8, 0.7F, MobEffects.LUCK, 6000, 1, "tooltip.raft.starfish_stew");
     public static final Item COCONUT_ICE_CREAM = dish("coconut_ice_cream", 6, 0.5F, null, 0);
     public static final Item TROPICAL_SMOOTHIE = food("tropical_smoothie", new Item.Properties().stacksTo(16)
             .food(food(6, 0.5F), Consumables.defaultDrink().onConsume(new ApplyStatusEffectsConsumeEffect(

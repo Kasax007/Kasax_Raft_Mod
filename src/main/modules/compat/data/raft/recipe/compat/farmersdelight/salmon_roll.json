@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "farmersdelight"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "farmersdelight:salmon_roll",
+        "farmersdelight:salmon_slice"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "farmersdelight:salmon_slice",
+    "farmersdelight:salmon_slice",
+    "raft:cooked_rice"
+  ],
+  "result": {
+    "count": 2,
+    "id": "farmersdelight:salmon_roll"
+  }
+}

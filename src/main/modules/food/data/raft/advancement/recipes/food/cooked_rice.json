@@ -1,13 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_ingredient": {
+    "has_tag_0": {
       "conditions": {
         "items": [
           {
-            "items": [
-              "raft:rice"
-            ]
+            "items": "#c:crops/rice"
           }
         ]
       },
@@ -22,7 +20,7 @@
   },
   "requirements": [
     [
-      "has_ingredient",
+      "has_tag_0",
       "has_the_recipe"
     ]
   ],

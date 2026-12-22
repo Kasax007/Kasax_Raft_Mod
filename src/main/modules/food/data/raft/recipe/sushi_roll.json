@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "raft:cooked_rice",
+    "#c:foods/cooked_rice",
     [
       "minecraft:cod",
       "minecraft:salmon",

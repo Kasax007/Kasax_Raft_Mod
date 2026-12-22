@@ -268,6 +268,7 @@ def bowl(fill, toppings=(), heap=None):
 DISH_CURRY = pal('#6e3a0c', '#9c5712', '#c87a1c', '#e49c2e', '#f4c058')
 DISH_CHOWDER = pal('#8e8068', '#b8aa8e', '#d8ccb0', '#ece4cc', '#faf5e6')
 DISH_SOUP = pal('#8a3e0e', '#bc5a18', '#e07c28', '#f49c42', '#fcc070')
+DISH_COCONUT = pal('#a8683a', '#cc8f56', '#e8b880', '#f4d3a4', '#fce9cc')
 CHILI_SAUCE = pal('#5e120e', '#8c2014', '#ba341e', '#dc502a', '#f07a46')
 RICE_GRAIN = pal('#9c968a', '#c4beb0', '#dedacd', '#efece2', '#fbfaf4')
 HERB = '#4f8a2a'
@@ -297,6 +298,22 @@ def sweet_potato_soup():
     cream = '#fbf3de'
     return bowl(DISH_SOUP, ((5, 7, cream), (6, 7, cream), (7, 6, cream), (8, 6, '#e8dcc0'), (9, 7, cream), (10, 6, HERB),
                        (11, 6, HERB_LIGHT), (10, 8, DISH_SOUP[0])))
+
+
+def starfish_stew():
+    """An orange starfish on a spicy coconut broth."""
+    star = {'a': '#c4560f', 'b': '#e8761e', 'c': '#f9a040', 'w': '#ffe6bc'}
+
+    def heap(im):
+        grid(im, ['....c....',
+                  '...cwb...',
+                  '...ccb...',
+                  'cwccccbwa',
+                  '.cccwcba.',
+                  '..ccccb..',
+                  '..cw.wa..'], star, 3, 1)
+    return bowl(DISH_COCONUT, ((3, 7, HERB), (4, 8, '#d23a22'), (12, 7, '#d23a22'), (11, 8, HERB_LIGHT),
+                               (7, 7, '#fffaf0'), (8, 8, '#fffaf0')), heap)
 
 
 def chili_crab():

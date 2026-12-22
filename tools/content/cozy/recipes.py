@@ -140,7 +140,7 @@ def cozy_recipes(M, BLOCKS):
     b.shaped('driftwood_sconce', ['C', 'I', 'L'], {'C': 'minecraft:candle', 'I': 'minecraft:copper_nugget',
                                                    'L': 'raft:stripped_driftwood_log'}, 'driftwood_sconce', 2)
     b.shaped('potted_monstera', ['FF', 'PF'], {'F': 'raft:tropical_fern', 'P': 'minecraft:flower_pot'}, 'potted_monstera')
-    b.shapeless('coconut_planter', ['raft:coconut', 'minecraft:dirt', '#minecraft:small_flowers'], 'coconut_planter')
+    b.shapeless('coconut_planter', ['#c:crops/coconut', 'minecraft:dirt', '#minecraft:small_flowers'], 'coconut_planter')
     b.shaped('flower_box', ['FDF', 'PPP'], {'F': '#minecraft:small_flowers', 'D': 'minecraft:dirt', 'P': DP},
              'flower_box', 2)
     b.shaped('coral_vase', ['C', 'G'], {'C': ['minecraft:tube_coral', 'minecraft:brain_coral', 'minecraft:bubble_coral', 'minecraft:fire_coral', 'minecraft:horn_coral'], 'G': 'raft:sea_glass_shard'}, 'coral_vase')

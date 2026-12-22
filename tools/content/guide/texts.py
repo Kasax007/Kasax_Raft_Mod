@@ -285,6 +285,8 @@ T['tips'] = """\
 * Put Reinforced Foundations on the edges of your raft to keep sharks from biting.
 * Nights over the Endless Sea are dark, and so are deep water, caves and rooms. Bring lights.
 * Glow kelp (light 8), glowing anemones (10) and tube worms (6) light the deep.
+* A starfish makes one dye of its colour, in the crafting grid or a furnace. With a glow ink sac or Glow Jelly it becomes a Glowing Starfish (light 10) for floors, walls and ceilings; a dye changes its colour.
+* Brew an Awkward Potion with a starfish for Water Breathing.
 * Rest in a Hammock on your raft: it sets your respawn point.
 * A Scarecrow keeps seagulls away from your crops.
 * Short of air? Swim up, or find a bubble column.

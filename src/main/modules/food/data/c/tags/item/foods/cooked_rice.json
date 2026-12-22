@@ -1,0 +1,9 @@
+{
+  "values": [
+    "raft:cooked_rice",
+    {
+      "id": "farmersdelight:cooked_rice",
+      "required": false
+    }
+  ]
+}

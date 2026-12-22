@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "#c:starfish/orange",
+    "#raft:glow_materials"
+  ],
+  "result": {
+    "count": 1,
+    "id": "raft:glowing_starfish_orange"
+  },
+  "group": "glowing_starfish"
+}

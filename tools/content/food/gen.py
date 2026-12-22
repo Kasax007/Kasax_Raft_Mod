@@ -37,6 +37,7 @@ LANG = {
     'message.raft.pot.no_fit': '%s does not go with what is in the pot - sneak-use with an empty hand to start over',
     'message.raft.pot.taken': 'You took the ingredients back',
     'message.raft.pot.seafood': 'a fish, crab claw or eel fillet',
+    'message.raft.pot.starfish': 'a starfish',
     'message.raft.pot.and': ' and ',
     'subtitles.raft.cooking_pot.done': 'Cooking Pot: dish ready',
     'tooltip.raft.cooking_pot': 'Put up to 4 ingredients in, over a fire',
@@ -72,6 +73,9 @@ LANG = {
     'tooltip.raft.plant_farmland': 'Plant on farmland or a crop plot',
     'tooltip.raft.wild_plant': 'Break it for food and seeds',
     'tooltip.raft.chili_pepper': 'Hot! Fire Resistance for a moment',
+    'tooltip.raft.starfish_stew': 'Luck II for 5 minutes: more treasure and less junk when you fish',
+    # common tags this mod fills together with other mods
+    'tag.item.c.foods.cooked_rice': 'Cooked Rice', 'tag.item.c.crops.rice': 'Rice', 'tag.item.c.crops.coconut': 'Coconuts',
 }
 
 CROPS = {
@@ -105,6 +109,7 @@ FOOD_ITEMS = {
     'island_curry': ('Island Curry', art.island_curry),
     'seafood_chowder': ('Seafood Chowder', art.seafood_chowder),
     'sweet_potato_soup': ('Sweet Potato Soup', art.sweet_potato_soup),
+    'starfish_stew': ('Starfish Stew', art.starfish_stew),
     'coconut_ice_cream': ('Coconut Ice Cream', art.coconut_ice_cream),
 }
 
@@ -243,9 +248,10 @@ def items():
 def recipes():
     b = Book(M, set(BLOCKS) | set(ITEMS))
     b.cooking('baked_sweet_potato', 'sweet_potato', 'baked_sweet_potato', 0.35)
-    b.cooking('cooked_rice', 'rice', 'cooked_rice', 0.2)
+    b.cooking('cooked_rice', '#c:crops/rice', 'cooked_rice', 0.2)
     b.shapeless('chili_seeds', ['chili_pepper'], 'chili_seeds', 2)
-    b.shapeless('sushi_roll', ['cooked_rice', ['minecraft:cod', 'minecraft:salmon', 'minecraft:tropical_fish'],
+    # cooked rice and coconuts go by common tags, so those of other mods work as well (see content/compat)
+    b.shapeless('sushi_roll', ['#c:foods/cooked_rice', ['minecraft:cod', 'minecraft:salmon', 'minecraft:tropical_fish'],
                                'minecraft:dried_kelp'], 'sushi_roll', 3, 'misc')
     b.shapeless('chili_crab', ['raft:cooked_crab_claw', 'chili_pepper', 'minecraft:bowl'], 'chili_crab', 1, 'misc')
     b.shapeless('fruit_salad', ['banana', 'raft:pineapple', 'minecraft:melon_slice', 'minecraft:bowl'], 'fruit_salad', 1, 'misc')
@@ -253,7 +259,7 @@ def recipes():
                 'tropical_smoothie', 1, 'misc')
     b.shapeless('banana_bread', ['banana', 'banana', 'minecraft:wheat', 'minecraft:wheat', 'minecraft:wheat',
                                  'minecraft:sugar'], 'banana_bread', 1, 'misc')
-    b.shapeless('coconut_ice_cream', ['raft:coconut', 'minecraft:snowball', 'minecraft:sugar', 'minecraft:bowl'],
+    b.shapeless('coconut_ice_cream', ['#c:crops/coconut', 'minecraft:snowball', 'minecraft:sugar', 'minecraft:bowl'],
                 'coconut_ice_cream', 1, 'misc')
     b.shaped('cooking_pot', [' S ', 'I I', 'III'], {'S': 'minecraft:stick', 'I': 'minecraft:iron_ingot'}, 'cooking_pot',
              1, 'misc')
@@ -370,6 +376,9 @@ def tags():
                                           {'id': 'raft:eel_fillet', 'required': False}])
     A.tag(M, 'item', 'raft:island_fruit', ['banana', {'id': 'raft:pineapple', 'required': False},
                                            {'id': 'raft:coconut', 'required': False}])
+    A.tag(M, 'item', 'c:foods/cooked_rice', ['cooked_rice', {'id': 'farmersdelight:cooked_rice', 'required': False}])
+    A.tag(M, 'item', 'c:crops/rice', ['rice'])
+    A.tag(M, 'item', 'c:crops/coconut', ['raft:coconut', {'id': 'ecologics:coconut', 'required': False}])
     A.tag(M, 'item', 'raft:island_seeds', ['chili_seeds', 'banana_shoot', 'sweet_potato', 'rice', 'sea_grapes'])
     A.tag(M, 'item', 'minecraft:chicken_food', ['chili_seeds', 'rice'])
     A.tag(M, 'item', 'minecraft:parrot_food', ['chili_seeds', 'rice'])

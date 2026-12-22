@@ -1,0 +1,9 @@
+{
+  "values": [
+    "raft:starfish_purple",
+    {
+      "id": "naturalist:purple_starfish",
+      "required": false
+    }
+  ]
+}

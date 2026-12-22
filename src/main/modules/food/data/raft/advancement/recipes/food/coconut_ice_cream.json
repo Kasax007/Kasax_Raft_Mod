@@ -1,13 +1,4 @@
 {
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:registry_contains",
-      "registry": "minecraft:item",
-      "values": [
-        "raft:coconut"
-      ]
-    }
-  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
     "has_ingredient": {
@@ -17,9 +8,18 @@
             "items": [
               "minecraft:bowl",
               "minecraft:snowball",
-              "minecraft:sugar",
-              "raft:coconut"
+              "minecraft:sugar"
             ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_tag_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:crops/coconut"
           }
         ]
       },
@@ -35,6 +35,7 @@
   "requirements": [
     [
       "has_ingredient",
+      "has_tag_0",
       "has_the_recipe"
     ]
   ],

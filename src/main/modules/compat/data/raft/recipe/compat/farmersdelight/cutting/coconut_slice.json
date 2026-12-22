@@ -1,0 +1,31 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "farmersdelight",
+        "ecologics"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "ecologics:coconut_slice"
+      ]
+    }
+  ],
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    "#c:crops/coconut"
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 3,
+        "id": "ecologics:coconut_slice"
+      }
+    }
+  ],
+  "tool": "#c:tools/knife"
+}

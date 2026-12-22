@@ -20,7 +20,7 @@ Script commands (one per line, `#` comments):
 | `hud on/off`, `third on/off`, `gui <n>`, `rd <n>` | HUD, third person camera, GUI scale, render distance |
 | `use`, `attack`, `sneak`, `hold <use/attack/forward/jump/sneak> <ticks>` | input |
 | `click <x> <y>`, `rclick <x> <y>`, `cursor <x> <y>` | left / right mouse click at a window position, or just move the cursor |
-| `keyc <letter or code>` | press a raw key, e.g. `keyc u` |
+| `keyc <letter or code>` | press a raw key, e.g. `keyc u` (codes: `InputConstants`, SDL scan codes) |
 | `type <text>` | type text into the focused text box (e.g. the JEI search field after clicking it) |
 | `sneakuse` | hold sneak and press use |
 | `esc` | close the open screen |
@@ -38,6 +38,10 @@ Script commands (one per line, `#` comments):
 | `checktip <label> \| <text>` | passes when the tooltip of the item in the player's main hand contains the text; `tooltip` just logs it (`TOOLTIP` line) |
 | `checkloot <label> \| <table> <rolls> <item> <none\|some>` | rolls a loot table (block tables as broken by hand, others like a chest at the player) and passes when the item never comes (`none`) or comes at least once (`some`) |
 | `checklootall <label> \| <item> <rolls> [table ...]` | the same over every loot table but entity tables and the given ones (without a position, so maps do not search): passes when none gives the item |
+| `craft <label> \| <count> <item> \| <slots> [\| <rest>]` | crafts in a real crafting menu like a player: up to 9 slots separated by `;`, items in command syntax (`rocks:starfish[block_state={variation:"red"}]`), `-` for an empty slot. Passes when the result is that (or `nothing`), only `rest` stays in the grid (`2xminecraft:bowl`) and no other recipe gives something else for the same grid |
+| `recipes <label> \| <start of id> <number>` | how many recipes with ids starting like that are loaded |
+| `tagis <label> \| <item tag> <item> ...` | passes when the item tag holds exactly these items |
+| `fishstat <label> \| <catches> <treasure min> <max> <junk min> <max>` | pulls in that many fish with the rod in the player's hand (the game's own `FishingHook.retrieve`, with the player's present luck) and passes when the shares of treasure and junk (percent) are in range |
 | `checktabs <label> \| <item> <present\|absent>` | whether the item is in any Beach Craft creative tab |
 
 Example:
@@ -56,6 +60,9 @@ shot lighthouse
 
 `settle` logs how long it took (`settle took N s`). Chunk generation on the test machine is slow (3–5 min for a new
 area at render distance 8): use `rd 5` and reuse areas within one script. `BC_JFR=/path/x.jfr` records a profile.
+Other mods: jars in `build/run/bctest/mods/` are loaded too (remove them again afterwards), e.g. for the recipes of the
+`compat` module, see `tools/content/compat/tests/`. `BC_LOADER=0.20.1` runs with a newer Fabric Loader when one of them
+needs it.
 `BC_JEI=1` runs the client with JEI (Just Enough Items) installed, to test the recipe viewer plugin.
 
 Errors from the mod (exceptions, missing models/textures) are in `latest.log`; `run.sh` prints the important lines.

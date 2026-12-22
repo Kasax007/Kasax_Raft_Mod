@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:glow_ink_sac",
+    "raft:glow_jelly",
+    {
+      "id": "naturalist:glow_goop",
+      "required": false
+    }
+  ]
+}

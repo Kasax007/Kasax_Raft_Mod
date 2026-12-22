@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "B": "minecraft:bowl",
-    "C": "raft:coconut",
+    "C": "#c:crops/coconut",
     "S": "minecraft:sugar"
   },
   "pattern": [

@@ -12,6 +12,7 @@ import net.kasax.raft.content.world.block.BubbleVentBlock;
 import net.kasax.raft.content.world.block.GiantClamBlock;
 import net.kasax.raft.content.world.block.GlowKelpBlock;
 import net.kasax.raft.content.world.block.GlowKelpPlantBlock;
+import net.kasax.raft.content.world.block.GlowingStarfishBlock;
 import net.kasax.raft.content.world.block.PineappleBushBlock;
 import net.kasax.raft.content.world.block.PineappleCropBlock;
 import net.kasax.raft.content.world.block.ScatterBlock;
@@ -77,6 +78,8 @@ public final class WorldBlocks {
     public static Block STARFISH_ORANGE;
     public static Block STARFISH_PURPLE;
     public static Block STARFISH_RED;
+    public static Block GLOWING_STARFISH_ORANGE, GLOWING_STARFISH_PURPLE, GLOWING_STARFISH_RED, GLOWING_STARFISH_BLUE,
+            GLOWING_STARFISH_PINK;
     public static Block SEA_URCHIN;
     public static Block BARNACLES;
     public static Block TUBE_WORMS;
@@ -106,6 +109,12 @@ public final class WorldBlocks {
     private static BlockBehaviour.Properties seaLife(MapColor color, SoundType sound) {
         return BlockBehaviour.Properties.of().mapColor(color).noCollision().instabreak().sound(sound)
                 .pushReaction(PushReaction.POPPED);
+    }
+
+    /** As bright as the glowing sea anemone. */
+    private static Block glowingStarfish(String colour, MapColor color) {
+        return BcReg.blockWithItem("glowing_starfish_" + colour, GlowingStarfishBlock::new,
+                seaLife(color, SoundType.CORAL_BLOCK).noOcclusion().lightLevel(s -> 10), TAB, tip("glowing_starfish"));
     }
 
     public static void init() {
@@ -200,6 +209,12 @@ public final class WorldBlocks {
                 seaLife(MapColor.COLOR_PURPLE, SoundType.CORAL_BLOCK).noOcclusion(), TAB);
         STARFISH_RED = BcReg.blockWithItem("starfish_red", StarfishBlock::new,
                 seaLife(MapColor.COLOR_RED, SoundType.CORAL_BLOCK).noOcclusion(), TAB);
+        GLOWING_STARFISH_ORANGE = glowingStarfish("orange", MapColor.COLOR_ORANGE);
+        GLOWING_STARFISH_PURPLE = glowingStarfish("purple", MapColor.COLOR_PURPLE);
+        GLOWING_STARFISH_RED = glowingStarfish("red", MapColor.COLOR_RED);
+        // no plain starfish of these colours here: made from the starfish of other mods, or with a dye
+        GLOWING_STARFISH_BLUE = glowingStarfish("blue", MapColor.COLOR_BLUE);
+        GLOWING_STARFISH_PINK = glowingStarfish("pink", MapColor.COLOR_PINK);
         SEA_URCHIN = BcReg.blockWithItem("sea_urchin", SeaUrchinBlock::new,
                 BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(0.3F).sound(SoundType.CORAL_BLOCK)
                         .noOcclusion().pushReaction(PushReaction.POPPED), TAB, tip("sea_urchin"));

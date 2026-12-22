@@ -1,0 +1,30 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "rusticdelight",
+        "farmersdelight"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "rusticdelight:bell_pepper_roll_pink",
+        "rusticdelight:bell_pepper_slice_pink"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "rusticdelight:bell_pepper_slice_pink",
+    "rusticdelight:bell_pepper_slice_pink",
+    "raft:cooked_rice"
+  ],
+  "result": {
+    "count": 2,
+    "id": "rusticdelight:bell_pepper_roll_pink"
+  }
+}

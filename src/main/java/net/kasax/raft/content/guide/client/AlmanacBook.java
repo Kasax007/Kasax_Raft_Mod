@@ -113,7 +113,7 @@ final class AlmanacBook {
                 Section.text("kitchen", "raft:sweet_potato", "raft:chili_pepper", "raft:banana", "raft:rice",
                         "raft:sea_grapes", "raft:wild_banana", "raft:crop_plot"),
                 new Section("pot", "kitchen.pot", List.of("raft:cooking_pot", "raft:island_curry", "raft:seafood_chowder",
-                        "raft:sweet_potato_soup", "raft:fish_trap", "raft:fish_bait", "minecraft:cod"), null, true, false),
+                        "raft:sweet_potato_soup", "raft:starfish_stew", "raft:fish_trap", "raft:fish_bait"), null, true, false),
                 new Section("dishes", "kitchen.dishes", List.of("raft:sushi_roll", "raft:banana_bread", "raft:fruit_salad",
                         "raft:chili_crab", "raft:tropical_smoothie", "raft:coconut_ice_cream", "raft:baked_sweet_potato"),
                         null, true, false))));
@@ -124,9 +124,9 @@ final class AlmanacBook {
                         null, true, false),
                 new Section("tools", "gear.tools", List.of("raft:wreck_compass", "raft:captains_spyglass"), null, true, false),
                 new Section("fishing", "gear.fishing", List.of("raft:driftwood_fishing_rod", "raft:fish_bait",
-                        "raft:golden_lure", "minecraft:fishing_rod"), null, true, false))));
+                        "raft:golden_lure", "minecraft:fishing_rod", "raft:starfish_stew"), null, true, false))));
         list.add(simple("tips", "raft:coconut", "raft:coconut", "raft:hammock", "raft:scarecrow", "raft:bubble_vent",
-                "raft:seashell", "raft:supply_barrel"));
+                "raft:glowing_starfish_orange", "raft:seashell", "raft:supply_barrel"));
         return list;
     }
 

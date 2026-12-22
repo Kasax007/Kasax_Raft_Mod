@@ -132,6 +132,11 @@ import java.util.function.Function;
  *                         the box center cx cy cz, find sets fx fy fz of the nearest hit, height &lt;x&gt; &lt;z&gt; sets hy)
  * freecam x y z yaw pitch | off   detached camera at that eye position (rec: cam=x,y,z,yaw,pitch with to/by/orbit/look)
  * respawn                 if the player is dead (a world saved like that): respawn and close the death screen
+ * craft &lt;label&gt; | &lt;count&gt; &lt;item&gt; | &lt;slots separated by ;&gt; [| &lt;left in the grid&gt;]   craft in a real crafting menu
+ *                         (items in command syntax, - is empty, "nothing" when it must not work); CHECK PASS/FAIL
+ * recipes &lt;label&gt; | &lt;start of the id&gt; &lt;number&gt;,  tagis &lt;label&gt; | &lt;item tag&gt; &lt;item&gt; ...   loaded recipes, tag contents
+ * fishstat &lt;label&gt; | &lt;catches&gt; &lt;treasure min&gt; &lt;max&gt; &lt;junk min&gt; &lt;max&gt;   shares in percent of that many catches
+ *                         with the rod in the player's hand and their present luck
  * sounds &lt;name&gt; | off  log every sound the client starts to OUT/&lt;name&gt;/sounds.jsonl (like rec, without frames)
  * music [constant]       log the music the game would choose now (MUSIC); constant: no pauses between pieces
  * log &lt;text&gt;
@@ -482,8 +487,10 @@ public class BcScript implements FabricClientGameTest {
                 ctx.getInput().pressMouse(InputConstants.MOUSE_BUTTON_RIGHT);
             }
             case "keyc" -> {
-                // keyc <letter or GLFW key code>: press a raw key (keys of other mods, e.g. JEI's R and U)
-                int code = arg.length() == 1 ? Character.toUpperCase(arg.charAt(0)) : Integer.parseInt(arg);
+                // keyc <letter or key code>: press a raw key (keys of other mods, e.g. JEI's R and U). Codes are the ones of
+                // InputConstants, since 26.3 SDL scan codes: A = 4 ... Z = 29
+                int code = arg.length() == 1 && Character.isLetter(arg.charAt(0))
+                        ? InputConstants.KEY_A + Character.toLowerCase(arg.charAt(0)) - 'a' : Integer.parseInt(arg);
                 ctx.getInput().holdKeyFor(code, 2);
             }
             case "type" -> ctx.getInput().typeChars(arg);
@@ -572,6 +579,41 @@ public class BcScript implements FabricClientGameTest {
                     if (net.kasax.raft.content.BcTabs.items(tab).contains(item)) in.add(tab.key().toString());
                 }
                 count(t[1].equals("absent") == in.isEmpty(), a[0], t[0] + " in tabs " + in);
+            }
+            case "craft" -> {
+                // craft <label> | <count> <item> (or nothing) | <up to 9 slots, separated by ;> [| <what stays in the grid>]
+                String[] a = arg.split("\\s*\\|\\s*", -1);
+                var r = need().getServer().computeOnServer(server -> RecipeChecks.craft(server, a[1],
+                        java.util.Arrays.asList(a[2].split("\\s*;\\s*")), a.length > 3 ? a[3] : ""));
+                count(r.ok(), a[0], r.text());
+            }
+            case "recipes" -> {
+                // recipes <label> | <start of the recipe id> <number>
+                String[] a = arg.split("\\s*\\|\\s*", 2);
+                String[] t = a[1].split("\\s+");
+                var r = need().getServer().computeOnServer(server -> RecipeChecks.recipes(server, t[0], Integer.parseInt(t[1])));
+                count(r.ok(), a[0], r.text());
+            }
+            case "tagis" -> {
+                // tagis <label> | <item tag> <item> ...: the tag holds exactly these items
+                String[] a = arg.split("\\s*\\|\\s*", 2);
+                List<String> t = List.of(a[1].split("\\s+"));
+                var r = need().getServer().computeOnServer(server -> RecipeChecks.tag(server, t.getFirst(), t.subList(1, t.size())));
+                count(r.ok(), a[0], r.text());
+            }
+            case "fishstat" -> {
+                // fishstat <label> | <catches> <treasure from> <to> <junk from> <to> (percent)
+                String[] a = arg.split("\\s*\\|\\s*", 2);
+                double[] v = nums(a[1]);
+                RecipeChecks.Fishing f = new RecipeChecks.Fishing();
+                for (int left = (int) v[0]; left > 0 && f.error == null; left -= 500) {
+                    int part = Math.min(500, left);
+                    need().getServer().runOnServer(server -> f.reelIn(server, part));
+                    ctx.waitTicks(2);   // a pause, so the server does not fall behind
+                }
+                var r = f.result(java.util.Arrays.copyOfRange(v, 1, 5));
+                count(r.ok(), a[0], r.text());
+                ctx.waitTicks(20);
             }
             case "tooltip" -> LOG.info("[bctest] TOOLTIP {}", ctx.computeOnClient(BcScript::mainHandTooltip));
             case "checks" -> LOG.info("[bctest] CHECKS passed {} failed {}", checksPassed, checksFailed);

@@ -2,6 +2,7 @@ package net.kasax.raft.util;
 
 import net.kasax.raft.Raft;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -23,8 +24,19 @@ public class ModTags {
         /** Items the simple grill accepts as fuel. */
         public static final TagKey<Item> GRILL_FUEL = createTag("grill_fuel");
 
+        // Common tags (namespace c): our items together with those of other mods, so either works in a recipe.
+        /** Starfish of Beach Craft, Naturalist and This Rocks. */
+        public static final TagKey<Item> STARFISH = commonTag("starfish");
+        public static final TagKey<Item> COOKED_RICE = commonTag("foods/cooked_rice");
+        /** Whole coconuts. */
+        public static final TagKey<Item> COCONUTS = commonTag("crops/coconut");
+
         private static TagKey<Item> createTag(String name) {
             return TagKey.create(Registries.ITEM, Raft.id(name));
+        }
+
+        private static TagKey<Item> commonTag(String name) {
+            return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", name));
         }
     }
 

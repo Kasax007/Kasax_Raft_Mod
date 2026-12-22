@@ -539,6 +539,20 @@ def starfish(colour):
     return im
 
 
+def glowing_starfish(colour):
+    """The same starfish, lit from inside: a saturated rim instead of a dark one, a pale middle and white dots."""
+    im = img()
+    paint(im, STAR, {'a': tex.mix(colour, '#000000', 0.14), 'b': tex.mix(colour, '#ffffff', 0.16),
+                     'c': tex.mix(colour, '#fffbe0', 0.46), 'd': tex.mix(colour, '#fffbe0', 0.72)}, 1, 1)
+    for (x, y) in [(7, 3), (7, 5), (3, 6), (5, 6), (10, 6), (12, 6), (6, 9), (9, 9), (5, 11), (10, 11)]:
+        if im.getpixel((x, y))[3]:
+            P(im, x, y, '#fffdf0')
+    # the light gathers in the middle
+    for (x, y) in [(7, 7), (8, 7), (7, 8), (8, 8)]:
+        P(im, x, y, tex.mix(colour, '#fffdf0', 0.86))
+    return im
+
+
 def sea_urchin():
     """core (body), spines (radiating, on the crossed planes)"""
     body = ramp('#64347e', 5, 0.4, 0.05, 0.06)

@@ -66,6 +66,7 @@ Changed your mind? Sneak-click the pot with an empty hand and you get every ingr
 * Island Curry, 3 bowls: cooked rice, chili pepper, sweet potato, coconut
 * Seafood Chowder, 3 bowls: a fish, crab claw or eel fillet, sweet potato, kelp, sea grapes
 * Sweet Potato Soup, 2 bowls: 2 sweet potatoes, chili pepper
+* Starfish Stew, 3 bowls: a starfish, coconut, chili pepper, kelp
 ---
 # The Fish Trap
 Put it in water with open water around it. Every 1 to 2 minutes it catches cod, salmon, tropical fish, crab claws, shells, kelp or sea grapes, now and then a pufferfish or a nautilus shell.
@@ -82,6 +83,7 @@ Hunger in drumsticks; a full bar is 10.
 * Island Curry 5 and Regeneration
 * Seafood Chowder 5 and 60 s Water Breathing
 * Sweet Potato Soup 4
+* Starfish Stew 4 and 5 minutes of Luck II, for fishing
 * Coconut Ice Cream 3: coconut, snowball, sugar, bowl
 * Tropical Smoothie 3 and 60 s Haste: banana, pineapple, sugar, fresh water""",
     },
@@ -120,6 +122,8 @@ Every cast uses one bait and one lure, if loaded, on top of the rod's enchantmen
 * Fish Bait: bites come 5 seconds sooner, like Lure I.
 * Golden Lure: better treasure, like Luck of the Sea II, and bites come 5 seconds sooner.
 With a plain fishing rod, keep bait or a lure in your off hand or bag: each cast uses one.
-In a Fish Trap, bait or a lure makes it catch twice as fast.""",
+In a Fish Trap, bait or a lure makes it catch twice as fast.
+# A lucky meal
+A bowl of Starfish Stew gives Luck II for 5 minutes: more treasure and less junk, as with a Golden Lure on every cast. It counts on top of lures and the rod's enchantments.""",
     },
 }

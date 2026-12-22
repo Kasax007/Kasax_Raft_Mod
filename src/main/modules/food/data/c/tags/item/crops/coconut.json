@@ -1,0 +1,9 @@
+{
+  "values": [
+    "raft:coconut",
+    {
+      "id": "ecologics:coconut",
+      "required": false
+    }
+  ]
+}

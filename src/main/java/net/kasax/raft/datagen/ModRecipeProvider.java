@@ -229,10 +229,10 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 shaped(RecipeCategory.FOOD, ModItems.PINA_COLADA)
                         .pattern(" S ").pattern(" C ").pattern(" B ")
                         .define('S', Items.SUGAR)
-                        .define('C', ModItems.COCONUT)
+                        .define('C', ModTags.Items.COCONUTS)
                         .define('B', Items.BOWL)
                         .unlockedBy(getHasName(Items.SUGAR), has(Items.SUGAR))
-                        .unlockedBy(getHasName(ModItems.COCONUT), has(ModItems.COCONUT))
+                        .unlockedBy(getHasName(ModItems.COCONUT), has(ModTags.Items.COCONUTS))
                         .unlockedBy(getHasName(Items.BOWL), has(Items.BOWL))
                         .save(output);
 
@@ -387,9 +387,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 shaped(RecipeCategory.DECORATIONS, ModBlocks.COCONUT_LANTERN)
                         .pattern("R").pattern("C").pattern("T")
                         .define('R', ModItems.ROPE)
-                        .define('C', ModItems.COCONUT)
+                        .define('C', ModTags.Items.COCONUTS)
                         .define('T', Items.TORCH)
-                        .unlockedBy(getHasName(ModItems.COCONUT), has(ModItems.COCONUT))
+                        .unlockedBy(getHasName(ModItems.COCONUT), has(ModTags.Items.COCONUTS))
                         .save(output);
 
                 // ---- functional ----
@@ -414,15 +414,15 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .save(output);
                 shaped(RecipeCategory.DECORATIONS, ModBlocks.SCARECROW)
                         .pattern(" C ").pattern("STS").pattern(" S ")
-                        .define('C', ModItems.COCONUT)
+                        .define('C', ModTags.Items.COCONUTS)
                         .define('S', Items.STICK)
                         .define('T', ModBlocks.PALM_THATCH)
                         .unlockedBy(getHasName(ModBlocks.PALM_THATCH), has(ModBlocks.PALM_THATCH))
                         .save(output);
                 shapeless(RecipeCategory.FOOD, ModItems.COCONUT_MILK)
-                        .requires(ModItems.COCONUT)
+                        .requires(ModTags.Items.COCONUTS)
                         .requires(Items.GLASS_BOTTLE)
-                        .unlockedBy(getHasName(ModItems.COCONUT), has(ModItems.COCONUT))
+                        .unlockedBy(getHasName(ModItems.COCONUT), has(ModTags.Items.COCONUTS))
                         .save(output);
 
                 // ---- tools ----
