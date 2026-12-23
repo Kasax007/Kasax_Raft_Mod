@@ -12,6 +12,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MobBucketItem;
+import net.minecraft.world.level.material.Fluid;
 import org.jspecify.annotations.Nullable;
 
 /** What goes into an aquarium: animals in buckets, and what belongs under water. */
@@ -34,13 +35,16 @@ public final class AquariumItems {
     }
 
     private static boolean holdsWaterAnimal(Item item) {
-        return item instanceof MobBucketItem && ((BucketItemAccessor) item).raft$content().is(FluidTags.WATER);
+        if (!(item instanceof MobBucketItem)) return false;
+        // buckets of other mods may hold an animal and nothing else
+        Fluid content = ((BucketItemAccessor) item).raft$content();
+        return content != null && content.is(FluidTags.WATER);
     }
 
     static SoundEvent insertSound(ItemStack stack, Kind kind) {
         if (kind == Kind.FISH) {
-            return stack.getItem() instanceof MobBucketItem bucket ? ((MobBucketItemAccessor) bucket).raft$emptySound()
-                    : SoundEvents.BUCKET_EMPTY_FISH;
+            SoundEvent own = stack.getItem() instanceof MobBucketItem bucket ? ((MobBucketItemAccessor) bucket).raft$emptySound() : null;
+            return own != null ? own : SoundEvents.BUCKET_EMPTY_FISH;
         }
         return stack.getItem() instanceof BlockItem item ? item.getBlock().defaultBlockState().getSoundType().getPlaceSound()
                 : SoundEvents.SAND_PLACE;

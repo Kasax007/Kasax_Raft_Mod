@@ -39,6 +39,7 @@ import java.util.function.Function;
  * flicker_bucket  the renderer of this one fails as soon as it moves
  * snail           a plain item in the tag, without any animal
  * ember_bucket    an animal in lava: does not go into an aquarium
+ * hermit_bucket   an animal in a bucket without any fluid or sound: does not go into an aquarium either
  * </pre>
  */
 public class ForeignAnimals implements ModInitializer, ClientModInitializer {
@@ -83,6 +84,7 @@ public class ForeignAnimals implements ModInitializer, ClientModInitializer {
         bucket("ghost_bucket", ghost, Fluids.WATER);
         bucket("flicker_bucket", flicker, Fluids.WATER);
         bucket("ember_bucket", guppy, Fluids.LAVA);
+        item("hermit_bucket", properties -> new MobBucketItem(guppy, null, null, properties.stacksTo(1)));
         item("jelly_bottle", Item::new);
         item("snail", Item::new);
     }

@@ -600,6 +600,14 @@ wait 3 render
 shot menu_foreign
 esc
 wait 5
+cmd item replace entity @p weapon.mainhand with othermod:hermit_bucket
+wait 5
+use
+swait 5
+wait 3
+checkscreen nor one from a bucket without water | AquariumScreen
+esc
+wait 5
 cmd clear @p
 hud off
 pose 232.5 200 8.0 180 25
