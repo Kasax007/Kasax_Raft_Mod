@@ -349,12 +349,14 @@ def sand_part(n, e, s, w):
 
 
 def lid_part(n, e, s, w, tex_key, back):
-    """The surface of the water. back: what one sees of it from below, through a wall."""
+    """The surface of the water. back: what one sees of it from below, through a wall; it ends at the rails, whose lower
+    sides lie in the same plane (the two would flicker)."""
     def build(m):
-        box = (0 if w else 0.5, 15, 0 if n else 0.5), (16 if e else 15.5, 15, 16 if s else 15.5)
-        m.box(*box, tex_key, only=('up',), light=6, collide=False)
+        def box(edge):
+            return (0 if w else edge, 15, 0 if n else edge), (16 if e else 16 - edge, 15, 16 if s else 16 - edge)
+        m.box(*box(0.5), tex_key, only=('up',), light=6, collide=False)
         if back:
-            m.box(*box, back, only=('down',), light=6, collide=False)
+            m.box(*box(1), back, only=('down',), light=6, collide=False)
     return build
 
 
@@ -378,7 +380,9 @@ CORNER_AT = {'north_east': (15, 0), 'south_east': (15, 15), 'south_west': (0, 15
 def post_part(corner, up, down, inner):
     """A brass post. Outer posts stand on the corners of the tank, inner ones where two walls meet in an L. A post goes
     through where a tank follows above (up) or below (down: down to the lid of the floor below, which may reach further).
-    The faces of an inner post are never left out: the tanks beside it are joined, but the post can be seen from outside."""
+    The faces of an inner post are never left out: the tanks beside it are joined, but the post can be seen from outside.
+    Where the tank goes down beside it, it stands in the cut edge of the sand: a hair's breadth before it, or the two
+    would flicker."""
     x, z = CORNER_AT[corner]
 
     def build(m):
@@ -389,6 +393,12 @@ def post_part(corner, up, down, inner):
                 del face['cullface']
         if inner and not up:
             d['faces']['up']['cullface'] = 'up'
+        if inner and not down:
+            for axis, at in ((0, x), (2, z)):
+                if at == 0:
+                    d['from'][axis] -= 0.02
+                else:
+                    d['to'][axis] += 0.02
     return build
 
 

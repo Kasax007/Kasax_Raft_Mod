@@ -1,6 +1,7 @@
 package net.kasax.raft.content.decor.client.aquarium;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.kasax.raft.Raft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.BlockModelRenderState;
 import net.minecraft.client.renderer.block.BlockModelResolver;
@@ -16,23 +17,46 @@ import net.minecraft.world.level.block.state.BlockState;
 final class StillModel {
     private static final BlockDisplayContext CONTEXT = BlockDisplayContext.create();
 
+    private final BlockState state;
     private final BlockModelRenderState model = new BlockModelRenderState();
+    /** A renderer of its own gets a pose of its own: if it gives up half way nothing else is moved. */
+    private final PoseStack inner = new PoseStack();
+    private boolean broken;
     final Extents extents;
 
     StillModel(BlockModelResolver blocks, BlockState state) {
-        blocks.update(model, state, CONTEXT);
-        extents = model.isEmpty() ? new Extents()
-                : Extents.of(collector -> model.submit(new PoseStack(), collector, 0, OverlayTexture.NO_OVERLAY, 0));
+        this.state = state;
+        Extents measured = new Extents();
+        try {
+            blocks.update(model, state, CONTEXT);
+            if (!model.isEmpty()) measured = Extents.of(collector -> model.submit(new PoseStack(), collector, 0, OverlayTexture.NO_OVERLAY, 0));
+        } catch (Throwable t) {
+            broken(t);
+        }
+        extents = measured;
     }
 
+    private void broken(Throwable t) {
+        broken = true;
+        Raft.LOGGER.warn("Cannot show {} in an aquarium", state, t);
+    }
+
+    /** Is there nothing to be seen, or something that cannot be drawn? Its item lies there then. */
     boolean isEmpty() {
-        return extents.isEmpty();
+        return broken || extents.isEmpty();
     }
 
-    void submit(PoseStack pose, SubmitNodeCollector collector, int light) {
+    /** False: it cannot be drawn (any more). */
+    boolean submit(PoseStack pose, SubmitNodeCollector collector, int light) {
+        if (broken) return false;
         if (extents.calls == null) {
-            model.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, 0);
-            return;
+            try {
+                inner.last().set(pose.last());
+                model.submit(inner, collector, light, OverlayTexture.NO_OVERLAY, 0);
+            } catch (Throwable t) {
+                broken(t);
+            }
+            return !broken;
         }
         for (Extents.BlockModelCall call : extents.calls) {
             pose.pushPose();
@@ -41,5 +65,6 @@ final class StillModel {
                     LightCoordsUtil.max(light, model.blockLightCoords), OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
         }
+        return true;
     }
 }

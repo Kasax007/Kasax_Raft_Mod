@@ -5,11 +5,11 @@ import com.mojang.math.Axis;
 import net.kasax.raft.content.world.block.ScatterBlock;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.block.BlockModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
@@ -17,6 +17,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.GrowingPlantHeadBlock;
@@ -32,6 +33,7 @@ import org.joml.Matrix4f;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Random;
+import java.util.function.Function;
 
 /**
  * One thing on the sand of a tank. Blocks (corals, plants, a treasure chest) stand there as small models of themselves,
@@ -82,11 +84,12 @@ final class Decoration {
     private final double room;
 
     /**
+     * @param models the models of blocks
      * @param size   how wide it may be, in pixels
      * @param room   blocks to the nearest glass
      * @param floors how many blocks of the tank there are above its sand
      */
-    Decoration(ItemStack stack, BlockModelResolver blocks, double x, int floor, double z, double size, double room, int floors, long seed) {
+    Decoration(ItemStack stack, Function<BlockState, StillModel> models, double x, int floor, double z, double size, double room, int floors, long seed) {
         this.x = x;
         this.floor = floor;
         this.z = z;
@@ -98,12 +101,12 @@ final class Decoration {
         this.shift = random.nextInt(round);
         size *= 0.9 + 0.1 * random.nextDouble();
         BlockState state = stack.getItem() instanceof BlockItem blockItem && !(blockItem.getBlock() instanceof ScatterBlock)
-                ? inWater(blockItem.getBlock()) : null;
+                ? inWater(blockItem.getBlock(), stack) : null;
         boolean plant = state != null && state.getSoundType() == SoundType.WET_GRASS;
         this.sway = !plant ? 0 : state.is(BlockTags.CORALS) ? 0.2 : 1;
         this.bubbles = state == null ? Bubbles.NONE : state.hasProperty(BlockStateProperties.OPEN) ? Bubbles.OPENING
                 : BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().equals("bubble_vent") ? Bubbles.ALWAYS : Bubbles.NONE;
-        if (state == null || !build(state, blocks, size, floors, random)) build(stack, size);
+        if (state == null || !build(state, models, size, floors, random)) build(stack, size);
         this.room = Math.max(0, room - halfWidth);
     }
 
@@ -118,16 +121,17 @@ final class Decoration {
     }
 
     // ------------------------------------------------------------------------------------------------- models
-    /** How a block looks that stands on the ground of the water. */
-    private static BlockState inWater(Block block) {
+    /** How a block looks that stands on the ground of the water. Some items say themselves which look they have. */
+    private static BlockState inWater(Block block, ItemStack stack) {
         BlockState state = block.defaultBlockState();
+        for (String count : COUNTS) {
+            if (block.getStateDefinition().getProperty(count) instanceof Property<?> property) state = with(state, property, "3");
+        }
+        state = stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY).apply(state);
         state = with(state, BlockStateProperties.WATERLOGGED, true);
         state = with(state, BlockStateProperties.ATTACH_FACE, AttachFace.FLOOR);
         state = with(state, BlockStateProperties.FACING, Direction.UP);
         if (block instanceof MultifaceBlock) state = with(state, MultifaceBlock.getFaceProperty(Direction.DOWN), true);
-        for (String count : COUNTS) {
-            if (block.getStateDefinition().getProperty(count) instanceof Property<?> property) state = with(state, property, "3");
-        }
         return state;
     }
 
@@ -139,14 +143,14 @@ final class Decoration {
         return property.getValue(value).map(v -> state.setValue(property, v)).orElse(state);
     }
 
-    private boolean build(BlockState state, BlockModelResolver blocks, double size, int floors, Random random) {
-        StillModel model = new StillModel(blocks, state);
+    private boolean build(BlockState state, Function<BlockState, StillModel> models, double size, int floors, Random random) {
+        StillModel model = models.apply(state);
         if (model.isEmpty()) return false;
         Extents extents = model.extents;
         if (bubbles == Bubbles.OPENING) {
             BlockState open = state.setValue(BlockStateProperties.OPEN, true);
             if (state.getBlock().getStateDefinition().getProperty("pearl") instanceof Property<?> pearl) open = with(open, pearl, "true");
-            StillModel whenOpen = new StillModel(blocks, open);
+            StillModel whenOpen = models.apply(open);
             if (!whenOpen.isEmpty()) {
                 opened = whenOpen;
                 extents = whenOpen.extents;
@@ -179,12 +183,12 @@ final class Decoration {
                 int count = Math.clamp((int) (water * (0.72 + 0.28 * random.nextDouble()) / piece + 0.35), 1, 64);
                 piece = Math.min(piece, water / count);
                 pieces = new StillModel[count];
-                StillModel body = new StillModel(blocks, stem.defaultBlockState());
+                StillModel body = models.apply(stem.defaultBlockState());
                 for (int i = 0; i < count; i++) pieces[i] = i == count - 1 ? model : body;
             } else {
                 BlockState tall = Blocks.TALL_SEAGRASS.defaultBlockState();
-                pieces = new StillModel[]{new StillModel(blocks, tall.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.LOWER)),
-                        new StillModel(blocks, tall.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER))};
+                pieces = new StillModel[]{models.apply(tall.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.LOWER)),
+                        models.apply(tall.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER))};
             }
             scale = (float) piece;
             bottom = 0;
@@ -241,9 +245,12 @@ final class Decoration {
     }
 
     // ------------------------------------------------------------------------------------------------- drawing
-    /** Draws what of it is in the block {@code from}, whose corner is the origin of the pose. */
-    void submit(BlockPos from, double now, int light, PoseStack pose, SubmitNodeCollector collector) {
-        if (pieces.length <= 1 && from.getY() != floor) return;
+    /**
+     * Draws what of it is in the block {@code from}, whose corner is the origin of the pose. False: its model cannot be
+     * drawn (any more), its item has to take its place.
+     */
+    boolean submit(BlockPos from, double now, int light, PoseStack pose, SubmitNodeCollector collector) {
+        if (pieces.length <= 1 && from.getY() != floor) return true;
         double y = floor - from.getY() + SAND - Math.min(SUNK, height - FLAT);
         if (item != null) {
             pose.pushPose();
@@ -260,8 +267,9 @@ final class Decoration {
             }
             item.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, 0);
             pose.popPose();
-            return;
+            return true;
         }
+        boolean drawn = true;
         for (int i = 0; i < pieces.length; i++) {
             double low = i * piece;
             if (pieces.length > 1 && Mth.floor(y + low + piece / 2) != 0) continue;
@@ -279,8 +287,9 @@ final class Decoration {
             pose.rotateDegrees(Axis.YP, turn);
             pose.scale(scale, scale, scale);
             pose.translate(-middleX, -bottom, -middleZ);
-            (isOpen(now) ? opened : pieces[i]).submit(pose, collector, light);
+            drawn &= (isOpen(now) ? opened : pieces[i]).submit(pose, collector, light);
             pose.popPose();
         }
+        return drawn;
     }
 }

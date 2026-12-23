@@ -14,6 +14,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
+import java.util.IdentityHashMap;
+import java.util.Map;
+
 /**
  * Draws the animals, decorations and bubbles of an aquarium; tank, water, sand and the painted fish are the block's own
  * model. A tank without contents costs nothing.
@@ -22,6 +25,8 @@ public class AquariumRenderer implements BlockEntityRenderer<AquariumBlockEntity
     private static final int VIEW_DISTANCE = 48;
 
     private final BlockModelResolver blocks;
+    /** Models of blocks that stand in aquariums, worked out once. (After a resource reload there is a new renderer.) */
+    private final Map<BlockState, StillModel> models = new IdentityHashMap<>();
 
     public AquariumRenderer(BlockEntityRendererProvider.Context context) {
         this.blocks = context.blockModelResolver();
@@ -32,8 +37,8 @@ public class AquariumRenderer implements BlockEntityRenderer<AquariumBlockEntity
         private int cell;
     }
 
-    BlockModelResolver blockModels() {
-        return blocks;
+    StillModel model(BlockState state) {
+        return models.computeIfAbsent(state, s -> new StillModel(blocks, s));
     }
 
     @Override

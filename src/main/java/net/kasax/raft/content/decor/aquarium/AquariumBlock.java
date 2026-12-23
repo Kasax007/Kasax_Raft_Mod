@@ -113,7 +113,8 @@ public class AquariumBlock extends DecorBlock implements EntityBlock {
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         BlockState joined = AquariumShape.join(state, level, pos);
         if (joined != state) level.setBlock(pos, joined, Block.UPDATE_ALL);
-        AquariumGroup.refresh(level, pos);
+        if (level.getBlockEntity(pos) instanceof AquariumBlockEntity tank) tank.tell();
+        AquariumGroup.refresh(level, pos, false);
     }
 
     @Override

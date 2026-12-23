@@ -94,7 +94,14 @@ public final class AquariumGroup {
         return level instanceof ServerLevel server ? server.getChunkSource().getChunkNow(x, z) != null : level.hasChunk(x, z);
     }
 
-    /** The same, sorted by their place, so that it is the same list from every block of the tank. */
+    static boolean areLoaded(LevelReader level, LongArrayList tanks) {
+        for (int i = 0; i < tanks.size(); i++) {
+            if (!isLoaded(level, BlockPos.getX(tanks.getLong(i)), BlockPos.getZ(tanks.getLong(i)))) return false;
+        }
+        return true;
+    }
+
+    /** The connected tanks sorted by their place, so that it is the same list from every block of the tank. */
     public static LongArrayList sorted(LevelReader level, BlockPos start, int max) {
         LongArrayList tanks = collect(level, start, max);
         tanks.sort(AquariumGroup::compare);
@@ -141,8 +148,11 @@ public final class AquariumGroup {
     /**
      * Tells every block of the big tank whether there are real animals and real decorations in it (the painted ones go
      * then), and the comparators beside it how full it is. Asked by many of its blocks in the same tick it runs once.
+     *
+     * @param arrived the chunk has just been loaded: comparators keep the signal they were saved with until all of the
+     *                tank is there
      */
-    static void refresh(ServerLevel level, BlockPos pos) {
+    static void refresh(ServerLevel level, BlockPos pos, boolean arrived) {
         Refreshed done = REFRESHED.computeIfAbsent(level, l -> new Refreshed());
         if (done.time != level.getGameTime()) {
             done.time = level.getGameTime();
@@ -178,8 +188,16 @@ public final class AquariumGroup {
             BlockState state = level.getBlockState(tank);
             BlockState fitting = state.setValue(AquariumBlock.FISH, fish).setValue(AquariumBlock.DECORATION, decoration);
             if (fitting != state) level.setBlock(tank, fitting, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
-            level.updateNeighbourForOutputSignal(tank, state.getBlock());
+            if (!arrived || !cut && isLoadedAround(level, tank)) level.updateNeighbourForOutputSignal(tank, state.getBlock());
         }
+    }
+
+    /** Looking for comparators two blocks away does not make the game wait for a chunk that is only on its way. */
+    private static boolean isLoadedAround(ServerLevel level, BlockPos pos) {
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            if (!isLoaded(level, pos.getX() + 2 * direction.getStepX(), pos.getZ() + 2 * direction.getStepZ())) return false;
+        }
+        return true;
     }
 
     /** Forget what was looked at in this tick (tanks have just been joined). */

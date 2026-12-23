@@ -3,6 +3,7 @@ package net.kasax.raft.content.decor.client.aquarium;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
 import net.kasax.raft.content.decor.aquarium.AquariumBlockEntity;
 import net.kasax.raft.content.decor.aquarium.AquariumGroup;
@@ -64,7 +65,7 @@ final class AquariumScene {
     private final List<Decoration>[] decorations;
     private final List<Spout>[] spouts;
     private boolean names;
-    /** An animal could not be drawn: the next frame gets a new scene, in which its item swims instead. */
+    /** Something could not be drawn: the next frame gets a new scene, in which its item is there instead. */
     private boolean failed;
 
     private int changes;
@@ -129,10 +130,11 @@ final class AquariumScene {
             spouts[i] = new ArrayList<>(1);
             space.add(BlockPos.getX(pos) - origin.getX(), BlockPos.getY(pos) - origin.getY(), BlockPos.getZ(pos) - origin.getZ());
         }
-        List<Swimmer> before = new ArrayList<>();
+        Long2ObjectOpenHashMap<Swimmer> before = new Long2ObjectOpenHashMap<>();
         Set<AquariumScene> old = new HashSet<>();
         for (AquariumBlockEntity entity : entities) {
-            if (entity.scene instanceof AquariumScene scene && scene.owner == owner && old.add(scene)) before.addAll(scene.swimmers);
+            if (!(entity.scene instanceof AquariumScene scene) || scene.owner != owner || !old.add(scene)) continue;
+            for (Swimmer swimmer : scene.swimmers) before.put(key(swimmer.tank, swimmer.slot), swimmer);
         }
         for (int i = 0; i < entities.size(); i++) {
             AquariumBlockEntity entity = entities.get(i);
@@ -140,7 +142,8 @@ final class AquariumScene {
                 ItemStack stack = entity.getItem(slot);
                 contents[i * AquariumBlockEntity.SLOTS + slot] = stack.copy();
                 if (slot < AquariumBlockEntity.SLOTS_PER_KIND && !stack.isEmpty()) {
-                    swimmers.add(swimmer(before, entity.getBlockPos(), slot, stack));
+                    Swimmer same = before.get(key(entity.getBlockPos(), slot));
+                    swimmers.add(same != null && same.isFor(entity.getBlockPos(), slot, stack) ? same : new Swimmer(entity.getBlockPos(), slot, stack));
                 }
             }
         }
@@ -162,11 +165,8 @@ final class AquariumScene {
         next = new int[swimmers.size()];
     }
 
-    private static Swimmer swimmer(List<Swimmer> before, BlockPos tank, int slot, ItemStack stack) {
-        for (Swimmer swimmer : before) {
-            if (swimmer.isFor(tank, slot, stack)) return swimmer;
-        }
-        return new Swimmer(tank, slot, stack);
+    private static long key(BlockPos tank, int slot) {
+        return tank.asLong() * AquariumBlockEntity.SLOTS_PER_KIND + slot;
     }
 
     /** How many blocks wide the tank is at its widest place: 1, 2 or 3 (that is where big fish have room to turn). */
@@ -246,7 +246,7 @@ final class AquariumScene {
             if (flipZ) pz = 16 - pz;
             double x = floor.getX() + ((swap ? pz : px) + (random.nextDouble() - 0.5) * jitter) / 16;
             double z = floor.getZ() + ((swap ? px : pz) + (random.nextDouble() - 0.5) * jitter) / 16;
-            Decoration decoration = new Decoration(stacks.get(i), owner.blockModels(), x, floor.getY(), z, size,
+            Decoration decoration = new Decoration(stacks.get(i), owner::model, x, floor.getY(), z, size,
                     roomToGlass(floor, floors, x, z), floors, random.nextLong());
             for (int y = floor.getY(); y <= Math.min(decoration.top(), floor.getY() + floors - 1); y++) {
                 decorations[cells.get(BlockPos.asLong(floor.getX(), y, floor.getZ()))].add(decoration);
@@ -367,7 +367,9 @@ final class AquariumScene {
             if (!swimmer.submit(pos, coords, swimmer == named, pose, collector, camera)) failed = true;
         }
         int light = LightCoordsUtil.max(coords, LightCoordsUtil.pack(SHINE, 0));
-        for (Decoration decoration : decorations[cell]) decoration.submit(pos, time, light, pose, collector);
+        for (Decoration decoration : decorations[cell]) {
+            if (!decoration.submit(pos, time, light, pose, collector)) failed = true;
+        }
         List<Spout> rising = spouts[cell];
         if (rising.isEmpty()) return;
         Vector3f right = new Vector3f(1, 0, 0).rotate(camera.orientation);

@@ -21,6 +21,8 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
+import java.util.List;
+
 /**
  * What lies in one tank: three animals (in their buckets) and three decorations, one item per slot. It does not tick;
  * clients get the contents with the chunk and again whenever they change. The big tank it belongs to is an
@@ -38,6 +40,8 @@ public class AquariumBlockEntity extends BaseContainerBlockEntity {
     private static volatile int clientChanges;
 
     private NonNullList<ItemStack> items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
+    /** Server only: the contents as they were last sent to the clients; null when that is not known. */
+    private @Nullable List<ItemStack> told;
     /** Client only: what the renderer keeps for the big tank this one belongs to. */
     public @Nullable Object scene;
 
@@ -126,11 +130,29 @@ public class AquariumBlockEntity extends BaseContainerBlockEntity {
         super.setChanged();
         if (level != null && !level.isClientSide()) {
             serverChanges++;
-            BlockState state = getBlockState();
-            level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
-            // the other blocks of the big tank and their comparators: once per tick, however much changes
-            level.scheduleTick(worldPosition, state.getBlock(), 1);
+            // the clients, the other blocks of the big tank and their comparators: once per tick, however much changes
+            level.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
+            // (after /tick freeze, or too far from everybody for the simulation, there is no such tick for a while)
+            if (level.tickRateManager().isFrozen() || !level.shouldTickBlocksAt(worldPosition)) tell();
         }
+    }
+
+    /**
+     * Sends the contents to the clients if they are not the same as the last time. Hoppers and pipes often take something
+     * out only to put it back, in every tick; nobody has to hear of that.
+     */
+    void tell() {
+        if (level == null || isAsTold()) return;
+        told = items.stream().map(ItemStack::copy).toList();
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
+
+    private boolean isAsTold() {
+        if (told == null) return false;
+        for (int i = 0; i < SLOTS; i++) {
+            if (!ItemStack.matches(told.get(i), items.get(i))) return false;
+        }
+        return true;
     }
 
     // ------------------------------------------------------------------------------------------------- menu
@@ -161,6 +183,8 @@ public class AquariumBlockEntity extends BaseContainerBlockEntity {
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        // a client may get this with the chunk in the middle of a change
+        if (!isAsTold()) told = null;
         return saveCustomOnly(registries);
     }
 

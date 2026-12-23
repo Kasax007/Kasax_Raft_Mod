@@ -50,8 +50,12 @@ public class AquariumMenu extends AbstractContainerMenu {
     }
 
     private AquariumMenu(int containerId, Inventory inventory, AquariumBlockEntity clicked, LongArrayList positions) {
-        this(containerId, inventory, positions.size(), clicked, positions,
-                AquariumGroup.blockEntities(clicked.getLevel(), positions));
+        this(containerId, inventory, clicked, positions, AquariumGroup.blockEntities(clicked.getLevel(), positions));
+    }
+
+    private AquariumMenu(int containerId, Inventory inventory, AquariumBlockEntity clicked, LongArrayList positions,
+                         List<AquariumBlockEntity> shown) {
+        this(containerId, inventory, shown.size(), clicked, positions, shown);
     }
 
     private AquariumMenu(int containerId, Inventory inventory, int tanks, @Nullable AquariumBlockEntity clicked,
@@ -156,6 +160,8 @@ public class AquariumMenu extends AbstractContainerMenu {
         if (clicked == null || positions == null || shown == null) return true;
         if (clicked.isRemoved() || !Container.stillValidBlockEntity(clicked, player)) return false;
         Level level = clicked.getLevel();
+        // a chunk that is about to go may be saved already: what was taken out of a tank there would be in it again later
+        if (!AquariumGroup.areLoaded(level, positions)) return false;
         int changes = AquariumBlockEntity.changes(level);
         if (changes != checked) {
             // some tank came, went or changed: are these still the same blocks of the same big tank?

@@ -43,9 +43,10 @@ final class Swimmer extends Shoal.Fish {
     private final double across;
     private final @Nullable Component name;
 
-    private @Nullable CompletableFuture<Way> coming;
+    private @Nullable CompletableFuture<@Nullable Way> coming;
     private @Nullable Way way;
-    private long shape;
+    /** Of the tank it has found its way in, or is looking for one. */
+    private volatile long shape;
     private double changed = Double.NEGATIVE_INFINITY;
     private double shiftX;
     private double shiftY;
@@ -115,6 +116,8 @@ final class Swimmer extends Shoal.Fish {
         int cy = tank.getY() - origin.getY();
         int cz = tank.getZ() - origin.getZ();
         coming = CompletableFuture.supplyAsync(() -> {
+            // while many things are put into a big tank most ways are out of date before their turn comes
+            if (this.shape != shape) return null;
             SwimPath path = SwimPath.make(space, cx, cy, cz, block, slot, body, speed);
             return new Way(path, origin, space, body, (float) (factor * path.shrink));
         }, Util.backgroundExecutor());

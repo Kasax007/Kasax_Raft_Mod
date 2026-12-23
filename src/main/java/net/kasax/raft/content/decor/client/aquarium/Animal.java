@@ -39,7 +39,10 @@ import java.util.Set;
  * moves in it is set for every frame. Made and drawn by the render thread.
  */
 final class Animal {
+    /** Animals whose renderer has failed. */
     private static final Set<EntityType<?>> BROKEN = new HashSet<>();
+    /** Animals of which a bucket had something in it that they could not take. */
+    private static final Set<EntityType<?>> ODD = new HashSet<>();
     /** Some renderers ask for the id of an animal; these are none of the world's. */
     private static int nextId = -1000;
 
@@ -54,6 +57,8 @@ final class Animal {
     private final float middleX;
     private final float middleY;
     private final float middleZ;
+    /** It is drawn with a pose of its own: if its renderer gives up half way nothing else is moved. */
+    private final PoseStack inner = new PoseStack();
 
     private Animal(Entity entity, EntityRenderState state, Extents extents) {
         this.entity = entity;
@@ -72,34 +77,62 @@ final class Animal {
         EntityType<?> type = typeOf(stack);
         Level level = Minecraft.getInstance().level;
         if (type == null || level == null || BROKEN.contains(type)) return null;
+        Throwable odd;
         try {
-            Entity entity = type.create(level, EntitySpawnReason.LOAD);
-            if (entity == null) return null;
-            entity.setId(nextId--);
-            entity.snapTo(tank.getX() + 0.5, tank.getY() + 0.5, tank.getZ() + 0.5, 0, 0);
-            entity.applyComponentsFromItemStack(entity instanceof TropicalFish ? coloured(stack, seed) : stack);
-            if (entity instanceof Bucketable bucketable) {
-                bucketable.loadFromBucketTag(stack.getOrDefault(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY).copyTag());
-                bucketable.setFromBucket(true);
-            }
-            EntityRenderState state = picture(entity);
-            still(state);
-            Extents extents = Extents.of(collector -> draw(entity, state, new PoseStack(), collector, new CameraRenderState()));
-            if (extents.isEmpty() || extents.sizeZ() < 0.01F || extents.sizeY() < 0.001F) {
-                // drawn in a way that cannot be measured: take the size it has in the world
-                float half = Math.max(0.1F, entity.getBbWidth() / 2);
-                extents.addVertex(-half, 0, -half);
-                extents.addVertex(half, Math.max(0.1F, entity.getBbHeight()), half);
-            }
-            return new Animal(entity, state, extents);
+            return make(type, level, stack, tank, seed, true);
+        } catch (Throwable t) {
+            odd = t;
+        }
+        try {
+            // maybe it is only this bucket, with nonsense in it: the others of its kind have nothing to do with that
+            Animal animal = make(type, level, stack, tank, seed, false);
+            if (ODD.add(type)) Raft.LOGGER.warn("Cannot use what a bucket in an aquarium says about its {}", name(type), odd);
+            return animal;
         } catch (Throwable t) {
             broken(type, t);
             return null;
         }
     }
 
+    /** @param told with what the bucket says about it */
+    private static @Nullable Animal make(EntityType<?> type, Level level, ItemStack stack, BlockPos tank, long seed, boolean told) {
+        Entity entity = type.create(level, EntitySpawnReason.LOAD);
+        if (entity == null) return null;
+        entity.setId(nextId--);
+        entity.snapTo(tank.getX() + 0.5, tank.getY() + 0.5, tank.getZ() + 0.5, 0, 0);
+        if (told) entity.applyComponentsFromItemStack(entity instanceof TropicalFish ? coloured(stack, seed) : stack);
+        if (entity instanceof Bucketable bucketable) {
+            if (told) bucketable.loadFromBucketTag(stack.getOrDefault(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY).copyTag());
+            bucketable.setFromBucket(true);
+        }
+        EntityRenderState state = picture(entity);
+        still(state);
+        return new Animal(entity, state, measure(entity, state));
+    }
+
+    private static Extents measure(Entity entity, EntityRenderState state) {
+        Extents extents;
+        try {
+            extents = Extents.of(collector -> draw(entity, state, new PoseStack(), collector, new CameraRenderState()));
+        } catch (Throwable t) {
+            // it may still work in the game: some renderers want the game's own collector and nothing else
+            extents = new Extents();
+        }
+        if (extents.isEmpty() || extents.sizeZ() < 0.01F || extents.sizeY() < 0.001F) {
+            // drawn in a way that cannot be measured: take the size it has in the world
+            float half = Math.max(0.1F, entity.getBbWidth() / 2);
+            extents.addVertex(-half, 0, -half);
+            extents.addVertex(half, Math.max(0.1F, entity.getBbHeight()), half);
+        }
+        return extents;
+    }
+
     private static void broken(EntityType<?> type, Throwable t) {
-        if (BROKEN.add(type)) Raft.LOGGER.warn("Cannot show {} in an aquarium", BuiltInRegistries.ENTITY_TYPE.getKey(type), t);
+        if (BROKEN.add(type)) Raft.LOGGER.warn("Cannot show {} in an aquarium", name(type), t);
+    }
+
+    private static Identifier name(EntityType<?> type) {
+        return BuiltInRegistries.ENTITY_TYPE.getKey(type);
     }
 
     private static @Nullable EntityType<?> typeOf(ItemStack stack) {
@@ -171,34 +204,27 @@ final class Animal {
 
     /** Its renderer has given up: from now on the items swim themselves. */
     boolean isBroken() {
-        return !own && BROKEN.contains(entity.getType());
+        return BROKEN.contains(entity.getType());
     }
 
     /** Draws it with its middle at the origin, looking to +z, as big as it is in the world. False: it could not be drawn. */
     boolean submit(float age, int light, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
         if (isBroken()) return false;
-        if (own) {
-            state.ageInTicks = age;
-            state.lightCoords = light;
-            pose.pushPose();
-            pose.translate(-middleX, -middleY, -middleZ);
-            draw(entity, state, pose, collector, camera);
-            pose.popPose();
-            return true;
-        }
         try {
-            int tick = Mth.floor(age);
-            if (tick != entity.tickCount) {
-                entity.tickCount = tick;
-                if (entity instanceof LivingEntity living) living.walkAnimation.update(0.4F, 0.4F, 1.0F);
+            if (own) {
+                state.ageInTicks = age;
+            } else {
+                int tick = Mth.floor(age);
+                if (tick != entity.tickCount) {
+                    entity.tickCount = tick;
+                    if (entity instanceof LivingEntity living) living.walkAnimation.update(0.4F, 0.4F, 1.0F);
+                }
+                ((EntityWaterAccessor) entity).raft$setInWater(true);
+                renderer(entity).extractRenderState(entity, state, age - tick);
+                still(state);
             }
-            ((EntityWaterAccessor) entity).raft$setInWater(true);
-            renderer(entity).extractRenderState(entity, state, age - tick);
-            still(state);
             state.lightCoords = light;
-            // a pose of its own: if this renderer gives up half way nothing else is moved
-            PoseStack inner = new PoseStack();
-            inner.mulPose(pose.last().pose());
+            inner.last().set(pose.last());
             inner.translate(-middleX, -middleY, -middleZ);
             draw(entity, state, inner, collector, camera);
             return true;
