@@ -8,6 +8,7 @@ import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.kasax.raft.Raft;
 import net.kasax.raft.block.ModBlocks;
+import net.kasax.raft.content.decor.DecorBlocks;
 import net.kasax.raft.content.food.FoodContent;
 import net.kasax.raft.content.food.block.PotRecipes;
 import net.kasax.raft.content.gear.GearContent;
@@ -24,7 +25,7 @@ import java.util.List;
  * Optional JEI support (loaded through the {@code jei_mod_plugin} entrypoint only when JEI is installed; nothing
  * else in the mod refers to JEI). Recipe pages for the Beach Craft mechanics that have no crafting recipe:
  * the cooking pot, the fish trap and growing the island crops; and info pages for bait, the golden lure, the
- * Driftwood Fishing Rod, the cooking pot, the fish trap and the crop plot.
+ * Driftwood Fishing Rod, the cooking pot, the fish trap, the crop plot and the aquarium.
  */
 @JeiPlugin
 public class BcJeiPlugin implements IModPlugin {
@@ -55,6 +56,7 @@ public class BcJeiPlugin implements IModPlugin {
         info(registration, GearContent.SLIME_BOOTS, "slime_boots");
         info(registration, GearContent.SLIME_SLINGSHOT, "slime_slingshot");
         info(registration, GearContent.INFINITE_STEAK, "infinite_steak");
+        info(registration, DecorBlocks.AQUARIUM, "aquarium");
     }
 
     private static void info(IRecipeRegistration registration, ItemLike item, String key) {

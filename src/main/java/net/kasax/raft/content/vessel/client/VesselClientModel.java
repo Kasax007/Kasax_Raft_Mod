@@ -1,5 +1,6 @@
 package net.kasax.raft.content.vessel.client;
 
+import net.kasax.raft.content.decor.aquarium.AquariumBlock;
 import net.kasax.raft.content.vessel.block.HelmBlock;
 import org.jspecify.annotations.Nullable;
 
@@ -98,6 +99,10 @@ final class VesselClientModel {
                 shown = shown.setValue(HelmBlock.PART, HelmBlock.Part.BASE);
                 wheel = new BlockModelRenderState();
                 resolver.update(wheel, e.getValue().setValue(HelmBlock.PART, HelmBlock.Part.WHEEL), CONTEXT);
+            }
+            if (shown.getBlock() instanceof AquariumBlock) {
+                // at sea only the blocks are drawn, not what swims in them: the painted fish then
+                shown = AquariumBlock.painted(shown);
             }
             BlockModelRenderState model = new BlockModelRenderState();
             resolver.update(model, shown, CONTEXT);

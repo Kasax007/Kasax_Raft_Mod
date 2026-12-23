@@ -1,7 +1,4122 @@
 {
-  "variants": {
-    "": {
-      "model": "raft:block/aquarium"
+  "multipart": [
+    {
+      "when": {
+        "down": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/base"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/sand_0000"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_0000"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "up": "false",
+            "north": "false",
+            "east": "false",
+            "south": "false",
+            "west": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_0000_clear"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "true",
+        "east": "false",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/sand_1000"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "true",
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_1000"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "up": "false",
+            "north": "true",
+            "east": "false",
+            "south": "false",
+            "west": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_1000_clear"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false",
+        "east": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/sand_0100"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "east": "true",
+        "south": "false",
+        "west": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_0100"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "up": "false",
+            "north": "false",
+            "east": "true",
+            "south": "false",
+            "west": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_0100_clear"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "true",
+        "east": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/sand_1100"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "true",
+        "east": "true",
+        "south": "false",
+        "west": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_1100"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "up": "false",
+            "north": "true",
+            "east": "true",
+            "south": "false",
+            "west": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_1100_clear"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false",
+        "east": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/sand_0010"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "east": "false",
+        "south": "true",
+        "west": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_0010"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "up": "false",
+            "north": "false",
+            "east": "false",
+            "south": "true",
+            "west": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_0010_clear"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "true",
+        "east": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/sand_1010"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "true",
+        "east": "false",
+        "south": "true",
+        "west": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_1010"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "up": "false",
+            "north": "true",
+            "east": "false",
+            "south": "true",
+            "west": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_1010_clear"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false",
+        "east": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/sand_0110"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "east": "true",
+        "south": "true",
+        "west": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_0110"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "up": "false",
+            "north": "false",
+            "east": "true",
+            "south": "true",
+            "west": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_0110_clear"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "true",
+        "east": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/sand_1110"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "true",
+        "east": "true",
+        "south": "true",
+        "west": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_1110"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "up": "false",
+            "north": "true",
+            "east": "true",
+            "south": "true",
+            "west": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_1110_clear"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/sand_0001"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_0001"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "up": "false",
+            "north": "false",
+            "east": "false",
+            "south": "false",
+            "west": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_0001_clear"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "true",
+        "east": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/sand_1001"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "true",
+        "east": "false",
+        "south": "false",
+        "west": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_1001"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "up": "false",
+            "north": "true",
+            "east": "false",
+            "south": "false",
+            "west": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_1001_clear"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false",
+        "east": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/sand_0101"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "east": "true",
+        "south": "false",
+        "west": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_0101"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "up": "false",
+            "north": "false",
+            "east": "true",
+            "south": "false",
+            "west": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_0101_clear"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "true",
+        "east": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/sand_1101"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "true",
+        "east": "true",
+        "south": "false",
+        "west": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_1101"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "up": "false",
+            "north": "true",
+            "east": "true",
+            "south": "false",
+            "west": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_1101_clear"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false",
+        "east": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/sand_0011"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "east": "false",
+        "south": "true",
+        "west": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_0011"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "up": "false",
+            "north": "false",
+            "east": "false",
+            "south": "true",
+            "west": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_0011_clear"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "true",
+        "east": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/sand_1011"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "true",
+        "east": "false",
+        "south": "true",
+        "west": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_1011"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "up": "false",
+            "north": "true",
+            "east": "false",
+            "south": "true",
+            "west": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_1011_clear"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false",
+        "east": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/sand_0111"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "east": "true",
+        "south": "true",
+        "west": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_0111"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "up": "false",
+            "north": "false",
+            "east": "true",
+            "south": "true",
+            "west": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_0111_clear"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "true",
+        "east": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/sand_1111"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "true",
+        "east": "true",
+        "south": "true",
+        "west": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_1111"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "up": "false",
+            "north": "true",
+            "east": "true",
+            "south": "true",
+            "west": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/lid_1111_clear"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/rail_north"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/rail_south"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "west": "false",
+        "north": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/rail_west_00"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "west": "false",
+        "north": "true",
+        "south": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/rail_west_10"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "west": "false",
+        "north": "false",
+        "south": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/rail_west_01"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "west": "false",
+        "north": "true",
+        "south": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/rail_west_11"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/rail_east_00"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "east": "false",
+        "north": "true",
+        "south": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/rail_east_10"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "east": "false",
+        "north": "false",
+        "south": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/rail_east_01"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "east": "false",
+        "north": "true",
+        "south": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/rail_east_11"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "up": "false",
+        "down": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/post_north_east_00"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "true",
+        "north_east": "true",
+        "up": "false",
+        "down": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/inner_north_east_00"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "up": "true",
+        "down": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/post_north_east_10"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "true",
+        "north_east": "true",
+        "up": "true",
+        "down": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/inner_north_east_10"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "up": "false",
+        "down": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/post_north_east_01"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "true",
+        "north_east": "true",
+        "up": "false",
+        "down": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/inner_north_east_01"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "up": "true",
+        "down": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/post_north_east_11"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "true",
+        "north_east": "true",
+        "up": "true",
+        "down": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/inner_north_east_11"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "down": "true",
+        "north_east": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/step_north"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "up": "false",
+        "down": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/post_south_east_00"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "south": "true",
+        "south_east": "true",
+        "up": "false",
+        "down": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/inner_south_east_00"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "up": "true",
+        "down": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/post_south_east_10"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "south": "true",
+        "south_east": "true",
+        "up": "true",
+        "down": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/inner_south_east_10"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "up": "false",
+        "down": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/post_south_east_01"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "south": "true",
+        "south_east": "true",
+        "up": "false",
+        "down": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/inner_south_east_01"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "up": "true",
+        "down": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/post_south_east_11"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "south": "true",
+        "south_east": "true",
+        "up": "true",
+        "down": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/inner_south_east_11"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "down": "true",
+        "south_east": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/step_east"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false",
+        "up": "false",
+        "down": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/post_south_west_00"
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "west": "true",
+        "south_west": "true",
+        "up": "false",
+        "down": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/inner_south_west_00"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false",
+        "up": "true",
+        "down": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/post_south_west_10"
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "west": "true",
+        "south_west": "true",
+        "up": "true",
+        "down": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/inner_south_west_10"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false",
+        "up": "false",
+        "down": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/post_south_west_01"
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "west": "true",
+        "south_west": "true",
+        "up": "false",
+        "down": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/inner_south_west_01"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false",
+        "up": "true",
+        "down": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/post_south_west_11"
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "west": "true",
+        "south_west": "true",
+        "up": "true",
+        "down": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/inner_south_west_11"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "down": "true",
+        "south_west": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/step_south"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "false",
+        "up": "false",
+        "down": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/post_north_west_00"
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "north": "true",
+        "north_west": "true",
+        "up": "false",
+        "down": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/inner_north_west_00"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "false",
+        "up": "true",
+        "down": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/post_north_west_10"
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "north": "true",
+        "north_west": "true",
+        "up": "true",
+        "down": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/inner_north_west_10"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "false",
+        "up": "false",
+        "down": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/post_north_west_01"
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "north": "true",
+        "north_west": "true",
+        "up": "false",
+        "down": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/inner_north_west_01"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "false",
+        "up": "true",
+        "down": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/post_north_west_11"
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "north": "true",
+        "north_west": "true",
+        "up": "true",
+        "down": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/inner_north_west_11"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "down": "true",
+        "north_west": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/step_west"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "west": "false",
+        "up": "false",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0000"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "true",
+        "west": "false",
+        "up": "false",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1000"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "west": "true",
+        "up": "false",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0100"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "true",
+        "west": "true",
+        "up": "false",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1100"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "west": "false",
+        "up": "true",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0010"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "true",
+        "west": "false",
+        "up": "true",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1010"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "west": "true",
+        "up": "true",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0110"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "true",
+        "west": "true",
+        "up": "true",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1110"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "west": "false",
+        "up": "false",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0001"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "true",
+        "west": "false",
+        "up": "false",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1001"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "west": "true",
+        "up": "false",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0101"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "true",
+        "west": "true",
+        "up": "false",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1101"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "west": "false",
+        "up": "true",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0011"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "true",
+        "west": "false",
+        "up": "true",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1011"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "west": "true",
+        "up": "true",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0111"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "true",
+        "west": "true",
+        "up": "true",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1111"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "north": "false",
+            "east": "false",
+            "west": "false",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0000_clear"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "north": "false",
+            "east": "true",
+            "west": "false",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1000_clear"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "north": "false",
+            "east": "false",
+            "west": "true",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0100_clear"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "north": "false",
+            "east": "true",
+            "west": "true",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1100_clear"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "north": "false",
+            "east": "false",
+            "west": "false",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0010_clear"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "north": "false",
+            "east": "true",
+            "west": "false",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1010_clear"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "north": "false",
+            "east": "false",
+            "west": "true",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0110_clear"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "north": "false",
+            "east": "true",
+            "west": "true",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1110_clear"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "north": "false",
+            "east": "false",
+            "west": "false",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0001_clear"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "north": "false",
+            "east": "true",
+            "west": "false",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1001_clear"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "north": "false",
+            "east": "false",
+            "west": "true",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0101_clear"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "north": "false",
+            "east": "true",
+            "west": "true",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1101_clear"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "north": "false",
+            "east": "false",
+            "west": "false",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0011_clear"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "north": "false",
+            "east": "true",
+            "west": "false",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1011_clear"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "north": "false",
+            "east": "false",
+            "west": "true",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0111_clear"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "north": "false",
+            "east": "true",
+            "west": "true",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1111_clear"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "north": "false",
+        "up": "false",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0000",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "true",
+        "north": "false",
+        "up": "false",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1000",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "north": "true",
+        "up": "false",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0100",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "true",
+        "north": "true",
+        "up": "false",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1100",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "north": "false",
+        "up": "true",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0010",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "true",
+        "north": "false",
+        "up": "true",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1010",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "north": "true",
+        "up": "true",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0110",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "true",
+        "north": "true",
+        "up": "true",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1110",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "north": "false",
+        "up": "false",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0001",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "true",
+        "north": "false",
+        "up": "false",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1001",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "north": "true",
+        "up": "false",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0101",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "true",
+        "north": "true",
+        "up": "false",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1101",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "north": "false",
+        "up": "true",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0011",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "true",
+        "north": "false",
+        "up": "true",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1011",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "north": "true",
+        "up": "true",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0111",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "south": "true",
+        "north": "true",
+        "up": "true",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1111",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "east": "false",
+            "south": "false",
+            "north": "false",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0000_clear",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "east": "false",
+            "south": "true",
+            "north": "false",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1000_clear",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "east": "false",
+            "south": "false",
+            "north": "true",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0100_clear",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "east": "false",
+            "south": "true",
+            "north": "true",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1100_clear",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "east": "false",
+            "south": "false",
+            "north": "false",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0010_clear",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "east": "false",
+            "south": "true",
+            "north": "false",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1010_clear",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "east": "false",
+            "south": "false",
+            "north": "true",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0110_clear",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "east": "false",
+            "south": "true",
+            "north": "true",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1110_clear",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "east": "false",
+            "south": "false",
+            "north": "false",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0001_clear",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "east": "false",
+            "south": "true",
+            "north": "false",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1001_clear",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "east": "false",
+            "south": "false",
+            "north": "true",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0101_clear",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "east": "false",
+            "south": "true",
+            "north": "true",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1101_clear",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "east": "false",
+            "south": "false",
+            "north": "false",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0011_clear",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "east": "false",
+            "south": "true",
+            "north": "false",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1011_clear",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "east": "false",
+            "south": "false",
+            "north": "true",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0111_clear",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "east": "false",
+            "south": "true",
+            "north": "true",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1111_clear",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "up": "false",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0000",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "true",
+        "east": "false",
+        "up": "false",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1000",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false",
+        "east": "true",
+        "up": "false",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0100",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "true",
+        "east": "true",
+        "up": "false",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1100",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "up": "true",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0010",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "true",
+        "east": "false",
+        "up": "true",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1010",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false",
+        "east": "true",
+        "up": "true",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0110",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "true",
+        "east": "true",
+        "up": "true",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1110",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "up": "false",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0001",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "true",
+        "east": "false",
+        "up": "false",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1001",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false",
+        "east": "true",
+        "up": "false",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0101",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "true",
+        "east": "true",
+        "up": "false",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1101",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "up": "true",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0011",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "true",
+        "east": "false",
+        "up": "true",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1011",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false",
+        "east": "true",
+        "up": "true",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0111",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "true",
+        "east": "true",
+        "up": "true",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1111",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0000_clear",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "south": "false",
+            "west": "true",
+            "east": "false",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1000_clear",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "south": "false",
+            "west": "false",
+            "east": "true",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0100_clear",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "south": "false",
+            "west": "true",
+            "east": "true",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1100_clear",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0010_clear",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "south": "false",
+            "west": "true",
+            "east": "false",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1010_clear",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "south": "false",
+            "west": "false",
+            "east": "true",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0110_clear",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "south": "false",
+            "west": "true",
+            "east": "true",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1110_clear",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0001_clear",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "south": "false",
+            "west": "true",
+            "east": "false",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1001_clear",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "south": "false",
+            "west": "false",
+            "east": "true",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0101_clear",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "south": "false",
+            "west": "true",
+            "east": "true",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1101_clear",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0011_clear",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "south": "false",
+            "west": "true",
+            "east": "false",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1011_clear",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "south": "false",
+            "west": "false",
+            "east": "true",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0111_clear",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "south": "false",
+            "west": "true",
+            "east": "true",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1111_clear",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0000",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1000",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0100",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1100",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0010",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1010",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0110",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "down": "false",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1110",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0001",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1001",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0101",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1101",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0011",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1011",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0111",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "down": "true",
+        "fish": "false",
+        "decoration": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1111",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "west": "false",
+            "north": "false",
+            "south": "false",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0000_clear",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "west": "false",
+            "north": "true",
+            "south": "false",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1000_clear",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "west": "false",
+            "north": "false",
+            "south": "true",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0100_clear",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "west": "false",
+            "north": "true",
+            "south": "true",
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1100_clear",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "west": "false",
+            "north": "false",
+            "south": "false",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0010_clear",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "west": "false",
+            "north": "true",
+            "south": "false",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1010_clear",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "west": "false",
+            "north": "false",
+            "south": "true",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0110_clear",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "west": "false",
+            "north": "true",
+            "south": "true",
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1110_clear",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "west": "false",
+            "north": "false",
+            "south": "false",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0001_clear",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "west": "false",
+            "north": "true",
+            "south": "false",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1001_clear",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "west": "false",
+            "north": "false",
+            "south": "true",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0101_clear",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "west": "false",
+            "north": "true",
+            "south": "true",
+            "up": "false",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1101_clear",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "west": "false",
+            "north": "false",
+            "south": "false",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0011_clear",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "west": "false",
+            "north": "true",
+            "south": "false",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1011_clear",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "west": "false",
+            "north": "false",
+            "south": "true",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_0111_clear",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "west": "false",
+            "north": "true",
+            "south": "true",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "OR": [
+              {
+                "fish": "true"
+              },
+              {
+                "decoration": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "raft:block/aquarium/wall_1111_clear",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "fish": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/fish_z"
+      }
+    },
+    {
+      "when": {
+        "fish": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/fish_x"
+      }
+    },
+    {
+      "when": {
+        "fish": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/fish_west"
+      }
+    },
+    {
+      "when": {
+        "fish": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/fish_east"
+      }
+    },
+    {
+      "when": {
+        "fish": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/fish_north"
+      }
+    },
+    {
+      "when": {
+        "fish": "false",
+        "south": "true"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/fish_south"
+      }
+    },
+    {
+      "when": {
+        "decoration": "false",
+        "down": "false",
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "raft:block/aquarium/plants"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "decoration": "false",
+            "down": "false"
+          },
+          {
+            "OR": [
+              {
+                "north": "true"
+              },
+              {
+                "east": "true"
+              },
+              {
+                "south": "true"
+              },
+              {
+                "west": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": [
+        {
+          "model": "raft:block/aquarium/plants"
+        },
+        {
+          "model": "raft:block/aquarium/plants",
+          "y": 90
+        },
+        {
+          "model": "raft:block/aquarium/plants",
+          "y": 180
+        },
+        {
+          "model": "raft:block/aquarium/plants",
+          "y": 270
+        }
+      ]
     }
-  }
+  ]
 }

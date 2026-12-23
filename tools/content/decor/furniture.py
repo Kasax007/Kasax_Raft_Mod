@@ -1,12 +1,12 @@
-"""Furniture and home decor: hammock, deck chair, umbrellas, cushions, rug, tables, chairs, shelf, wind chime,
-aquarium and hanging planter."""
+"""Furniture and home decor: hammock, deck chair, umbrellas, cushions, rug, tables, chairs, shelf, wind chime and
+hanging planter (the aquarium has its own file, aquarium.py)."""
 import math
 import random
 
 from bclib import assets as A
 from bclib import tex
 
-from content.decor import art
+from content.decor import aquarium, art
 from content.decor.art import P, fill
 from content.decor.lights import small_item
 from content.decor.mdl import Model, M, rid, facing_variants, shape
@@ -351,52 +351,6 @@ def wind_chime():
     small_item('wind_chime', 'block/wind_chime', 1.0, 0.0)
 
 
-def aquarium():
-    # water + glass (translucent, blue tint, bright edge highlights)
-    wg = art.img()
-    for y in range(16):
-        for x in range(16):
-            a = 96 + (y * 3)
-            c = tex.mix('#7ad0f0', '#2a78c0', y / 15)
-            wg.putpixel((x, y), c[:3] + (min(170, a),))
-    for i in range(3, 9):
-        P(wg, i - 2, i, (230, 250, 255, 190))
-    art.save(wg, 'block/aquarium_glass')
-    # fish swimming (animated), transparent background
-    frames = []
-    fishes = [(2, 4, '#ff8a2a', '#fff2e0', 1), (9, 9, '#3ab8ff', '#ffe23a', -1), (5, 12, '#ffd23a', '#2a2a3a', 1)]
-    for f in range(16):
-        im = art.img()
-        for (x0, y0, body, stripe, d) in fishes:
-            x = (x0 + f * d) % 16
-            pts = [(0, 0, body), (1, 0, stripe), (2, 0, body), (-1, -1, body), (-1, 1, body), (1, -1, body),
-                   (1, 1, body), (3, 0, '#1a1a1a')] if d > 0 else \
-                  [(0, 0, body), (-1, 0, stripe), (-2, 0, body), (1, -1, body), (1, 1, body), (-1, -1, body),
-                   (-1, 1, body), (-3, 0, '#1a1a1a')]
-            for (dx, dy, c) in pts:
-                P(im, (x + dx) % 16, y0 + dy, c)
-        frames.append(im)
-    art.save_anim(frames, 'block/aquarium_fish', frametime=3)
-    m = Model({'glass': 'block/aquarium_glass', 'frame': 'block/decor_teak', 'sand': 'minecraft:block/sand',
-               'fish': 'block/aquarium_fish', 'grass': 'minecraft:block/seagrass', 'coral': 'minecraft:block/tube_coral_fan',
-               'brass': 'block/decor_brass'}, particle='block/aquarium_glass')
-    m.box((0, 0, 0), (16, 2, 16), 'frame', cull=True)
-    for (a, b) in (((0, 15, 0), (16, 16, 1)), ((0, 15, 15), (16, 16, 16)), ((0, 15, 1), (1, 16, 15)), ((15, 15, 1), (16, 16, 15))):
-        m.box(a, b, 'brass', cull=True, collide=False)
-    for (x, z) in ((0, 0), (15, 0), (0, 15), (15, 15)):
-        m.box((x, 2, z), (x + 1, 15, z + 1), 'brass', cull=True, collide=False)
-    m.box((1, 2, 1), (15, 3.5, 15), 'sand', collide=False)
-    m.cross(4, 11.5, 2.5, 3.5, 13, 'grass')
-    m.cross(11.5, 4.5, 2, 3.5, 7.5, 'coral')
-    m.plane_z(1.5, 5, 14.5, 13, 8, 'fish', uv=[1.5, 2, 14.5, 10])
-    m.plane_x(1.5, 6, 14.5, 12, 6.5, 'fish', uv=[0, 6, 13, 12])
-    m.box((0.5, 2, 0.5), (15.5, 15, 15.5), 'glass', light=6, faces={'down': None}, collide=False)
-    m.write('aquarium')
-    shape('aquarium', [(0, 0, 0, 16, 16, 16)])
-    A.blockstate(M, 'aquarium', {'': {'model': rid('block/aquarium')}})
-    A.block_item(M, 'aquarium')
-
-
 def hanging_planter():
     fl = art.img()
     leaf = art.LEAF
@@ -456,5 +410,5 @@ def build():
     tables_and_chairs()
     driftwood_shelf()
     wind_chime()
-    aquarium()
+    aquarium.build()
     hanging_planter()

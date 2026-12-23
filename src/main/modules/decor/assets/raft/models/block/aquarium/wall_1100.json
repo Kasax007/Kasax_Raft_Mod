@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "glass_plain": "raft:block/aquarium_glass_plain",
+    "particle": "raft:block/aquarium_glass"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        2.0,
+        0.5
+      ],
+      "to": [
+        16.0,
+        15.0,
+        0.5
+      ],
+      "light_emission": 6,
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            1.0,
+            16.0,
+            14.0
+          ],
+          "texture": "#glass_plain"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "sand": "minecraft:block/sand",
+    "particle": "raft:block/aquarium_glass"
+  },
+  "elements": [
+    {
+      "from": [
+        1.0,
+        2.0,
+        0.0
+      ],
+      "to": [
+        15.0,
+        3.5,
+        16.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            16.0
+          ],
+          "texture": "#sand"
+        },
+        "up": {
+          "uv": [
+            1.0,
+            0.0,
+            15.0,
+            16.0
+          ],
+          "texture": "#sand"
+        },
+        "north": {
+          "uv": [
+            1.0,
+            12.5,
+            15.0,
+            14.0
+          ],
+          "texture": "#sand",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            1.0,
+            12.5,
+            15.0,
+            14.0
+          ],
+          "texture": "#sand",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            12.5,
+            16.0,
+            14.0
+          ],
+          "texture": "#sand"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            12.5,
+            16.0,
+            14.0
+          ],
+          "texture": "#sand"
+        }
+      }
+    }
+  ]
+}

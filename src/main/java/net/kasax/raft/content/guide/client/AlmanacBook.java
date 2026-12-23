@@ -108,7 +108,10 @@ final class AlmanacBook {
                 new Section("furniture", "cozy.furniture", List.of("raft:teak_bench", "raft:bar_stool", "raft:sun_lounger",
                         "raft:teak_table", "raft:serving_plate", "raft:palm_shelf", "raft:wicker_basket"), null, true, false),
                 new Section("lights", "cozy.lights", List.of("raft:shell_candle", "raft:sea_glass_lamp", "raft:driftwood_sconce",
-                        "raft:conch_shell", "raft:surfboard_red", "raft:fish_trophy", "raft:shell_tiles"), null, true, false))));
+                        "raft:conch_shell", "raft:surfboard_red", "raft:fish_trophy", "raft:shell_tiles"), null, true, false),
+                new Section("aquarium", "cozy.aquarium", List.of("raft:aquarium", "minecraft:tropical_fish_bucket",
+                        "minecraft:axolotl_bucket", "minecraft:brain_coral", "raft:starfish_orange", "raft:seashell",
+                        "minecraft:comparator"), null, true, false))));
         list.add(new Chapter("kitchen", "raft:island_curry", List.of(
                 Section.text("kitchen", "raft:sweet_potato", "raft:chili_pepper", "raft:banana", "raft:rice",
                         "raft:sea_grapes", "raft:wild_banana", "raft:crop_plot"),

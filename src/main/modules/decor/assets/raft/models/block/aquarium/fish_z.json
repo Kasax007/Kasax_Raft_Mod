@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "fish": "raft:block/aquarium_fish",
+    "particle": "raft:block/aquarium_glass"
+  },
+  "elements": [
+    {
+      "from": [
+        1.5,
+        5.0,
+        8.0
+      ],
+      "to": [
+        14.5,
+        13.0,
+        8.0
+      ],
+      "shade_direction_override": "up",
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            2,
+            14.5,
+            10
+          ],
+          "texture": "#fish"
+        },
+        "south": {
+          "uv": [
+            14.5,
+            2,
+            1.5,
+            10
+          ],
+          "texture": "#fish"
+        }
+      }
+    }
+  ]
+}

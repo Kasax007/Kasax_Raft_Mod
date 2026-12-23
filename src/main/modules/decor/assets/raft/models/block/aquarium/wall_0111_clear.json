@@ -1,0 +1,59 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "glass_deep_clear": "raft:block/aquarium_glass_deep_clear",
+    "glass_deep_back": "raft:block/aquarium_glass_deep_back",
+    "particle": "raft:block/aquarium_glass"
+  },
+  "elements": [
+    {
+      "from": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "to": [
+        15.5,
+        16.0,
+        0.5
+      ],
+      "light_emission": 6,
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#glass_deep_clear"
+        }
+      }
+    },
+    {
+      "from": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "to": [
+        15.5,
+        16.0,
+        0.5
+      ],
+      "light_emission": 6,
+      "faces": {
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            15.5,
+            16.0
+          ],
+          "texture": "#glass_deep_back"
+        }
+      }
+    }
+  ]
+}

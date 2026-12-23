@@ -1,0 +1,79 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "brass": "raft:block/decor_brass",
+    "particle": "raft:block/aquarium_glass"
+  },
+  "elements": [
+    {
+      "from": [
+        15.0,
+        2.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        1.0
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            15.0,
+            15.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#brass"
+        },
+        "up": {
+          "uv": [
+            15.0,
+            0.0,
+            16.0,
+            1.0
+          ],
+          "texture": "#brass",
+          "cullface": "up"
+        },
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            14.0
+          ],
+          "texture": "#brass"
+        },
+        "south": {
+          "uv": [
+            15.0,
+            0.0,
+            16.0,
+            14.0
+          ],
+          "texture": "#brass"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            14.0
+          ],
+          "texture": "#brass"
+        },
+        "east": {
+          "uv": [
+            15.0,
+            0.0,
+            16.0,
+            14.0
+          ],
+          "texture": "#brass"
+        }
+      }
+    }
+  ]
+}

@@ -74,7 +74,7 @@ BLOCKS = {
     'palm_chair': ('Palm Chair', 'axe', 'self'),
     'driftwood_shelf': ('Driftwood Shelf', 'axe', 'self'),
     'wind_chime': ('Wind Chime', 'axe', 'self'),
-    'aquarium': ('Aquarium', 'pickaxe', 'self'),
+    'aquarium': ('Aquarium', 'pickaxe', 'container'),
     'hanging_planter': ('Hanging Planter', 'axe', 'self'),
 }
 ITEMS = {'cannonball': 'Cannonball', 'gold_coin': 'Gold Coin'}

@@ -41,6 +41,18 @@ The Thatch Parasol is two blocks tall and gives shade. The Steel Drum plays the 
 Beach Towels, Rope Rug, Potted Monstera, Coconut Planter, Flower Box, Coral Vase, Shell Garland, Fishing Net, Surfboards (two blocks tall, on a wall), Fish Trophy, Dock Bollard and Bamboo Blinds (right-click to roll them up).
 # Building
 Shell Tiles and Pumice Bricks with stairs, slabs and walls (also in the stonecutter), and the Driftwood Lattice for windows.""",
+        'almanac.raft.cozy.aquarium.title': 'The Aquarium',
+        'almanac.raft.cozy.aquarium.text': """\
+# One big tank
+Put Aquariums side by side or on top of each other and they join into one big tank: no glass between them and one floor of sand, in any shape you like.
+# What goes in
+Every block has room for 3 animals and 3 decorations. Right-click with one of these to put it in:
+* water animals in a bucket: fish, tadpoles, axolotls
+* corals, sea plants, sponges, prismarine
+* shells, starfish, pearls, coins and other treasure
+Right-click with anything else to look inside and take things out again.
+# Hoppers and redstone
+A hopper fills or empties the block it touches. A comparator shows how full the whole tank is.""",
     },
     'food': {
         'almanac.raft.kitchen.title': 'Island Kitchen',

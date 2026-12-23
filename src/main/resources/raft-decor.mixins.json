@@ -2,7 +2,11 @@
   "required": true,
   "package": "net.kasax.raft.content.decor.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": [],
+  "mixins": [
+    "BucketItemAccessor",
+    "EntityWaterAccessor",
+    "MobBucketItemAccessor"
+  ],
   "client": [],
   "injectors": {
     "defaultRequire": 1

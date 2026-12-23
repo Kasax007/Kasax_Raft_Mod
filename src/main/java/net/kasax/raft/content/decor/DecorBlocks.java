@@ -1,8 +1,13 @@
 package net.kasax.raft.content.decor;
 
+import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
+import net.kasax.raft.Raft;
 import net.kasax.raft.content.BcReg;
 import net.kasax.raft.content.BcTabs;
+import net.kasax.raft.content.decor.aquarium.AquariumBlock;
+import net.kasax.raft.content.decor.aquarium.AquariumBlockEntity;
+import net.kasax.raft.content.decor.aquarium.AquariumMenu;
 import net.kasax.raft.content.decor.block.BrazierBlock;
 import net.kasax.raft.content.decor.block.BuoyBlock;
 import net.kasax.raft.content.decor.block.CoinPileBlock;
@@ -22,7 +27,11 @@ import net.kasax.raft.content.decor.block.WindChimeBlock;
 import net.kasax.raft.content.decor.item.BuoyItem;
 import net.kasax.raft.item.custom.TooltipDoubleBlockItem;
 import net.kasax.raft.item.custom.TooltipItem;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -190,8 +199,8 @@ public final class DecorBlocks {
             DecorBlock.create(Config.of("wind_chime").ceiling().water().noCollision(), WindChimeBlock::new),
             props(MapColor.SAND, SoundType.BAMBOO_WOOD, 0.5F).noCollision().pushReaction(PushReaction.POPPED),
             "tooltip.raft.wind_chime");
-    public static final Block AQUARIUM = decor("aquarium", Config.of("aquarium"),
-            light(props(MapColor.WATER, SoundType.GLASS, 1.0F), 6));
+    public static final Block AQUARIUM = add("aquarium", DecorBlock.create(Config.of("aquarium"), AquariumBlock::new),
+            light(props(MapColor.WATER, SoundType.GLASS, 1.0F), 6).pushReaction(PushReaction.IMMOVEABLE), "tooltip.raft.aquarium", "tooltip.raft.aquarium.1");
     public static final Block HANGING_PLANTER = flammable(decor("hanging_planter", Config.of("hanging_planter").ceiling(),
             props(MapColor.PLANT, SoundType.AZALEA, 0.5F).pushReaction(PushReaction.POPPED).ignitedByLava()));
 
@@ -200,6 +209,12 @@ public final class DecorBlocks {
             (pos, state) -> new DecorChestBlockEntity(DecorBlocks.TREASURE_CHEST_ENTITY, pos, state), TREASURE_CHEST);
     public static final BlockEntityType<DecorChestBlockEntity> WOODEN_CRATE_ENTITY = BcReg.blockEntity("wooden_crate",
             (pos, state) -> new DecorChestBlockEntity(DecorBlocks.WOODEN_CRATE_ENTITY, pos, state), WOODEN_CRATE);
+    public static final BlockEntityType<AquariumBlockEntity> AQUARIUM_ENTITY = BcReg.blockEntity("aquarium",
+            AquariumBlockEntity::new, AQUARIUM);
+
+    /** The opening data is the number of tanks the menu shows. */
+    public static final MenuType<AquariumMenu> AQUARIUM_MENU = Registry.register(BuiltInRegistries.MENU, Raft.id("aquarium"),
+            new ExtendedMenuType<>(AquariumMenu::new, ByteBufCodecs.VAR_INT));
 
     // ------------------------------------------------------------------------------------------------- helpers
     private static Block paperLantern(String colour, MapColor mapColor) {
