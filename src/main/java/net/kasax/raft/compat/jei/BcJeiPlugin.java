@@ -52,6 +52,9 @@ public class BcJeiPlugin implements IModPlugin {
         info(registration, GearContent.GOLDEN_LURE, "golden_lure");
         info(registration, GearContent.DRIFTWOOD_FISHING_ROD, "driftwood_fishing_rod");
         info(registration, Items.FISHING_ROD, "fishing_rod");
+        info(registration, GearContent.SLIME_BOOTS, "slime_boots");
+        info(registration, GearContent.SLIME_SLINGSHOT, "slime_slingshot");
+        info(registration, GearContent.INFINITE_STEAK, "infinite_steak");
     }
 
     private static void info(IRecipeRegistration registration, ItemLike item, String key) {

@@ -1142,6 +1142,48 @@ public class BcScript implements FabricClientGameTest {
                 });
                 LOG.info("[bctest] LOOTSTAT {}", res);
             }
+            case "path" -> {
+                // path <ticks>: follows the player for that many client ticks and logs where the way led (PATH line). Sets {rise} and
+                // {drop} (highest and lowest point against the start), {dist} (as the crow flies), {speed} (fastest tick, level, in
+                // blocks per second), {bounces} (turns from falling to rising) and {top2} (height of the first bounce over its turn)
+                int n = Integer.parseInt(arg);
+                List<Vec3> way = new ArrayList<>();
+                for (int i = 0; i <= n; i++) {
+                    if (i > 0) ctx.waitTick();
+                    way.add(ctx.computeOnClient(mc -> mc.player.position()));
+                }
+                Vec3 from = way.getFirst();
+                double rise = 0, drop = 0, fastest = 0, low = 0, top2 = 0;
+                int bounces = 0;
+                boolean falling = false;
+                for (int i = 1; i < way.size(); i++) {
+                    Vec3 at = way.get(i), d = at.subtract(way.get(i - 1));
+                    rise = Math.max(rise, at.y - from.y);
+                    drop = Math.max(drop, from.y - at.y);
+                    fastest = Math.max(fastest, d.horizontalDistance() * 20);
+                    if (d.y < -0.05) falling = true;
+                    if (d.y > 0.05 && falling) {
+                        falling = false;
+                        if (++bounces == 1) low = way.get(i - 1).y;
+                    }
+                    if (bounces == 1) top2 = Math.max(top2, at.y - low);
+                }
+                Vec3 to = way.getLast();
+                vars.put("rise", rise);
+                vars.put("drop", drop);
+                vars.put("dist", to.subtract(from).horizontalDistance());
+                vars.put("speed", fastest);
+                vars.put("bounces", (double) bounces);
+                vars.put("top2", top2);
+                LOG.info("[bctest] PATH {} ticks from {} to {}: rise {} drop {} dist {} speed {} bounces {} first bounce {}", n, from, to,
+                        f2(rise), f2(drop), f2(vars.get("dist")), f2(fastest), bounces, f2(top2));
+            }
+            case "expect" -> {
+                // expect <label> | <number> <from> <to>: CHECK PASS when the number (usually a {variable}) lies in the range
+                String[] a = arg.split("\\s*\\|\\s*", 2);
+                double[] v = nums(a[1]);
+                count(v[0] >= v[1] && v[0] <= v[2], a[0], f2(v[0]) + " (wanted " + f2(v[1]) + " to " + f2(v[2]) + ")");
+            }
             case "menu" -> {
                 // menu: log the player's open container menu (server side): menu and container class, the items
                 String res = need().getServer().computeOnServer(server -> {
@@ -1287,6 +1329,10 @@ public class BcScript implements FabricClientGameTest {
     }
 
     /** Counts a check (CHECK PASS / CHECK FAIL line with what was found). */
+    private static String f2(double v) {
+        return String.format(Locale.ROOT, "%.2f", v);
+    }
+
     private void count(boolean ok, String label, String found) {
         if (ok) checksPassed++; else checksFailed++;
         LOG.info("[bctest] CHECK {} {} ({})", ok ? "PASS" : "FAIL", label, found);

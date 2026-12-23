@@ -11,5 +11,39 @@
       }
     ],
     "subtitle": "subtitles.raft.boomerang.throw"
+  },
+  "slime_boots.bounce": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/slime/big1",
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/slime/big2",
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/slime/big3",
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/slime/big4",
+        "pitch": 1.2
+      }
+    ],
+    "subtitle": "subtitles.raft.slime_boots.bounce"
+  },
+  "slime_slingshot.fling": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/slime/attack1",
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:mob/slime/attack2",
+        "pitch": 1.1
+      }
+    ],
+    "subtitle": "subtitles.raft.slime_slingshot.fling"
   }
 }

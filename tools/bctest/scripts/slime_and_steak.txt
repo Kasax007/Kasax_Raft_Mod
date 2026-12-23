@@ -1,0 +1,186 @@
+# Slime Boots, Slime Slingshot and Infinite Steak (3.4.16): falls, shots, meals, recipes, pictures.
+world slime
+cmd gamerule spawn_mobs false
+cmd scoreboard objectives add food food
+cmd scoreboard objectives add before dummy
+cmd fill -60 199 -60 60 199 60 minecraft:smooth_stone
+cmd gamemode survival @p
+cmd tp @p 0.5 200 0.5 0 60
+swait 20
+
+log a fall without the boots hurts
+cmd tp @p 0.5 212 0.5 0 60
+path 60
+check falling 12 blocks without boots hurts | execute unless entity @s[nbt={Health:20.0f}]
+cmd effect give @p minecraft:instant_health 1 10
+swait 20
+
+log with the boots
+cmd item replace entity @p armor.feet with raft:slime_boots
+cmd tp @p 0.5 230 0.5 0 60
+path 300
+expect bounces after a fall of 30 blocks | {bounces} 4 20
+expect height of the first bounce | {top2} 10 26
+expect it stays on the spot | {dist} 0 0.5
+check no fall damage | execute if entity @s[nbt={Health:20.0f}]
+check the boots are not worn down by it | execute if items entity @s armor.feet raft:slime_boots[damage=0]
+
+press sneak
+cmd tp @p 0.5 230 0.5 0 60
+path 100
+expect no bounce when sneaking | {bounces} 0 0
+release sneak
+check no fall damage when sneaking | execute if entity @s[nbt={Health:20.0f}]
+
+cmd tp @p 0.5 200 0.5 0 60
+swait 10
+hold jump 3
+path 40
+expect a jump does not bounce | {bounces} 0 0
+cmd tp @p 0.5 202 0.5 0 60
+path 40
+expect a step of 2 blocks does not bounce | {bounces} 0 0
+cmd tp @p 0.5 205 0.5 0 60
+path 60
+expect a fall of 5 blocks bounces | {bounces} 1 6
+
+log bouncing forward keeps the speed
+cmd tp @p 0.5 230 -50.5 0 10
+wait 3
+press forward
+path 160
+release forward
+expect way of 8 seconds with the forward key | {dist} 50 95
+swait 60
+
+log the slingshot, without boots first (the damage is taken away, the way is the same)
+cmd item replace entity @p armor.feet with minecraft:air
+cmd effect give @p minecraft:resistance infinite 4 true
+cmd item replace entity @p weapon.mainhand with raft:slime_slingshot
+cmd tp @p 0.5 200 50.5 0 45
+swait 10
+hold use 30
+path 110
+expect way of a full shot at 45 degrees | {dist} 36 46
+expect height of a full shot at 45 degrees | {rise} 5 20
+check one shot costs one point | execute if items entity @s weapon.mainhand raft:slime_slingshot[damage=1]
+cmd tp @p 0.5 200 50.5 0 45
+swait 20
+hold use 8
+path 80
+expect a short pull shoots less far | {dist} 2 16
+cmd tp @p 0.5 200 0.5 0 90
+swait 20
+hold use 30
+path 110
+expect height of a full shot straight down | {rise} 12 45
+expect straight up and down | {dist} 0 0.5
+cmd tp @p 0.5 200 0.5 0 -50
+swait 20
+hold use 30
+path 20
+expect no shot without a block close by | {rise} 0 0.05
+cmd tp @p 0.5 200 50.5 0 45
+swait 20
+hold use 2
+path 20
+expect no shot for a mere tap | {rise} 0 0.05
+
+log slingshot and boots together
+cmd item replace entity @p armor.feet with raft:slime_boots
+cmd effect clear @p
+cmd tp @p 0.5 200 55.5 0 45
+swait 20
+hold use 30
+path 150
+expect way with the boots, bounces included | {dist} 50 70
+expect bounces | {bounces} 1 5
+check unharmed | execute if entity @s[nbt={Health:20.0f}]
+cmd tp @p 0.5 200 0.5 0 20
+swait 30
+check the lower drag is gone on the ground | execute unless entity @s[nbt={attributes:[{id:"minecraft:air_drag_modifier",modifiers:[{id:"raft:slime_flight"}]}]}]
+
+log the steak
+cmd item replace entity @p weapon.mainhand with raft:infinite_steak
+cmd effect give @p minecraft:hunger 2 250 true
+swait 60
+check hungry | execute if score @s food matches ..14
+hold use 40
+swait 5
+check a meal fills up | execute if score @s food matches 15..
+check the steak is still there | execute if items entity @s weapon.mainhand raft:infinite_steak
+shot steak_cooldown
+cmd effect give @p minecraft:hunger 4 250 true
+swait 90
+check hungry a second time | execute if score @s food matches ..14
+hold use 40
+check it cannot be eaten while it grows back | execute if score @s food matches ..14
+swait 330
+hold use 40
+swait 5
+check eaten again after 20 seconds | execute if score @s food matches 12..
+
+log the steak on a plate
+cmd setblock 0 200 2 raft:serving_plate
+cmd tp @p 0.5 200 0.5 0 38
+swait 420
+use
+swait 10
+check the plate has taken it | execute if data block 0 200 2 {food:{id:"raft:infinite_steak"}}
+check the hand is empty | execute unless items entity @s weapon.mainhand *
+wait 6 render
+shot steak_on_plate
+cmd effect give @p minecraft:hunger 4 250 true
+swait 90
+check hungry again | execute if score @s food matches ..14
+cmd scoreboard players operation b before = @p food
+use
+swait 10
+check eaten from the plate | execute if score @s food > b before
+check the steak lies on the plate again | execute if data block 0 200 2 {food:{id:"raft:infinite_steak"}}
+check it did not go into the inventory | execute unless items entity @s container.* raft:infinite_steak
+use
+swait 5
+sneakuse
+swait 10
+check taken back from the plate | execute if items entity @s container.* raft:infinite_steak
+check the plate is empty | execute unless data block 0 200 2 food
+
+log recipes and lists
+craft Slime Boots | 1 raft:slime_boots | minecraft:slime_ball;minecraft:leather_boots;minecraft:slime_ball;minecraft:slime_block;-;minecraft:slime_block;-;-;-
+craft Slime Slingshot | 1 raft:slime_slingshot | raft:teak_planks;-;raft:teak_planks;minecraft:string;minecraft:slime_block;minecraft:string;-;raft:teak_planks;-
+craft Infinite Steak | 1 raft:infinite_steak | minecraft:cooked_beef;raft:leviathan_scale;minecraft:cooked_beef;raft:leviathan_scale;raft:heart_of_the_tide;raft:leviathan_scale;minecraft:cooked_beef;raft:leviathan_scale;minecraft:cooked_beef
+checktabs Slime Boots in the tab | raft:slime_boots present
+checktabs Slime Slingshot in the tab | raft:slime_slingshot present
+checktabs Infinite Steak in the tab | raft:infinite_steak present
+tagis slime repairs the boots | raft:repairs_slime_armor minecraft:slime_ball
+tagis slime repairs the slingshot | raft:repairs_slime_slingshot minecraft:slime_ball
+
+log pictures
+cmd gamemode creative @p
+cmd clear @p
+cmd item replace entity @p armor.feet with raft:slime_boots
+cmd item replace entity @p weapon.mainhand with raft:slime_slingshot
+cmd tp @p 0.5 200 0.5 0 15
+swait 20
+shot slingshot_rest
+press use
+wait 6 render
+shot slingshot_pull1
+wait 25 render
+shot slingshot_pull2
+third on
+wait 5 render
+shot slingshot_third_pulled
+release use
+wait 60
+cmd tp @p 0.5 200 0.5 0 15
+wait 20 render
+shot slingshot_third_rest
+third off
+tab raft:bc_6_gear 2
+shot tab_gear
+tab raft:bc_5_kitchen 3
+shot tab_kitchen
+esc
+checks

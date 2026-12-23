@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "minecraft:slime_ball",
+    "L": "minecraft:leather_boots",
+    "B": "minecraft:slime_block"
+  },
+  "pattern": [
+    "SLS",
+    "B B"
+  ],
+  "result": {
+    "count": 1,
+    "id": "raft:slime_boots"
+  }
+}

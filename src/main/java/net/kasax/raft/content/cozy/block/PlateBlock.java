@@ -1,5 +1,6 @@
 package net.kasax.raft.content.cozy.block;
 
+import net.kasax.raft.content.gear.GearContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -74,10 +75,15 @@ public class PlateBlock extends CozyBlock implements EntityBlock {
             player.sendOverlayMessage(Component.translatable("message.raft.plate.not_hungry"));
             return InteractionResult.SUCCESS;
         }
+        if (player.getCooldowns().isOnCooldown(held)) {
+            player.sendOverlayMessage(Component.translatable("message.raft.infinite_steak.growing"));
+            return InteractionResult.SUCCESS;
+        }
         ItemStack portion = held.split(1);
         plate.setFood(held);
         ItemStack rest = portion.finishUsingItem(level, player);
-        if (!rest.isEmpty()) player.getInventory().placeItemBackInInventory(rest, net.minecraft.util.Prediction.SERVER_ONLY);
+        if (rest.is(GearContent.INFINITE_STEAK) && held.isEmpty()) plate.setFood(rest);
+        else if (!rest.isEmpty()) player.getInventory().placeItemBackInInventory(rest, net.minecraft.util.Prediction.SERVER_ONLY);
         level.playSound(null, pos, SoundEvents.GENERIC_EAT.value(), SoundSource.PLAYERS, 0.8F, 1.0F);
         return InteractionResult.SUCCESS;
     }

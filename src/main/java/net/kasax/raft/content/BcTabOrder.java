@@ -139,13 +139,17 @@ public final class BcTabOrder {
                 // treats and drinks
                 "fruit_salad coconut_ice_cream tropical_smoothie pina_colada",
                 // dishes from the pot and the bowl
-                "chili_crab sweet_potato_soup island_curry seafood_chowder starfish_stew");
+                "chili_crab sweet_potato_soup island_curry seafood_chowder starfish_stew",
+                // the steak that never ends
+                "infinite_steak");
         tab(BcTabs.Tab.GEAR,
                 // weapons
                 "shark_tooth_spear machete boomerang",
                 // armour sets
                 "shell_helmet shell_chestplate shell_leggings shell_boots",
                 "explorer_helmet explorer_chestplate explorer_leggings explorer_boots",
+                // getting around
+                "slime_boots slime_slingshot",
                 // finding the way
                 "wreck_compass captains_spyglass",
                 // fishing

@@ -1,6 +1,6 @@
 """Generator of the "gear" module (Beach Craft 3.3): weapons (shark tooth spear, boomerang, machete), the shell and
 explorer armour sets, the wreck compass, the captain's spyglass, fishing bait and (3.4) the Driftwood Fishing Rod with
-its tackle box.
+its tackle box; (3.4.16) the Slime Boots, the Slime Slingshot and the Infinite Steak.
 
 Run:  cd tools && python3 -m content.gear.gen
 Armour layers and some sprites are vanilla shapes re-shaded with Beach Craft palettes (each colour mapped by its
@@ -74,6 +74,27 @@ LANG = {
     'container.raft.tackle_box.bait_hint': 'Fish Bait: bites come 5 seconds sooner',
     'container.raft.tackle_box.lure_hint': 'Golden Lure: treasure like Luck of the Sea II',
     'subtitles.raft.boomerang.throw': 'Boomerang whooshes',
+    'subtitles.raft.slime_boots.bounce': 'Slime Boots bounce',
+    'subtitles.raft.slime_slingshot.fling': 'Slingshot snaps',
+    'tooltip.raft.slime_boots': 'No fall damage: you bounce',
+    'tooltip.raft.slime_boots.1': 'Sneak to land softly',
+    'tooltip.raft.slime_slingshot': 'Stand still, aim at a block close by,',
+    'tooltip.raft.slime_slingshot.1': 'pull and let go: it shoots you the other way',
+    'tooltip.raft.slime_slingshot.2': 'Wear Slime Boots for the landing',
+    'message.raft.slime_slingshot.brace': 'Stand on the ground and aim at a block close by',
+    'tooltip.raft.infinite_steak': 'Never runs out',
+    'tooltip.raft.infinite_steak.1': 'Grows back in 20 seconds after every meal',
+    'message.raft.infinite_steak.growing': 'The steak is still growing back',
+    'jei.raft.info.slime_boots': 'Slime Boots take all fall damage away. After a fall of about three blocks or more you bounce back up, '
+                                 'a little lower every time, and keep your speed in the air. Sneak to land softly. Repaired with '
+                                 'slimeballs.',
+    'jei.raft.info.slime_slingshot': 'Stand on the ground, aim at a block close by, hold use to pull and let go. The slingshot pushes '
+                                     'off from that block and shoots you the opposite way: aim at the ground in front of you to fly '
+                                     'back and up, straight down to fly up. A full pull takes a second and carries you about 40 '
+                                     'blocks. Wear Slime Boots, or the landing hurts. 250 shots, repaired with slimeballs.',
+    'jei.raft.info.infinite_steak': 'As filling as a cooked steak and never used up: after a meal it grows back in 20 seconds. It is made '
+                                    'from the Heart of the Tide and the scales of the Leviathan, the boss of the Endless Sea. On a '
+                                    'Serving Plate it feeds everybody.',
 }
 
 SHELL = pal('#7d4f45', '#a46b5c', '#c98f7a', '#e2b39b', '#f2d2bd', '#fbeadd')
@@ -83,6 +104,7 @@ TEAK = pal('#2c170d', '#412316', '#58311d', '#6f4026', '#87512f', '#a1663a')
 DRIFT = pal('#4f473d', '#665d51', '#7e7466', '#978c7c', '#ada393', '#c4bbab')
 BRASS = pal('#4a3311', '#74521e', '#a0772c', '#c99d43', '#e6c46c', '#f8e3a2')
 TEAL = pal('#123c3c', '#1c5654', '#28716c', '#3a8f86', '#56ab9f')
+SLIME = pal('#2c5a2c', '#417f3d', '#5aa351', '#78c267', '#9bdb85', '#cdf6b8')
 STEEL = pal('#2a2d34', '#3b3f48', '#555b66', '#737a86', '#9aa1ab', '#c6ccd4')
 
 
@@ -457,6 +479,162 @@ def tools():
                                                                                          'minecraft:shipwreck_beached'])
 
 
+# ================================================================================================= slime and steak
+def sprite(rows, colours):
+    """A sprite from text: one letter per pixel, '.' is empty."""
+    im = img(len(rows[0]), len(rows))
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row):
+            if c != '.':
+                P(im, x, y, colours[c])
+    return im
+
+
+def slime_boots():
+    """Boots of jelly: the leather pair in slime green with a thick, light sole."""
+    spr = recolour(layered('item/leather_boots'), SLIME)
+    for x in range(16):                                      # the sole: the two lowest pixels of every column
+        col = [y for y in range(16) if spr.getpixel((x, y))[3]]
+        if col and col[-1] >= 12:
+            P(spr, x, col[-1] - 1, SLIME[4])
+    item('slime_boots', 'Slime Boots', spr)
+    layer = recolour(layered('entity/equipment/humanoid/leather'), SLIME)
+    for y in range(29, 32):                                  # the same sole on the worn boots (lowest rows of the leg boxes)
+        for x in range(0, 16):
+            if layer.getpixel((x, y))[3]:
+                P(layer, x, y, SLIME[5 if y == 30 else 4])
+    save(layer, 'entity/equipment/humanoid/slime')
+    A.write_json(M, 'assets/raft/equipment/slime.json', {'layers': {'humanoid': [{'texture': 'raft:slime'}]}})
+    A.tag(M, 'item', 'raft:repairs_slime_armor', ['minecraft:slime_ball'])
+    A.tag(M, 'item', 'minecraft:foot_armor', ['slime_boots'])
+    A.tag(M, 'item', 'minecraft:trimmable_armor', ['slime_boots'])
+
+
+def slingshot_sprite():
+    c = {'d': TEAK[1], 'w': TEAK[3], 'l': TEAK[5], 's': SLIME[2], 'g': SLIME[3], 'h': SLIME[5], 't': TEAL[3], 'T': TEAL[1]}
+    return tex.outline(sprite([
+        '................',
+        '..lw........wd..',
+        '..lwg......gwd..',
+        '..lwsg....gswd..',
+        '..lw.sg..gs.wd..',
+        '..lw..ghhg..wd..',
+        '..lww.sggs.wwd..',
+        '...lwwwsswwwd...',
+        '....lwwwwwwd....',
+        '......lwwd......',
+        '......lwwd......',
+        '......tttT......',
+        '......lwwd......',
+        '......tttT......',
+        '......lwwd......',
+        '................'], c))
+
+
+def slingshot_model(pull):
+    """In the hand: a wooden fork (x across, y up) with two slime bands and a pouch that is pulled back along z."""
+    wood, slime = '#wood', '#slime'
+
+    def box(x0, y0, z0, x1, y1, z1, t):
+        return {'from': [x0, y0, z0], 'to': [x1, y1, z1],
+                'faces': {f: {'uv': [2, 2, 14, 14] if t == slime else [4, 1, 6, 9], 'texture': t}
+                          for f in ('north', 'south', 'east', 'west', 'up', 'down')}}
+    els = [box(7, 0, 7, 9, 6, 9, wood), box(4, 6, 7, 12, 8, 9, wood), box(4, 8, 7, 6, 13, 9, wood), box(10, 8, 7, 12, 13, 9, wood)]
+    n = 1 if pull == 0 else 4
+    back = 9 + pull
+    for side in (-1, 1):
+        for i in range(n):                                   # from the prong to the pouch in small steps
+            a, b = 3 - 2.2 * i / n, 3 - 2.2 * (i + 1) / n
+            x0, x1 = sorted((8 + side * a, 8 + side * b))
+            z0, z1 = 9 + pull * i / n - 0.3, 9 + pull * (i + 1) / n + 0.3
+            els.append(box(x0 - (0.2 if n > 1 else 0), 11, z0, x1 + (0.2 if n > 1 else 0), 12, max(z1, z0 + 0.8), slime))
+    els.append(box(7, 10.3, back - 0.4, 9, 12.7, back + 1.2, slime))
+    return els
+
+
+HAND = {   # how the slingshot sits in the hand: at rest and while it is pulled (the game turns a drawn bow on top of that)
+    'rest': {'thirdperson_righthand': {'rotation': [0, 180, 0], 'translation': [0, 2.5, 1], 'scale': [0.7, 0.7, 0.7]},
+             'thirdperson_lefthand': {'rotation': [0, 180, 0], 'translation': [0, 2.5, 1], 'scale': [0.7, 0.7, 0.7]},
+             'firstperson_righthand': {'rotation': [0, -10, 0], 'translation': [1.5, 3.2, 0], 'scale': [0.52, 0.52, 0.52]},
+             'firstperson_lefthand': {'rotation': [0, 10, 0], 'translation': [1.5, 3.2, 0], 'scale': [0.52, 0.52, 0.52]}},
+}
+
+
+def slingshot():
+    ITEMS['slime_slingshot'] = 'Slime Slingshot'
+    save(slingshot_sprite(), 'item/slime_slingshot')
+    wood = img()
+    for y in range(16):
+        for x in range(16):
+            P(wood, x, y, TEAK[(3, 4, 3, 2, 4, 3, 2, 3)[(x + (y // 5)) % 8]])
+    save(wood, 'item/slime_slingshot_wood')
+    save(recolour(vtex('block/slime_block').convert('RGBA'), SLIME), 'item/slime_slingshot_band')
+    A.item_model(M, 'slime_slingshot', textures={'layer0': 'raft:item/slime_slingshot'})
+    names = []
+    for k, pull in enumerate((0, 3, 6, 9)):
+        name = 'slime_slingshot_in_hand' + (f'_{k}' if k else '')
+        names.append(name)
+        A.item_model(M, name, parent='minecraft:block/block', textures={
+            'wood': 'raft:item/slime_slingshot_wood', 'slime': 'raft:item/slime_slingshot_band',
+            'particle': 'raft:item/slime_slingshot_wood'}, elements=slingshot_model(pull), display=HAND['rest'])
+
+    def model(n):
+        return {'type': 'minecraft:model', 'model': f'raft:item/{n}'}
+    A.write_json(M, 'assets/raft/items/slime_slingshot.json', {'model': {
+        'type': 'minecraft:select', 'property': 'minecraft:display_context',
+        'cases': [{'when': ['gui', 'ground', 'fixed', 'on_shelf'], 'model': model('slime_slingshot')}],
+        'fallback': {'type': 'minecraft:condition', 'property': 'minecraft:using_item', 'on_false': model(names[0]),
+                     'on_true': {'type': 'minecraft:range_dispatch', 'property': 'minecraft:use_duration', 'scale': 0.05,
+                                 'fallback': model(names[1]), 'entries': [{'threshold': 0.5, 'model': model(names[2])},
+                                                                          {'threshold': 0.95, 'model': model(names[3])}]}}}})
+    A.tag(M, 'item', 'raft:repairs_slime_slingshot', ['minecraft:slime_ball'])
+    A.tag(M, 'item', 'minecraft:enchantable/durability', ['slime_slingshot'])
+
+
+def steak_sprite(state):
+    """A thick steak on the bone; state 2 is the whole one, 1 half of it, 0 the bone with the first bite of new meat."""
+    bone, meat = pal('#8f8468', '#bdb291', '#e2dabd', '#f8f4e2'), pal('#47200f', '#6b3317', '#8a4824', '#a96234', '#c98a55')
+    fat, gold = '#ecd3a4', '#ffe27a'
+    im = img()
+    for x, y, k in ((2, 14, 2), (1, 13, 2), (2, 13, 3), (3, 13, 2), (3, 12, 3), (4, 12, 1), (4, 11, 3), (5, 11, 1), (5, 10, 3), (6, 10, 1),
+                    (3, 14, 1), (1, 12, 1)):
+        P(im, x, y, bone[k])
+    for y in range(16):
+        for x in range(16):
+            u, v = (x - 9.3) * 0.77 + (y - 6.2) * -0.64, (x - 9.3) * 0.64 + (y - 6.2) * 0.77      # along and across the bone
+            r = (u / 5.9) ** 2 + (v / 4.3) ** 2
+            if r > 1 or u > (-2.4, 0.9, 9)[state]:
+                continue
+            k = 3 if v < -1.2 else 2 if v < 1.6 else 1
+            if r > 0.72:
+                P(im, x, y, fat if v < 0.8 else meat[0])
+            else:
+                P(im, x, y, meat[0] if (x + y) % 4 == 0 else meat[k + (1 if v < -2 else 0)])
+    if state < 2:                                             # the fresh edge
+        for y in range(16):
+            for x in range(16):
+                u = (x - 9.3) * 0.77 + (y - 6.2) * -0.64
+                if im.getpixel((x, y))[3] and (-2.4, 0.9)[state] - 0.9 < u <= (-2.4, 0.9)[state]:
+                    P(im, x, y, '#d2796a')
+    else:
+        for x, y in ((13, 2), (6, 3), (12, 9)):               # a glint: this is no ordinary steak
+            P(im, x, y, gold)
+    return tex.outline(im)
+
+
+def steak():
+    ITEMS['infinite_steak'] = 'Infinite Steak'
+    for k, name in ((2, 'infinite_steak'), (1, 'infinite_steak_half'), (0, 'infinite_steak_bone')):
+        save(steak_sprite(k), f'item/{name}')
+        A.item_model(M, name, textures={'layer0': f'raft:item/{name}'})
+    # the cooldown counts from 1 (just eaten) to 0 (grown back)
+    A.write_json(M, 'assets/raft/items/infinite_steak.json', {'model': {
+        'type': 'minecraft:range_dispatch', 'property': 'minecraft:cooldown',
+        'fallback': {'type': 'minecraft:model', 'model': 'raft:item/infinite_steak'},
+        'entries': [{'threshold': 0.001, 'model': {'type': 'minecraft:model', 'model': 'raft:item/infinite_steak_half'}},
+                    {'threshold': 0.5, 'model': {'type': 'minecraft:model', 'model': 'raft:item/infinite_steak_bone'}}]}})
+
+
 # ================================================================================================= recipes
 def recipes():
     b = Book(M, set(ITEMS))
@@ -480,6 +658,12 @@ def recipes():
                 'golden_lure', 1)
     b.shaped('driftwood_fishing_rod', ['  D', ' DS', 'D S'], {'D': 'raft:driftwood_planks', 'S': 'minecraft:string'},
              'driftwood_fishing_rod', 1, 'equipment')
+    b.shaped('slime_boots', ['SLS', 'B B'], {'S': 'minecraft:slime_ball', 'L': 'minecraft:leather_boots', 'B': 'minecraft:slime_block'},
+             'slime_boots', 1, 'equipment')
+    b.shaped('slime_slingshot', ['P P', 'SBS', ' P '], {'P': 'raft:teak_planks', 'S': 'minecraft:string', 'B': 'minecraft:slime_block'},
+             'slime_slingshot', 1, 'equipment')
+    b.shaped('infinite_steak', ['BSB', 'SHS', 'BSB'], {'B': 'minecraft:cooked_beef', 'S': 'raft:leviathan_scale',
+                                                      'H': 'raft:heart_of_the_tide'}, 'infinite_steak', 1, 'misc')
     b.finish('tools')
 
 
@@ -491,12 +675,19 @@ def main():
     weapons()
     armour()
     tools()
+    slime_boots()
+    slingshot()
+    steak()
     for i, name in ITEMS.items():
         LANG[f'item.raft.{i}'] = name
     recipes()
     A.sounds(M, {'boomerang.throw': {'sounds': [{'name': 'minecraft:item/trident/throw1', 'pitch': 1.3},
                                                 {'name': 'minecraft:item/trident/throw2', 'pitch': 1.3}],
-                                     'subtitle': 'subtitles.raft.boomerang.throw'}})
+                                     'subtitle': 'subtitles.raft.boomerang.throw'},
+                 'slime_boots.bounce': {'sounds': [{'name': f'minecraft:mob/slime/big{k}', 'pitch': 1.2} for k in (1, 2, 3, 4)],
+                                        'subtitle': 'subtitles.raft.slime_boots.bounce'},
+                 'slime_slingshot.fling': {'sounds': [{'name': f'minecraft:mob/slime/attack{k}', 'pitch': 1.1} for k in (1, 2)],
+                                           'subtitle': 'subtitles.raft.slime_slingshot.fling'}})
     LANG.update(PAGES['gear'])
     A.lang(M, LANG)
     A.flush(M)

@@ -7,10 +7,13 @@ import net.kasax.raft.content.gear.entity.BoomerangEntity;
 import net.kasax.raft.content.gear.item.BoomerangItem;
 import net.kasax.raft.content.gear.item.CaptainsSpyglassItem;
 import net.kasax.raft.content.gear.item.DriftwoodFishingRodItem;
+import net.kasax.raft.content.gear.item.InfiniteSteakItem;
+import net.kasax.raft.content.gear.item.SlimeSlingshotItem;
 import net.kasax.raft.content.gear.item.Tackle;
 import net.kasax.raft.content.gear.menu.TackleMenu;
 import net.kasax.raft.content.gear.item.WreckCompassItem;
 import net.kasax.raft.item.custom.TooltipItem;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
@@ -18,7 +21,11 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
@@ -35,7 +42,8 @@ import java.util.Map;
  * Items of the "gear" module (Beach Craft 3.3), balanced against vanilla: the shark tooth spear is an iron spear
  * with more durability, the machete a fast iron blade that clears plants, the shell armour sits between chainmail
  * and iron (13 armour) with Resistance in water as a set, the explorer set is leather-strong (7) with speed and luck.
- * The Driftwood Fishing Rod (3.4) lasts twice as long as a plain rod and carries its own bait and lures.
+ * The Driftwood Fishing Rod (3.4) lasts twice as long as a plain rod and carries its own bait and lures. The Slime
+ * Boots and the Slime Slingshot (3.4.16) are for getting around, not for fights: the boots protect like leather ones.
  */
 public final class GearContent {
     private static final BcTabs.Tab TAB = BcTabs.Tab.GEAR;
@@ -65,9 +73,13 @@ public final class GearContent {
             SoundEvents.ARMOR_EQUIP_TURTLE, 0.5F);
     public static final ArmorMaterial EXPLORER = material("explorer", 9, new int[]{1, 3, 2, 1}, 15,
             SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F);
+    public static final ArmorMaterial SLIME = material("slime", 15, new int[]{1, 2, 1, 1}, 12,
+            BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SLIME_SQUISH_SMALL), 0.0F);
 
     // ------------------------------------------------------------------------------------------------ sounds, entities
     public static final SoundEvent BOOMERANG_THROW = BcReg.sound("boomerang.throw");
+    public static final SoundEvent SLIME_BOUNCE = BcReg.sound("slime_boots.bounce");
+    public static final SoundEvent SLINGSHOT_FLING = BcReg.sound("slime_slingshot.fling");
     public static final EntityType<BoomerangEntity> BOOMERANG_ENTITY = BcReg.entity("boomerang",
             EntityType.Builder.<BoomerangEntity>of(BoomerangEntity::new, MobCategory.MISC).sized(0.5F, 0.25F)
                     .clientTrackingRange(6).updateInterval(1));
@@ -89,6 +101,19 @@ public final class GearContent {
     public static final Item EXPLORER_CHESTPLATE = armour("explorer_chestplate", EXPLORER, ArmorType.CHESTPLATE, "tooltip.raft.explorer_set");
     public static final Item EXPLORER_LEGGINGS = armour("explorer_leggings", EXPLORER, ArmorType.LEGGINGS, "tooltip.raft.explorer_set");
     public static final Item EXPLORER_BOOTS = armour("explorer_boots", EXPLORER, ArmorType.BOOTS, "tooltip.raft.explorer_set");
+
+    // ------------------------------------------------------------------------------------------------ slime
+    public static final Item SLIME_BOOTS = BcReg.item("slime_boots",
+            p -> new TooltipItem(p, "tooltip.raft.slime_boots", "tooltip.raft.slime_boots.1"),
+            new Item.Properties().humanoidArmor(SLIME, ArmorType.BOOTS).attributes(SLIME.createAttributes(ArmorType.BOOTS)
+                    .withModifierAdded(Attributes.FALL_DAMAGE_MULTIPLIER, new AttributeModifier(Raft.id("slime_boots"), -1.0,
+                            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.FEET)), TAB);
+    public static final Item SLIME_SLINGSHOT = BcReg.item("slime_slingshot", SlimeSlingshotItem::new,
+            new Item.Properties().durability(250).enchantable(10).repairable(itemTag("repairs_slime_slingshot")), TAB);
+    /** As filling as a cooked steak. Made from the Leviathan's heart and scales, so it comes at the end of the story. */
+    public static final Item INFINITE_STEAK = BcReg.item("infinite_steak", InfiniteSteakItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()
+                    .food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.8F).build()), BcTabs.Tab.KITCHEN);
 
     // ------------------------------------------------------------------------------------------------ tools
     public static final Item WRECK_COMPASS = BcReg.item("wreck_compass", WreckCompassItem::new,

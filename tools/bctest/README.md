@@ -43,6 +43,8 @@ Script commands (one per line, `#` comments):
 | `tagis <label> \| <item tag> <item> ...` | passes when the item tag holds exactly these items |
 | `fishstat <label> \| <catches> <treasure min> <max> <junk min> <max>` | pulls in that many fish with the rod in the player's hand (the game's own `FishingHook.retrieve`, with the player's present luck) and passes when the shares of treasure and junk (percent) are in range |
 | `checktabs <label> \| <item> <present\|absent>` | whether the item is in any Beach Craft creative tab |
+| `path <ticks>` | follows the player for that many ticks and remembers how it moved: `{rise}` and `{drop}` (highest and lowest point against the start), `{dist}` (way over the ground from start to end), `{speed}` (fastest tick over the ground), `{bounces}` (how often a fall turned into a rise), `{top2}` (height of the first bounce); `PATH` line |
+| `expect <label> \| <number> <from> <to>` | passes when the number lies in the range; the names of the last `path` can stand for numbers (`{bounces} 1 5`) |
 
 Example:
 

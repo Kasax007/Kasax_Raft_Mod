@@ -100,6 +100,17 @@ Hunger in drumsticks; a full bar is 10.
 Made from seashells: 13 armour points in all (between chainmail and iron) and a little toughness. Wear all four pieces for Resistance I while in water.
 # Explorer's Outfit
 Hat, Jacket, Trousers and Boots made from sail canvas: 7 armour points, like leather. The full outfit lets you walk 10% faster and gives Luck I for better fishing and loot.""",
+        'almanac.raft.gear.slime.title': 'Slime and Steak',
+        'almanac.raft.gear.slime.text': """\
+# Slime Boots
+Leather boots, 2 slimeballs and 2 slime blocks. You never take fall damage: after a fall of three blocks or more you bounce back up, a little lower every time. Sneak to land softly.
+# Slime Slingshot
+Teak planks, string and a slime block. Stand on the ground, aim at a block close by, hold use to pull and let go: it shoots you the other way.
+* Aim at the ground in front of you to fly back and up.
+* Aim straight down to fly up.
+A full pull takes a second and carries you about 40 blocks. With Slime Boots every bounce carries you on, to about 60. 250 shots.
+# Infinite Steak
+Cooked beef, Leviathan Scales and the Heart of the Tide. It fills you up like a steak and is never used up: after a meal it grows back in 20 seconds. Put it on a Serving Plate and it feeds the whole crew.""",
         'almanac.raft.gear.tools.title': 'Tools',
         'almanac.raft.gear.tools.text': """\
 # Wreck Compass

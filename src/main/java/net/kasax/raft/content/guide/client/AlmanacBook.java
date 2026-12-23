@@ -124,7 +124,9 @@ final class AlmanacBook {
                         null, true, false),
                 new Section("tools", "gear.tools", List.of("raft:wreck_compass", "raft:captains_spyglass"), null, true, false),
                 new Section("fishing", "gear.fishing", List.of("raft:driftwood_fishing_rod", "raft:fish_bait",
-                        "raft:golden_lure", "minecraft:fishing_rod", "raft:starfish_stew"), null, true, false))));
+                        "raft:golden_lure", "minecraft:fishing_rod", "raft:starfish_stew"), null, true, false),
+                new Section("slime", "gear.slime", List.of("raft:slime_boots", "raft:slime_slingshot", "raft:infinite_steak",
+                        "minecraft:slime_ball", "raft:leviathan_scale"), null, true, false))));
         list.add(simple("tips", "raft:coconut", "raft:coconut", "raft:hammock", "raft:scarecrow", "raft:bubble_vent",
                 "raft:glowing_starfish_orange", "raft:seashell", "raft:supply_barrel"));
         return list;
