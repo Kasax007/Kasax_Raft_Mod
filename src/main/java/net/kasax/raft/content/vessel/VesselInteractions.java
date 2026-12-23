@@ -174,7 +174,9 @@ public final class VesselInteractions {
             return InteractionResult.PASS;
         }
         BlockPos pos = hit.getBlockPos();
-        if (!(level.getBlockState(pos).getBlock() instanceof LiquidBlockContainer) || !bucket.emptyContents(player, level, pos, hit)) {
+        // without the place that was hit: with it the game goes on to the air in front of a block that takes no water (the
+        // deck), and the water washes away what stands there, even the helm
+        if (!(level.getBlockState(pos).getBlock() instanceof LiquidBlockContainer) || !bucket.emptyContents(player, level, pos, null)) {
             player.sendOverlayMessage(Component.translatable("message.raft.vessel.no_open_water"));
             return InteractionResult.FAIL;
         }
