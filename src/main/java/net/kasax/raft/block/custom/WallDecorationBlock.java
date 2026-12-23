@@ -46,6 +46,15 @@ public class WallDecorationBlock extends HorizontalDirectionalBlock implements S
         return shapes.get(state.getValue(FACING));
     }
 
+    /**
+     * Hides nothing behind it: the outline may cover a whole side of the block (the ship wheel), but one can look past the
+     * spokes. More Culling goes by this shape and otherwise leaves out the face of the wall the wheel hangs on.
+     */
+    @Override
+    protected VoxelShape getOcclusionShape(BlockState state) {
+        return Shapes.empty();
+    }
+
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, WATERLOGGED);
