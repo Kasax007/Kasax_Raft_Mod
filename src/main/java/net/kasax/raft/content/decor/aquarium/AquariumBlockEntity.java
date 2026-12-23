@@ -11,6 +11,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -156,6 +157,19 @@ public class AquariumBlockEntity extends BaseContainerBlockEntity {
     }
 
     // ------------------------------------------------------------------------------------------------- menu
+    /** A lock on one of the tanks (a command can put one on) is one for the big tank, like that of half a double chest. */
+    @Override
+    public boolean canOpen(Player player) {
+        for (AquariumBlockEntity tank : AquariumGroup.blockEntities(level, AquariumGroup.menuTanks(level, worldPosition))) {
+            if (!tank.hasKeyIn(player)) return false;
+        }
+        return true;
+    }
+
+    private boolean hasKeyIn(Player player) {
+        return super.canOpen(player);
+    }
+
     @Override
     protected Component getDefaultName() {
         return Component.translatable("container.raft.aquarium");

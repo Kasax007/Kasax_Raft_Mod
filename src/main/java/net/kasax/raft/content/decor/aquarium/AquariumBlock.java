@@ -153,7 +153,8 @@ public class AquariumBlock extends DecorBlock implements EntityBlock {
         if (stack.is(asItem())) return InteractionResult.PASS;
         AquariumItems.Kind kind = AquariumItems.kindOf(stack);
         AquariumBlockEntity tank = kind == null ? null : AquariumGroup.nextFree(level, pos, kind);
-        if (tank == null) return super.useItemOn(stack, state, level, pos, player, hand, hit);
+        // (into a locked one nothing can be put either: the empty hand is told about the lock)
+        if (tank == null || !tank.canOpen(player)) return super.useItemOn(stack, state, level, pos, player, hand, hit);
         if (level instanceof ServerLevel server) {
             Item item = stack.getItem();
             ItemStack one = stack.consumeAndReturn(1, player);
