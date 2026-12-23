@@ -58,7 +58,7 @@ final class RecipeChecks {
     }
 
     /** An item in command syntax, e.g. rocks:starfish[block_state={variation:"red"}]; "-" is an empty slot. */
-    private static ItemStack stack(MinecraftServer server, String text) {
+    static ItemStack stack(MinecraftServer server, String text) {
         if (text.equals("-") || text.isEmpty()) return ItemStack.EMPTY;
         try {
             return new ItemParser(server.registryAccess()).parse(new StringReader(text)).createItemStack(1);

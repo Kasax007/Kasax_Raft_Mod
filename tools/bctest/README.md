@@ -9,7 +9,8 @@ Script commands (one per line, `#` comments):
 | Command | Effect |
 | --- | --- |
 | `world [seed]` | new creative world with cheats, time frozen at noon, clear weather |
-| `reload` | close the world (it is saved) and open it again |
+| `server [seed]` | closes the world and starts a dedicated server with a new one (creative, noon, clear weather) in the same program, which the client joins over a real network connection: only there every packet is written and read |
+| `reload` | close the world (it is saved) and open it again; with `server`: leave it and join again |
 | `cmd <command>` | server command (e.g. `execute in raft:raftdim run tp @p 0 120 0 45 20`) |
 | `pcmd <command>` | command as the player at the player (`place template raft:x ~ ~ ~`) |
 | `wait <ticks>` | wait game ticks |
@@ -20,7 +21,7 @@ Script commands (one per line, `#` comments):
 | `size <w> <h>` | window size (default 1280×720) |
 | `hud on/off`, `third on/off`, `gui <n>`, `rd <n>` | HUD, third person camera, GUI scale, render distance |
 | `use`, `attack`, `sneak`, `hold <use/attack/forward/jump/sneak> <ticks>` | input |
-| `click <x> <y>`, `rclick <x> <y>`, `cursor <x> <y>` | left / right mouse click at a window position, or just move the cursor |
+| `click <x> <y>`, `rclick <x> <y>`, `shiftclick <x> <y>`, `cursor <x> <y>` | left / right mouse click at a window position, left click with Shift held, or just move the cursor |
 | `keyc <letter or code>` | press a raw key, e.g. `keyc u` (codes: `InputConstants`, SDL scan codes) |
 | `type <text>` | type text into the focused text box (e.g. the JEI search field after clicking it) |
 | `sneakuse` | hold sneak and press use |
@@ -36,6 +37,7 @@ Script commands (one per line, `#` comments):
 | `audit <structure> [x z] [label]` | compares the nearest such structure with its templates block by block (`AUDIT` line, `<outdir>/audit/<label>.txt`); the `FLOAT` part counts the footing columns (bottom of a piece) with water or air under them and sets a camera `{fcx} {fcy} {fcz} {fcyaw} {fcpitch}` beside the worst one |
 | `menu` | logs the open container menu of the player (menu and container class, items): `MENU` line; for other menus than chests the slots outside the player's inventory as `menu slot:container slot=items` |
 | `checkmenu <label> \| <text>` | passes when the line of the `menu` command contains the text (`AquariumMenu slots 24`) |
+| `samemenu <label>` | passes when the client's open menu has the same slots with the same items (with all their data) as the server's, also on the cursor |
 | `checkscreen <label> \| <class>` | passes when the client shows a screen of that class, `none`: no screen |
 | `quickmove <menu slot>` | shift-clicks that slot of the player's open menu (on the server, as the game does it); the slot numbers are the menu's (`menu` logs them), the player's inventory follows the menu's own slots: `QUICKMOVE` line |
 | `pipe <label> \| <in\|out> <x> <y> <z> <item> <count> <wanted>` | tries to move that many of the item into or out of the block from above through Fabric's item storage, as the pipes of other mods do it; passes when exactly `wanted` of them moved |
@@ -47,6 +49,16 @@ Script commands (one per line, `#` comments):
 | `craft <label> \| <count> <item> \| <slots> [\| <rest>]` | crafts in a real crafting menu like a player: up to 9 slots separated by `;`, items in command syntax (`rocks:starfish[block_state={variation:"red"}]`), `-` for an empty slot. Passes when the result is that (or `nothing`), only `rest` stays in the grid (`2xminecraft:bowl`) and no other recipe gives something else for the same grid |
 | `recipes <label> \| <start of id> <number>` | how many recipes with ids starting like that are loaded |
 | `tagis <label> \| <item tag> <item> ...` | passes when the item tag holds exactly these items |
+| `as <name> <action> ...` | another player with a window of their own (survival, only on the server): `give <slot> <item> [count]`, `fill <item>`, `clear`, `open x y z`, `click <slot\|i<slot>\|-999> [button] [pickup\|quick_move\|swap\|throw\|quick_craft\|pickup_all]` (`i0`: slot 0 of their inventory), `use <slot> x y z`, `break x y z`, `close`; logs their window and inventory (`AS`) |
+| `checkas <label> \| <name> <text>` | passes when the line of that player contains the text (`slots 12 items 0:0=1xcod_bucket cursor nothing own end`, or `no window own ...`) |
+| `fuzz <label> \| <seed> <ticks> <actions per tick> x y z` | random actions of two players, hoppers and pipes on the aquariums of 5x3x5 blocks there; every item has a number, after every action all are counted: passes when none was lost or doubled |
+| `tanks <label> \| x0 y0 z0 x1 y1 z1 [server]` | passes when every aquarium in the box fits its neighbours and contents (worked out a second time, on its own) and the client has the same; `server`: too far away for the client |
+| `scene <label> \| x y z <text>` | passes when the line of what is drawn in that aquarium contains the text (`fish cod_bucket=animal things block item end`, then the states of those blocks) |
+| `catalog <fish\|decoration> x y z <per row>` | single aquariums with everything that goes in, three things in each (`CATALOG` lines) |
+| `stock x0 y0 z0 x1 y1 z1 <animals> <things> [seed]` | so many animals and decorations, drawn by lot, into every aquarium of the box |
+| `drawcost <label> \| <frames> [most us]`, `framecost <label> \| <ticks>`, `tickcost <label>` | what the aquariums in view cost the render thread per frame (without the drawing itself), what a whole frame takes, what a server tick takes |
+| `heard <label> \| <ticks> <most>` | passes when the client does not hear more often than that of an aquarium with other contents in so many server ticks |
+| `waitchunk <label> \| <chunk x> <chunk z> <loaded\|gone> [ticks]` | waits until the server has loaded or unloaded that chunk |
 | `fishstat <label> \| <catches> <treasure min> <max> <junk min> <max>` | pulls in that many fish with the rod in the player's hand (the game's own `FishingHook.retrieve`, with the player's present luck) and passes when the shares of treasure and junk (percent) are in range |
 | `checktabs <label> \| <item> <present\|absent>` | whether the item is in any Beach Craft creative tab |
 | `path <ticks>` | follows the player for that many ticks and remembers how it moved: `{rise}` and `{drop}` (highest and lowest point against the start), `{dist}` (way over the ground from start to end), `{speed}` (fastest tick over the ground), `{bounces}` (how often a fall turned into a rise), `{top2}` (height of the first bounce); `PATH` line |
@@ -73,6 +85,11 @@ Other mods: jars in `build/run/bctest/mods/` are loaded too (remove them again a
 needs it.
 `BC_JEI=1` runs the client with JEI (Just Enough Items) installed, to test the recipe viewer plugin.
 The test mod itself brings a few animals of a made-up mod (`othermod:guppy_bucket`, `othermod:jelly_bottle`, ..., see
-`ForeignAnimals`), also some that cannot be drawn: they show what an aquarium makes of buckets it does not know.
+`ForeignAnimals`), also some that cannot be drawn, and blocks whose renderer fails (`othermod:shrine`, ...): they show
+what an aquarium makes of buckets and decorations it does not know.
 
 Errors from the mod (exceptions, missing models/textures) are in `latest.log`; `run.sh` prints the important lines.
+
+Without the game: `python3 tools/bctest/aquarium_faces.py [heaps] [seed]` puts the parts of the aquarium's model together
+for random heaps of tanks and looks for faces that would flicker and for holes. Run it after every change to
+`tools/content/decor/aquarium.py`.

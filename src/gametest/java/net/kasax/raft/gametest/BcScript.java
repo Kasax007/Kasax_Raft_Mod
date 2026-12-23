@@ -3,14 +3,21 @@ package net.kasax.raft.gametest;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerConnection;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerConnection;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
+import net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldBuilder;
+import net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldSave;
 import net.fabricmc.fabric.impl.client.gametest.world.TestWorldSaveImpl;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
+import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.tutorial.TutorialSteps;
 import net.minecraft.core.BlockPos;
@@ -19,12 +26,16 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.ChatVisiblity;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -44,6 +55,7 @@ import javax.imageio.ImageWriteParam;
 import javax.imageio.ImageWriter;
 import javax.imageio.stream.ImageOutputStream;
 import java.awt.image.BufferedImage;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -51,6 +63,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Properties;
 import java.util.TreeMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -138,6 +151,18 @@ import java.util.function.Function;
  * recipes &lt;label&gt; | &lt;start of the id&gt; &lt;number&gt;,  tagis &lt;label&gt; | &lt;item tag&gt; &lt;item&gt; ...   loaded recipes, tag contents
  * fishstat &lt;label&gt; | &lt;catches&gt; &lt;treasure min&gt; &lt;max&gt; &lt;junk min&gt; &lt;max&gt;   shares in percent of that many catches
  *                         with the rod in the player's hand and their present luck
+ * as &lt;name&gt; open|give|fill|click|use|break|close|clear ...   another player with a window of their own (survival, not
+ *                         on the client) does that, see AquariumChecks.as;  checkas &lt;label&gt; | &lt;name&gt; &lt;text&gt;  their line
+ * fuzz &lt;label&gt; | &lt;seed&gt; &lt;ticks&gt; &lt;actions per tick&gt; x y z   random actions of two players, hoppers and pipes on the
+ *                         aquariums of 5x3x5 blocks there: nothing may be lost or doubled
+ * tanks &lt;label&gt; | x0 y0 z0 x1 y1 z1 [server]   every aquarium in the box fits its neighbours, and the client has the same
+ * scene &lt;label&gt; | x y z &lt;text&gt;   what is drawn in the aquarium there ("fish cod_bucket=animal things block end")
+ * catalog &lt;fish|decoration&gt; x y z &lt;per row&gt;   aquariums with everything that goes into one
+ * stock x0 y0 z0 x1 y1 z1 &lt;animals&gt; &lt;things&gt; [seed]   so many of each, drawn by lot, into every aquarium of the box
+ * drawcost &lt;label&gt; | &lt;frames&gt; [most us],  framecost &lt;label&gt; | &lt;ticks&gt;,  tickcost &lt;label&gt;   what the aquariums in view, a
+ *                         whole frame and a server tick cost
+ * heard &lt;label&gt; | &lt;ticks&gt; &lt;most&gt;   how often the client hears of a changed aquarium in that time
+ * waitchunk &lt;label&gt; | &lt;x&gt; &lt;z&gt; &lt;loaded|gone&gt; [ticks]   until the server has loaded (unloaded) that chunk
  * sounds &lt;name&gt; | off  log every sound the client starts to OUT/&lt;name&gt;/sounds.jsonl (like rec, without frames)
  * music [constant]       log the music the game would choose now (MUSIC); constant: no pauses between pieces
  * log &lt;text&gt;
@@ -266,16 +291,12 @@ public class BcScript implements FabricClientGameTest {
                 try {
                     exec(line);
                 } catch (RuntimeException e) {
-                    if (line.startsWith("world") || line.startsWith("open")) throw e;
+                    if (line.startsWith("world") || line.startsWith("open") || line.startsWith("server")) throw e;
                     LOG.warn("[bctest] line {} failed: {}", n + 1, e.toString());
                 }
             }
         } finally {
-            if (sp != null) {
-                Path dir = sp.getWorldSave().getSaveDirectory();
-                sp.close();
-                if (keep != null) keepWorld(dir);
-            }
+            leave();
             saver.shutdown();
             try {
                 saver.awaitTermination(5, TimeUnit.MINUTES);
@@ -332,6 +353,14 @@ public class BcScript implements FabricClientGameTest {
     }
 
     /** The player's open container menu (server side): menu and container class, the items. */
+    /** What is in the slots of a menu, and last on the cursor. */
+    private static List<ItemStack> inMenu(AbstractContainerMenu menu) {
+        List<ItemStack> items = new ArrayList<>();
+        for (Slot slot : menu.slots) items.add(slot.getItem().copy());
+        items.add(menu.getCarried().copy());
+        return items;
+    }
+
     private String menuText() {
         return need().getServer().computeOnServer(server -> {
             var pl = server.getPlayerList().getPlayers().getFirst();
@@ -370,18 +399,29 @@ public class BcScript implements FabricClientGameTest {
         String arg = p.length > 1 ? p[1].strip() : "";
         switch (cmd) {
             case "world" -> {
-                String seed = arg.isEmpty() ? "beachcraft" : arg;
-                sp = ctx.worldBuilder().setUseConsistentSettings(false).adjustSettings(s -> {
-                    s.setSeed(seed);
-                    s.setGameMode(WorldCreationUiState.SelectedGameMode.CREATIVE);
-                    s.setAllowCommands(true);
-                    s.setDifficulty(Difficulty.NORMAL);
-                }).create();
-                sp.getServer().runCommand("gamerule advance_time false");
-                sp.getServer().runCommand("gamerule advance_weather false");
-                sp.getServer().runCommand("time set 6000");
-                sp.getServer().runCommand("weather clear");
+                sp = newWorld(arg).create();
+                calm();
                 LOG.info("[bctest] WORLD {}", sp.getWorldSave().getSaveDirectory().getFileName());
+                settle(40);
+            }
+            case "server" -> {
+                // server [seed]: closes the world; a dedicated server with a new one, in this same program, but joined over a
+                // real network connection (in a single player world nothing is ever written to a packet or read from one)
+                leave();
+                Properties settings = new Properties();
+                settings.setProperty("max-tick-time", "-1");    // it stands still while the script does something else
+                settings.setProperty("gamemode", "creative");
+                settings.setProperty("white-list", "false");
+                try {
+                    // the build file agrees to the EULA for the tests (configureTests), this run has a folder of its own
+                    Files.writeString(Path.of("eula.txt"), "eula=true\n");
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+                TestDedicatedServerContext server = newWorld(arg).createServer(settings);
+                sp = new Joined(server, server.connect());
+                calm();
+                LOG.info("[bctest] WORLD on a dedicated server, port {}", server.<Integer, RuntimeException>computeOnServer(MinecraftServer::getPort));
                 settle(40);
             }
             case "open" -> {
@@ -392,7 +432,14 @@ public class BcScript implements FabricClientGameTest {
                 settle(40);
             }
             case "reload" -> {
-                // closes the world (it is saved) and opens it again
+                // closes the world (it is saved) and opens it again; a dedicated server: leaves it and joins it again
+                if (need() instanceof Joined joined) {
+                    joined.connection().close();
+                    sp = new Joined(joined.server(), joined.server().connect());
+                    LOG.info("[bctest] WORLD joined again");
+                    settle(40);
+                    return;
+                }
                 Path dir = need().getWorldSave().getSaveDirectory();
                 sp.close();
                 sp = null;
@@ -479,7 +526,10 @@ public class BcScript implements FabricClientGameTest {
                 mc.options.guiScale().set(Integer.parseInt(arg));
                 mc.resizeGui();
             });
-            case "rd" -> ctx.runOnClient(mc -> mc.options.renderDistance().set(Integer.parseInt(arg)));
+            case "rd" -> ctx.runOnClient(mc -> {
+                mc.options.renderDistance().set(Integer.parseInt(arg));
+                mc.options.broadcastOptions();      // the server only sends chunks as far away as the client asks for
+            });
             case "clouds" -> ctx.runOnClient(mc -> mc.options.cloudStatus().set(arg.equals("off") ? net.minecraft.client.CloudStatus.OFF : net.minecraft.client.CloudStatus.FANCY));
             case "sim" -> ctx.runOnClient(mc -> mc.options.simulationDistance().set(Integer.parseInt(arg)));
             case "fov" -> ctx.runOnClient(mc -> mc.options.fov().set(Integer.parseInt(arg)));
@@ -490,6 +540,12 @@ public class BcScript implements FabricClientGameTest {
             });
             case "pose" -> {
                 double[] v = nums(arg);
+                if (sp instanceof Joined) {
+                    // a dedicated server does not believe a player who is somewhere else all of a sudden: it has to send him there
+                    sp.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                            .connection.teleport(v[0], v[1], v[2], (float) v[3], (float) v[4]));
+                    ctx.waitFor(mc -> mc.player.position().distanceToSqr(v[0], v[1], v[2]) < 0.01, 200);
+                }
                 ctx.runOnClient(mc -> setPose(mc.player, v[0], v[1], v[2], (float) v[3], (float) v[4], true));
             }
             case "face" -> {
@@ -540,6 +596,19 @@ public class BcScript implements FabricClientGameTest {
                 ctx.getInput().setCursorPos(v[0], v[1]);
                 ctx.waitTick();
                 ctx.getInput().pressMouse(InputConstants.MOUSE_BUTTON_RIGHT);
+            }
+            case "shiftclick" -> {
+                // shiftclick x y: left mouse button with Shift held, as a player does it (the client works the result out first).
+                // pressMouse of the test library does not say which keys are held with it
+                double[] v = nums(arg);
+                ctx.getInput().setCursorPos(v[0], v[1]);
+                ctx.waitTick();
+                ctx.runOnClient(mc -> {
+                    MouseButtonInfo left = new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, InputConstants.MOD_SHIFT);
+                    mc.mouseHandler.onButton(mc.getWindow().handle(), left, InputConstants.PRESS);
+                    mc.mouseHandler.onButton(mc.getWindow().handle(), left, InputConstants.RELEASE);
+                });
+                ctx.waitTick();
             }
             case "keyc" -> {
                 // keyc <letter or key code>: press a raw key (keys of other mods, e.g. JEI's R and U). Codes are the ones of
@@ -692,6 +761,136 @@ public class BcScript implements FabricClientGameTest {
                 count(moved == Integer.parseInt(t[6]), a[0], moved + " (wanted " + t[6] + ")");
             }
             case "tooltip" -> LOG.info("[bctest] TOOLTIP {}", ctx.computeOnClient(BcScript::mainHandTooltip));
+            case "as" -> {
+                // as <name> open|give|fill|click|use|break|close|clear ...: another player with a window of their own does that
+                // (AquariumChecks.as); logs their window and inventory
+                String now = need().getServer().computeOnServer(server -> AquariumChecks.as(server, arg));
+                LOG.info("[bctest] AS {}", now);
+            }
+            case "checkas" -> {
+                // checkas <label> | <name> <text>: CHECK PASS when the line of that player contains the text
+                String[] a = arg.split("\\s*\\|\\s*", 2);
+                String[] t = a[1].split("\\s+", 2);
+                String found = need().getServer().computeOnServer(server -> AquariumChecks.describe(server, t[0]));
+                count(found.contains(t[1]), a[0], found);
+            }
+            case "fuzz" -> {
+                // fuzz <label> | <seed> <ticks> <actions per tick> x y z: a storm of random actions of two players, hoppers and
+                // pipes on the aquariums of 5x3x5 blocks there; CHECK PASS when nothing was lost or doubled (AquariumChecks.Fuzz)
+                String[] a = arg.split("\\s*\\|\\s*", 2);
+                double[] v = nums(a[1]);
+                var storm = need().getServer().computeOnServer(server ->
+                        new AquariumChecks.Fuzz(server, (long) v[0], BlockPos.containing(v[3], v[4], v[5])));
+                skipFrames = true;
+                try {
+                    for (int i = 0; i < v[1] && storm.error == null; i++) {
+                        need().getServer().runOnServer(server -> storm.tick((int) v[2]));
+                        ctx.waitTick();
+                    }
+                } finally {
+                    skipFrames = false;
+                }
+                RecipeChecks.Result r = need().getServer().computeOnServer(server -> storm.result());
+                count(r.ok(), a[0], r.text());
+            }
+            case "tanks" -> {
+                // tanks <label> | x0 y0 z0 x1 y1 z1 [server]: CHECK PASS when every aquarium in that box looks as the rules say and
+                // the client has the same blocks and contents ("server": the client is too far away to know them)
+                String[] a = arg.split("\\s*\\|\\s*", 2);
+                boolean both = !a[1].endsWith(" server");
+                double[] v = nums(a[1].replace(" server", ""));
+                BoundingBox box = BoundingBox.fromCorners(BlockPos.containing(v[0], v[1], v[2]), BlockPos.containing(v[3], v[4], v[5]));
+                Map<BlockPos, AquariumChecks.Tank> tanks = new HashMap<>();
+                List<String> wrong = need().getServer().computeOnServer(server -> AquariumChecks.wrong(server, box, tanks));
+                if (both) wrong.addAll(ctx.computeOnClient(mc -> AquariumChecks.differences(mc.level, tanks)));
+                count(wrong.isEmpty() && !tanks.isEmpty(), a[0], tanks.size() + " tanks, wrong: " + AquariumChecks.some(wrong));
+            }
+            case "scene" -> {
+                // scene <label> | x y z <text>: CHECK PASS when the line of what is drawn in the aquarium there contains the text
+                String[] a = arg.split("\\s*\\|\\s*", 2);
+                String[] t = a[1].split("\\s+", 4);
+                BlockPos at = new BlockPos(Integer.parseInt(t[0]), Integer.parseInt(t[1]), Integer.parseInt(t[2]));
+                String found = ctx.computeOnClient(mc -> AquariumChecks.scene(mc, at));
+                count(found.contains(t[3]) && !found.contains("OUTSIDE"), a[0], found);
+            }
+            case "catalog" -> {
+                // catalog <fish|decoration> x y z <tanks per row>: single aquariums with everything that goes in, three things in each
+                String[] a = arg.split("\\s+");
+                BlockPos at = new BlockPos(Integer.parseInt(a[1]), Integer.parseInt(a[2]), Integer.parseInt(a[3]));
+                for (String l : need().getServer().computeOnServer(server -> AquariumChecks.catalog(server,
+                        net.kasax.raft.content.decor.aquarium.AquariumItems.Kind.valueOf(a[0].toUpperCase(Locale.ROOT)), at, Integer.parseInt(a[4])))) {
+                    LOG.info("[bctest] CATALOG {}", l);
+                }
+            }
+            case "stock" -> {
+                // stock x0 y0 z0 x1 y1 z1 <animals> <things> [seed]: so many of each, drawn by lot, into every aquarium of the box
+                double[] v = nums(arg);
+                BoundingBox box = BoundingBox.fromCorners(BlockPos.containing(v[0], v[1], v[2]), BlockPos.containing(v[3], v[4], v[5]));
+                int n = need().getServer().computeOnServer(server ->
+                        AquariumChecks.stock(server, box, (int) v[6], (int) v[7], v.length > 8 ? (long) v[8] : 1));
+                LOG.info("[bctest] STOCK {} aquariums", n);
+            }
+            case "drawcost" -> {
+                // drawcost <label> | <frames> [most us]: what the aquariums around the camera cost the render thread per frame, without
+                // the drawing itself (DRAWCOST); with a number CHECK PASS when it is at most that many microseconds
+                String[] a = arg.split("\\s*\\|\\s*", 2);
+                String[] t = a[1].split("\\s+");
+                String found = ctx.computeOnClient(mc -> AquariumChecks.drawCost(mc, Integer.parseInt(t[0])));
+                if (t.length > 1) {
+                    double took = Double.parseDouble(found.replaceAll(".*drawn: ([0-9.]+) us.*", "$1"));
+                    count(took <= Double.parseDouble(t[1]), a[0], found);
+                } else {
+                    LOG.info("[bctest] DRAWCOST {}: {}", a[0], found);
+                }
+            }
+            case "framecost" -> {
+                // framecost <label> | <ticks>: draws a frame in each of that many ticks and logs what one took and how much of
+                // it the render thread worked (FRAMECOST)
+                String[] a = arg.split("\\s*\\|\\s*", 2);
+                int n = Integer.parseInt(a[1].trim());
+                var threads = java.lang.management.ManagementFactory.getThreadMXBean();
+                ctx.waitTicks(3);
+                long[] from = ctx.computeOnClient(mc -> new long[]{System.nanoTime(), threads.getCurrentThreadCpuTime()});
+                ctx.waitTicks(n);
+                long[] to = ctx.computeOnClient(mc -> new long[]{System.nanoTime(), threads.getCurrentThreadCpuTime()});
+                LOG.info("[bctest] FRAMECOST {}: {} ms per tick and frame, {} ms of it work of the render thread ({} frames)", a[0],
+                        f2((to[0] - from[0]) / 1e6 / n), f2((to[1] - from[1]) / 1e6 / n), n);
+            }
+            case "tickcost" -> {
+                // tickcost <label>: what a tick of the server took on average, over the last 100 (TICKCOST)
+                long[] took = need().getServer().computeOnServer(server -> server.getTickTimesNanos().clone());
+                java.util.Arrays.sort(took);
+                LOG.info("[bctest] TICKCOST {}: {} ms on average, {} ms in the middle, {} ms at most", arg,
+                        f2(java.util.Arrays.stream(took).average().orElse(0) / 1e6), f2(took[took.length / 2] / 1e6), f2(took[took.length - 1] / 1e6));
+            }
+            case "heard" -> {
+                // heard <label> | <ticks> <most>: how often the client heard of an aquarium with other contents (or a new or removed
+                // one) in that many server ticks; CHECK PASS when not more often than that
+                String[] a = arg.split("\\s*\\|\\s*", 2);
+                double[] v = nums(a[1]);
+                int before = ctx.computeOnClient(mc -> net.kasax.raft.content.decor.aquarium.AquariumBlockEntity.changes(mc.level));
+                exec("swait " + (int) v[0]);
+                int times = ctx.computeOnClient(mc -> net.kasax.raft.content.decor.aquarium.AquariumBlockEntity.changes(mc.level)) - before;
+                count(times <= v[1], a[0], times + " times in " + (int) v[0] + " ticks");
+            }
+            case "waitchunk" -> {
+                // waitchunk <label> | <chunk x> <chunk z> <loaded|gone> [ticks]: waits until the server has (not) loaded that chunk
+                String[] a = arg.split("\\s*\\|\\s*", 2);
+                String[] t = a[1].split("\\s+");
+                int max = t.length > 3 ? Integer.parseInt(t[3]) : 600, took = 0;
+                skipFrames = true;
+                try {
+                    for (; took <= max; took += 5) {
+                        boolean loaded = need().getServer().computeOnServer(server -> ((ServerLevel) server.getPlayerList().getPlayers().getFirst().level())
+                                .getChunkSource().getChunkNow(Integer.parseInt(t[0]), Integer.parseInt(t[1])) != null);
+                        if (loaded == t[2].equals("loaded")) break;
+                        ctx.waitTicks(5);
+                    }
+                } finally {
+                    skipFrames = false;
+                }
+                count(took <= max, a[0], "after " + took + " ticks");
+            }
             case "checks" -> LOG.info("[bctest] CHECKS passed {} failed {}", checksPassed, checksFailed);
             case "log" -> LOG.info("[bctest] LOG {}", arg);
             case "sounds" -> {
@@ -1267,6 +1466,20 @@ public class BcScript implements FabricClientGameTest {
                 String menu = menuText();
                 count(menu.contains(a[1]), a[0], menu);
             }
+            case "samemenu" -> {
+                // samemenu <label>: CHECK PASS when the open menu of the client has the same slots with the same items (and all
+                // their data) as the one of the server, also on the cursor
+                List<ItemStack> there = need().getServer().computeOnServer(server ->
+                        inMenu(server.getPlayerList().getPlayers().getFirst().containerMenu));
+                List<ItemStack> here = ctx.computeOnClient(mc -> inMenu(mc.player.containerMenu));
+                List<String> differ = new ArrayList<>();
+                for (int i = 0; i < Math.min(there.size(), here.size()); i++) {
+                    if (!AquariumChecks.same(there.get(i), here.get(i))) differ.add(i + ": " + there.get(i) + " / " + here.get(i));
+                }
+                long filled = there.stream().filter(stack -> !stack.isEmpty()).count();
+                count(there.size() == here.size() && differ.isEmpty(), arg, "server " + (there.size() - 1) + " slots, client "
+                        + (here.size() - 1) + ", " + filled + " items, different: " + differ);
+            }
             case "checkscreen" -> {
                 // checkscreen <label> | <class>: CHECK PASS when the client shows a screen of that class ("none": no screen)
                 String[] a = arg.split("\\s*\\|\\s*", 2);
@@ -1472,8 +1685,58 @@ public class BcScript implements FabricClientGameTest {
         return found.isEmpty() ? "none (" + where + ")" : "found in " + found + " (" + where + ")";
     }
 
+    /** A dedicated server that the client has joined, used like a world of its own. */
+    private record Joined(TestDedicatedServerContext server, TestDedicatedServerConnection connection) implements TestSingleplayerContext {
+        @Override
+        public TestWorldSave getWorldSave() {
+            throw new IllegalStateException("not on a dedicated server");
+        }
+
+        @Override
+        public TestServerConnection getConnection() {
+            return connection;
+        }
+
+        @Override
+        public TestServerContext getServer() {
+            return server;
+        }
+
+        @Override
+        public void close() {
+            connection.close();
+            server.close();
+        }
+    }
+
+    private TestWorldBuilder newWorld(String seed) {
+        return ctx.worldBuilder().setUseConsistentSettings(false).adjustSettings(s -> {
+            s.setSeed(seed.isEmpty() ? "beachcraft" : seed);
+            s.setGameMode(WorldCreationUiState.SelectedGameMode.CREATIVE);
+            s.setAllowCommands(true);
+            s.setDifficulty(Difficulty.NORMAL);
+        });
+    }
+
+    /** Always noon and fine weather. */
+    private void calm() {
+        sp.getServer().runCommand("gamerule advance_time false");
+        sp.getServer().runCommand("gamerule advance_weather false");
+        sp.getServer().runCommand("time set 6000");
+        sp.getServer().runCommand("weather clear");
+    }
+
+    /** Closes the world, if there is one (it is saved, and kept under another name after the command keep). */
+    private void leave() {
+        if (sp == null) return;
+        Path dir = sp instanceof Joined ? null : sp.getWorldSave().getSaveDirectory();
+        sp.close();
+        sp = null;
+        if (keep != null && dir != null) keepWorld(dir);
+    }
+
     private TestSingleplayerContext need() {
-        if (sp == null) throw new IllegalStateException("'world' or 'open' must come before server commands");
+        if (sp == null) throw new IllegalStateException("'world', 'open' or 'server' must come before server commands");
         return sp;
     }
 

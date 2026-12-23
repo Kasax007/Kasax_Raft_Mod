@@ -1,6 +1,7 @@
 # The aquarium (3.4.17): tanks that touch join to one, animals in buckets, decorations, one window for the whole tank.
 # Pictures: look_* empty tanks (one on its own must look as before 3.4.17), fish_* with contents, menu_*, old_*, raft_*,
-# station_*.
+# station_*, trouble_* and data_wrong (what other mods and commands may put in), big_* and hundred_* (many of them), all_*
+# (everything that goes in), more looks from section 27, net_* (on a server).
 rd 5
 gui 2
 world aquarium
@@ -617,6 +618,736 @@ wait 40 render
 shot fish_19_foreign_b
 wait 40 render
 shot fish_19_foreign_c
+hud on
+
+log 20: other players at the same tank, each with a window of their own
+cmd gamemode creative @p
+cmd forceload add 256 -16 303 31
+swaitfor 1200 fill 256 199 -16 303 199 31 minecraft:smooth_sandstone
+cmd tp @p 262.5 200 8.5 180 20
+settle
+fly off
+cmd fill 260 200 0 261 200 0 raft:aquarium
+swait 5
+as Ann give 0 minecraft:cod_bucket
+as Ann give 1 minecraft:kelp 5
+as Ann open 260 200 0
+as Ben open 261 200 0
+as Ann click i0
+as Ann click 0
+checkas what one puts in the other one sees | Ben AquariumMenu slots 12 items 0:0=1xcod_bucket cursor nothing own end
+as Ben click 0
+checkas who clicks first has it | Ben slots 12 items cursor 1xcod_bucket own end
+as Ann click 0
+checkas the other one gets nothing | Ann slots 12 items cursor nothing own 1=5xkelp end
+as Ann click i1
+as Ann click -999 0 quick_craft
+as Ann click 6 1 quick_craft
+as Ann click 7 1 quick_craft
+as Ann click -999 2 quick_craft
+checkas dragged over two slots: one in each, three stay on the cursor | Ann slots 12 items 6:3=1xkelp 7:3=1xkelp cursor 3xkelp own end
+as Ben break 261 200 0
+swait 3
+checkas a block is broken: the windows of both close, the kelp goes back | Ann no window own 0=3xkelp end
+checkas and the cod | Ben no window own 0=1xcod_bucket end
+checkresult one kelp fell out of the broken block | 1 | execute positioned 261.5 200 0.5 if entity @e[type=item,distance=..6,nbt={Item:{id:"minecraft:kelp",count:1}}]
+check the other one is still planted | execute if data block 260 200 0 {Items:[{Slot:3b,id:"minecraft:kelp",count:1}]}
+cmd kill @e[type=item]
+as Ann open 260 200 0
+as Ben open 260 200 0
+cmd setblock 261 200 0 raft:aquarium
+swait 3
+checkas the tank grows: closed | Ann no window
+checkas for both | Ben no window
+
+log 20b: two tanks become one and two again while there are windows open on both
+cmd setblock 264 200 0 raft:aquarium{Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1},{Slot:3b,id:"raft:seashell",count:1}]}
+cmd setblock 266 200 0 raft:aquarium{Items:[{Slot:0b,id:"minecraft:salmon_bucket",count:1},{Slot:4b,id:"raft:pearl",count:1}]}
+swait 5
+as Ann clear
+as Ben clear
+as Ann open 264 200 0
+as Ben open 266 200 0
+as Ann click 0
+as Ben click 0
+cmd setblock 265 200 0 raft:aquarium
+swait 3
+checkas joined: one window closed, with the cod back in the inventory | Ann no window own 0=1xcod_bucket end
+checkas the other one, too, with the salmon | Ben no window own 0=1xsalmon_bucket end
+as Ann open 264 200 0
+as Ben open 266 200 0
+checkas now both see the slots of all three | Ann slots 18 items 9:3=1xseashell 14:4=1xpearl cursor nothing
+checkas in the same order | Ben slots 18 items 9:3=1xseashell 14:4=1xpearl cursor nothing
+as Ann click i0
+as Ann click 1
+as Ben click i0
+as Ben click 2
+checkas a cod in the middle block, a salmon in the last | Ann slots 18 items 1:0=1xcod_bucket 2:0=1xsalmon_bucket 9:3=1xseashell 14:4=1xpearl cursor nothing own end
+cmd setblock 265 200 0 minecraft:air destroy
+swait 3
+checkas split again: closed | Ann no window own end
+checkas both | Ben no window own end
+checkresult the cod fell out of the middle block | 1 | execute positioned 265.5 200 0.5 if entity @e[type=item,distance=..6,nbt={Item:{id:"minecraft:cod_bucket",count:1}}]
+check the salmon is where it was | execute if data block 266 200 0 {Items:[{Slot:0b,id:"minecraft:salmon_bucket"},{Slot:4b,id:"raft:pearl"}]} if block 266 200 0 raft:aquarium[west=false,fish=true,decoration=true]
+check and only the shell in the other one | execute if data block 264 200 0 {Items:[{Slot:3b,id:"raft:seashell"}]} if block 264 200 0 raft:aquarium[east=false,fish=false,decoration=true]
+tanks all of them as they should be | 256 200 -5 270 202 5
+cmd kill @e[type=item]
+
+log 20c: full slots, full inventories, swapping, numbers and throwing
+cmd setblock 268 200 0 raft:aquarium{Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1},{Slot:1b,id:"minecraft:tadpole_bucket",count:1},{Slot:2b,id:"minecraft:pufferfish_bucket",count:1},{Slot:3b,id:"minecraft:tube_coral",count:1}]}
+swait 3
+as Ann clear
+as Ann give 0 minecraft:salmon_bucket
+as Ann give 1 minecraft:kelp 5
+as Ann open 268 200 0
+as Ann click i0 0 quick_move
+checkas shift click with all three slots full: nothing happens | Ann slots 6 items 0:0=1xcod_bucket 1:1=1xtadpole_bucket 2:2=1xpufferfish_bucket 3:3=1xtube_coral cursor nothing own 0=1xsalmon_bucket 1=5xkelp end
+as Ann click i0
+as Ann click 0
+checkas a click with the bucket swaps them | Ann items 0:0=1xsalmon_bucket 1:1=1xtadpole_bucket 2:2=1xpufferfish_bucket 3:3=1xtube_coral cursor 1xcod_bucket own 1=5xkelp end
+as Ann click i0
+as Ann click i1
+as Ann click 3
+checkas five kelp do not swap with one coral | Ann 3:3=1xtube_coral cursor 5xkelp own 0=1xcod_bucket end
+as Ann click 4
+checkas they leave one in a free slot | Ann 3:3=1xtube_coral 4:4=1xkelp cursor 4xkelp own 0=1xcod_bucket end
+as Ann click 0
+checkas nor do they go to the animals | Ann 0:0=1xsalmon_bucket 1:1=1xtadpole_bucket 2:2=1xpufferfish_bucket 3:3=1xtube_coral 4:4=1xkelp cursor 4xkelp own 0=1xcod_bucket end
+as Ann click i1
+as Ann click 3 1 swap
+checkas number key with four kelp on the coral: one goes in, the coral comes out | Ann 3:3=1xkelp 4:4=1xkelp cursor nothing own 0=1xcod_bucket 1=3xkelp 2=1xtube_coral end
+as Ann click 1 0 swap
+checkas number key with a bucket | Ann 0:0=1xsalmon_bucket 1:1=1xcod_bucket 2:2=1xpufferfish_bucket 3:3=1xkelp 4:4=1xkelp cursor nothing own 0=1xtadpole_bucket 1=3xkelp 2=1xtube_coral end
+as Ann click 2 0 throw
+checkas thrown out | Ann 0:0=1xsalmon_bucket 1:1=1xcod_bucket 3:3=1xkelp 4:4=1xkelp cursor nothing
+checkresult it lies there, once | 1 | execute positioned 268.5 201 0.5 if entity @e[type=item,distance=..8,nbt={Item:{id:"minecraft:pufferfish_bucket",count:1}}]
+as Ann click i1
+as Ann click i9 0 pickup_all
+checkas a double click collects the kelp, also from the tank | Ann items 0:0=1xsalmon_bucket 1:1=1xcod_bucket cursor 5xkelp own 0=1xtadpole_bucket 2=1xtube_coral end
+as Ann click i1
+as Ann close
+as Ben clear
+as Ben fill minecraft:dirt
+as Ben open 268 200 0
+as Ben click 0 0 quick_move
+checkas no room in the inventory: the salmon stays in the tank | Ben slots 6 items 0:0=1xsalmon_bucket 1:1=1xcod_bucket cursor nothing
+as Ben click 0
+as Ben close
+checkas closed with the salmon on the cursor and no room | Ben no window
+checkresult it lies there, once | 1 | execute positioned 268.5 201 0.5 if entity @e[type=item,distance=..8,nbt={Item:{id:"minecraft:salmon_bucket",count:1}}]
+as Ben clear
+as Ann clear
+cmd kill @e[type=item]
+as Ann give 0 minecraft:bundle[bundle_contents=[{id:"minecraft:kelp",count:5}]]
+as Ann open 268 200 0
+as Ann click i0
+as Ann click 5 1
+checkas a bundle leaves one thing in a slot | Ann items 1:1=1xcod_bucket 5:5=1xkelp cursor 1xbundle own end
+as Ann click -999
+checkresult four are still in it | 1 | execute positioned 268.5 201 0.5 if entity @e[type=item,distance=..8,nbt={Item:{id:"minecraft:bundle",components:{"minecraft:bundle_contents":[{id:"minecraft:kelp",count:4}]}}}]
+as Ann close
+as Ann clear
+cmd kill @e[type=item]
+
+log 21: a hopper fills it while another one empties it
+cmd setblock 276 201 0 minecraft:chest
+cmd setblock 276 202 0 minecraft:hopper[facing=down]
+cmd setblock 276 203 0 raft:aquarium
+cmd setblock 276 204 0 minecraft:hopper[facing=down]
+cmd setblock 276 205 0 minecraft:chest{Items:[{Slot:0b,id:"minecraft:kelp",count:9},{Slot:1b,id:"minecraft:cod_bucket",count:1},{Slot:2b,id:"minecraft:cod_bucket",count:1},{Slot:3b,id:"minecraft:cod_bucket",count:1},{Slot:4b,id:"minecraft:cod_bucket",count:1},{Slot:5b,id:"minecraft:cod_bucket",count:1},{Slot:6b,id:"minecraft:cod_bucket",count:1},{Slot:7b,id:"minecraft:cod_bucket",count:1},{Slot:8b,id:"minecraft:cod_bucket",count:1},{Slot:9b,id:"raft:seashell",count:6}]}
+swait 450
+checkresult nine kelp have come through | 9 | execute if items block 276 201 0 container.* minecraft:kelp
+checkresult eight buckets | 8 | execute if items block 276 201 0 container.* minecraft:cod_bucket
+checkresult six shells | 6 | execute if items block 276 201 0 container.* raft:seashell
+checkresult nothing is left on the way | 0 | execute if items block 276 203 0 container.* *
+tanks and the painted ones are back | 276 203 0 276 203 0
+# a hopper without room takes the first thing out and puts it back in every tick: nobody has to hear of that
+cmd setblock 279 201 0 minecraft:stone
+cmd setblock 279 202 0 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:stick",count:1},{Slot:1b,id:"minecraft:stone",count:1},{Slot:2b,id:"minecraft:dirt",count:1},{Slot:3b,id:"minecraft:bone",count:1},{Slot:4b,id:"minecraft:string",count:1}]}
+cmd setblock 279 203 0 raft:aquarium{Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1},{Slot:3b,id:"minecraft:kelp",count:1}]}
+swait 10
+heard the clients hear nothing of a hopper without room | 40 0
+check and nothing is lost by that | execute if data block 279 203 0 {Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1},{Slot:3b,id:"minecraft:kelp",count:1}]}
+
+log 22: a storm of random actions across the border of two chunks
+fuzz nothing is lost or doubled (1) | 1 300 14 285 200 8
+swait 3
+tanks and every block is as it should be (1) | 280 198 4 296 206 16
+fuzz nothing is lost or doubled (2) | 2 300 14 285 200 8
+swait 3
+tanks and every block is as it should be (2) | 280 198 4 296 206 16
+fuzz nothing is lost or doubled (3) | 3 300 14 285 200 8
+swait 3
+tanks and every block is as it should be (3) | 280 198 4 296 206 16
+
+log 23: a tank over four chunks, of which one is not loaded for a while
+cmd forceload add 400 0 463 0
+swaitfor 1200 fill 400 199 2 450 199 6 minecraft:smooth_sandstone
+cmd fill 400 200 4 450 200 4 raft:aquarium
+swaitfor 400 execute if block 450 200 4 raft:aquarium[west=true]
+cmd item replace block 450 200 4 container.0 with minecraft:cod_bucket
+swaitfor 400 execute if block 450 200 4 raft:aquarium[fish=true]
+swait 2
+tanks all blocks know of the fish at the end | 400 200 4 450 200 4 server
+as Ann clear
+as Ann give 0 minecraft:salmon_bucket
+as Ann open 420 200 4
+as Ann click i0
+checkas the window shows all 51 | Ann slots 306 items 50:0=1xcod_bucket cursor 1xsalmon_bucket
+cmd save-all flush
+swait 5
+cmd forceload remove 416 0 463 0
+waitchunk the last part is gone | 28 0 gone 1200
+as Ann click i5
+as Ann click 50
+as Ann click i6
+waitchunk the one before it is still there | 27 0 loaded 5
+swait 2
+checkas the window closes with that, nobody takes the cod any more, the salmon is not lost | Ann no window own 0=1xsalmon_bucket end
+cmd item replace block 400 200 4 container.3 with minecraft:kelp
+swait 5
+check the loaded part knows of the kelp, and still of the fish | execute if block 400 200 4 raft:aquarium[fish=true,decoration=true]
+swait 60
+cmd forceload add 448 0
+waitchunk loaded again | 28 0 loaded 1200
+swait 20
+tanks now all blocks know of the kelp | 400 200 4 450 200 4 server
+check the cod is there, once | execute if data block 450 200 4 {Items:[{Slot:0b,id:"minecraft:cod_bucket"}]}
+cmd forceload remove 448 0
+waitchunk gone again | 28 0 gone 1200
+cmd item replace block 400 200 4 container.3 with minecraft:air
+swait 60
+cmd forceload add 448 0
+waitchunk and back | 28 0 loaded 1200
+swait 20
+tanks and that the kelp has gone | 400 200 4 450 200 4 server
+cmd forceload remove 400 0 463 0
+as Ann clear
+
+log 24: buckets with wrong data, items that do not exist or do not belong there
+cmd setblock 258 200 4 raft:aquarium{Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1,components:{"minecraft:bucket_entity_data":{}}},{Slot:1b,id:"minecraft:axolotl_bucket",count:1,components:{"minecraft:bucket_entity_data":{Age:"old",Health:"much",Variant:99,HuntingCooldown:{a:1}}}},{Slot:2b,id:"minecraft:tropical_fish_bucket",count:1,components:{"minecraft:bucket_entity_data":{BucketVariantTag:-5}}}]}
+cmd setblock 260 200 4 raft:aquarium{Items:[{Slot:0b,id:"othermod:gone_bucket",count:1},{Slot:1b,id:"minecraft:dirt",count:64},{Slot:3b,id:"minecraft:diamond_sword",count:1},{Slot:4b,id:"minecraft:kelp",count:1},{Slot:9b,id:"minecraft:cod_bucket",count:1}]}
+pose 259.5 200 7.6 180 25
+wait 60 render
+shot data_wrong
+scene buckets with wrong data show their animals | 258 200 4 fish axolotl_bucket=animal cod_bucket=animal tropical_fish_bucket=animal
+scene what does not belong there is shown as its item | 260 200 4 fish dirt=item things block item end
+as Ann clear
+as Ann open 260 200 4
+checkas an item that does not exist leaves a free slot | Ann slots 6 items 1:1=64xdirt 3:3=1xdiamond_sword 4:4=1xkelp cursor nothing
+as Ann click 1
+as Ann click i0
+checkas what does not belong there can be taken out | Ann items 3:3=1xdiamond_sword 4:4=1xkelp cursor nothing own 0=64xdirt end
+as Ann click i0
+as Ann click 1
+checkas but not put back | Ann cursor 64xdirt own end
+as Ann close
+
+log 24b: animals and decorations of other mods that give trouble (src/gametest/.../ForeignAnimals)
+cmd setblock 262 200 4 raft:aquarium{Items:[{Slot:0b,id:"othermod:fussy_bucket",count:1,components:{"minecraft:bucket_entity_data":{mood:"bad"}}},{Slot:1b,id:"othermod:fussy_bucket",count:1}]}
+cmd setblock 264 200 4 raft:aquarium{Items:[{Slot:0b,id:"othermod:caster_bucket",count:1},{Slot:1b,id:"minecraft:cod_bucket",count:1}]}
+pose 263.5 200 7.6 180 25
+wait 60 render
+shot trouble_a
+scene one bucket with nonsense in it does no harm to the others of its kind | 262 200 4 fish fussy_bucket=animal fussy_bucket=animal
+scene a renderer that wants the game's own collector | 264 200 4 fish caster_bucket=animal cod_bucket=animal
+cmd setblock 266 200 4 raft:aquarium{Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1},{Slot:3b,id:"othermod:shrine",count:1},{Slot:4b,id:"othermod:idol",count:1},{Slot:5b,id:"minecraft:tube_coral",count:1}]}
+pose 266.5 200 7.6 180 25
+wait 60 render
+shot trouble_b
+scene blocks whose renderer fails are shown as items | 266 200 4 fish cod_bucket=animal things block item item end
+cmd setblock 268 200 4 raft:aquarium{Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1},{Slot:1b,id:"minecraft:bctest_stumble_bucket",count:1},{Slot:3b,id:"othermod:lantern",count:1},{Slot:5b,id:"minecraft:tube_coral",count:1}]}
+pose 268.5 200 7.6 180 25
+wait 60 render
+shot trouble_c
+scene a renderer of the game that fails: its item swims | 268 200 4 fish bctest_stumble_bucket=item cod_bucket=animal
+
+log 24c: in a world that stands still
+cmd setblock 270 200 4 raft:aquarium{Items:[{Slot:3b,id:"minecraft:tube_coral",count:1}]}
+as Ann clear
+as Ann give 0 minecraft:brain_coral
+swait 5
+pose 270.5 200 7.6 180 25
+wait 20 render
+cmd tick freeze
+as Ann use 0 270 200 4
+swait 5
+wait 20 render
+scene a decoration beside another one is seen at once | 270 200 4 things block block end
+cmd tick unfreeze
+swait 5
+tanks and everything is as it should be when it goes on | 270 200 4 270 200 4
+
+log 24d: an item that says itself how its block looks, like the starfish of some mods
+cmd setblock 274 200 4 raft:aquarium
+cmd item replace block 274 200 4 container.3 with minecraft:prismarine_brick_stairs[block_state={half:"top"}]
+cmd item replace block 274 200 4 container.4 with minecraft:sea_pickle[block_state={pickles:"4"}]
+cmd item replace block 274 200 4 container.5 with minecraft:sea_pickle
+pose 274.5 200 7.6 180 25
+wait 40 render
+scene stairs upside down stand there upside down | 274 200 4 {minecraft:prismarine_brick_stairs}[facing=north,half=top
+scene so many as it says | 274 200 4 {minecraft:sea_pickle}[pickles=4,waterlogged=true]
+scene and a few if it does not say | 274 200 4 {minecraft:sea_pickle}[pickles=3,waterlogged=true]
+shot own_look
+
+log 25: what they cost: a tank of 200 blocks, and a hundred single ones
+cmd forceload add 312 -16 383 47
+swaitfor 1200 fill 312 199 -16 383 199 47 minecraft:smooth_sandstone
+cmd tp @p 330 200 13.5 180 -12
+settle
+fly on
+pose 330 202 13.5 180 -8
+cmd fill 320 200 0 339 209 0 raft:aquarium
+swait 10
+tanks 200 blocks join to one | 320 200 0 339 209 0
+wait 20 render
+hud off
+shot big_empty
+framecost 200 blocks, empty | 40
+swait 100
+tickcost 200 blocks, empty
+as Ann clear
+as Ann open 330 200 0
+checkas its window shows 64 of them | Ann slots 384 items cursor nothing own end
+as Ann close
+stock 320 200 0 339 209 0 3 1 7
+swait 5
+tanks all 200 know what is in one of them | 320 200 0 339 209 0
+wait 200 render
+shot big_full
+drawcost 600 animals and 200 decorations in one tank | 60 60000
+framecost 200 blocks, full | 40
+swait 100
+tickcost 200 blocks, full
+# something is put in and taken out all the time (a hopper on each side)
+cmd setblock 330 210 0 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1}]}
+cmd setblock 331 210 0 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"raft:seashell",count:5}]}
+cmd setblock 330 199 0 minecraft:hopper[facing=down]
+cmd setblock 331 199 0 minecraft:hopper[facing=down]
+cmd setblock 330 198 0 minecraft:barrel
+cmd setblock 331 198 0 minecraft:barrel
+swait 100
+tickcost 200 blocks, hoppers at work
+framecost 200 blocks, hoppers at work | 40
+cmd fill 320 200 0 339 210 0 minecraft:air
+cmd kill @e[type=item]
+cmd fill 330 198 0 331 199 0 minecraft:smooth_sandstone
+cmd fill 345 200 0 363 200 0 raft:aquarium
+cmd fill 345 200 2 363 200 2 raft:aquarium
+cmd fill 345 200 4 363 200 4 raft:aquarium
+cmd fill 345 200 6 363 200 6 raft:aquarium
+cmd fill 345 200 8 363 200 8 raft:aquarium
+cmd fill 345 200 10 363 200 10 raft:aquarium
+cmd fill 345 200 12 363 200 12 raft:aquarium
+cmd fill 345 200 14 363 200 14 raft:aquarium
+cmd fill 345 200 16 363 200 16 raft:aquarium
+cmd fill 345 200 18 363 200 18 raft:aquarium
+cmd fill 346 200 0 346 200 18 minecraft:air
+cmd fill 348 200 0 348 200 18 minecraft:air
+cmd fill 350 200 0 350 200 18 minecraft:air
+cmd fill 352 200 0 352 200 18 minecraft:air
+cmd fill 354 200 0 354 200 18 minecraft:air
+cmd fill 356 200 0 356 200 18 minecraft:air
+cmd fill 358 200 0 358 200 18 minecraft:air
+cmd fill 360 200 0 360 200 18 minecraft:air
+cmd fill 362 200 0 362 200 18 minecraft:air
+swait 10
+pose 354.5 206 32 180 26
+settle
+tanks a hundred single tanks | 345 200 0 363 200 18
+wait 10 render
+shot hundred_empty
+framecost 100 single tanks, empty | 40
+swait 100
+tickcost 100 single tanks, empty
+stock 345 200 0 363 200 18 3 3 11
+swait 5
+wait 100 render
+shot hundred_full
+drawcost 100 single tanks, three animals and three decorations in each | 60 30000
+framecost 100 single tanks, full | 40
+swait 100
+tickcost 100 single tanks, full
+hud on
+
+log 26: everything that goes in
+cmd forceload add 384 -16 431 31
+swaitfor 1200 fill 384 199 -16 431 199 31 minecraft:smooth_sandstone
+cmd tp @p 400 200 8 180 0
+settle
+fly on
+hud off
+catalog decoration 392 201 0 8
+swait 10
+wait 60 render
+pose 395.5 201.23 4.1 180 4
+wait 6 render
+shot all_decorations_1
+pose 403.5 201.23 4.1 180 4
+wait 6 render
+shot all_decorations_2
+pose 395.5 205.23 4.1 180 4
+wait 6 render
+shot all_decorations_3
+pose 403.5 205.23 4.1 180 4
+wait 6 render
+shot all_decorations_4
+pose 395.5 209.23 4.1 180 4
+wait 6 render
+shot all_decorations_5
+pose 403.5 209.23 4.1 180 4
+wait 6 render
+shot all_decorations_6
+catalog fish 412 201 0 3
+swait 10
+wait 60 render
+pose 414.5 199.9 3.2 180 2
+wait 6 render
+shot all_animals
+hud on
+
+log 27: more looks
+cmd forceload add 384 32 463 63
+swaitfor 1200 fill 384 199 32 463 199 63 minecraft:smooth_sandstone
+cmd tp @p 390 200 50 180 0
+settle
+fly off
+hud off
+cmd time set 6000
+# fish without decorations and decorations without fish: the painted ones of the other kind stay
+cmd fill 386 200 44 388 201 45 raft:aquarium
+cmd item replace block 386 200 44 container.0 with minecraft:cod_bucket
+cmd item replace block 387 200 44 container.0 with minecraft:pufferfish_bucket
+cmd item replace block 388 200 44 container.0 with minecraft:tadpole_bucket
+cmd fill 392 200 44 394 201 45 raft:aquarium
+cmd item replace block 392 200 44 container.3 with raft:treasure_chest
+cmd item replace block 393 200 45 container.3 with minecraft:kelp
+cmd item replace block 394 200 44 container.3 with minecraft:fire_coral
+swait 5
+check only the painted fish are gone | execute if block 388 201 45 raft:aquarium[fish=true,decoration=false]
+check only the painted plants are gone | execute if block 392 201 45 raft:aquarium[fish=false,decoration=true]
+pose 387.5 200 48.6 180 8
+wait 100 render
+shot fish_only
+pose 393.5 200 48.6 180 8
+wait 10 render
+shot decorations_only
+# a wall three high and five wide, with a glass wall and water beside it, by day, at night and in a dark cave
+cmd fill 400 200 44 404 202 44 raft:aquarium
+stock 400 200 44 404 202 44 1 0 5
+cmd item replace block 400 200 44 container.3 with minecraft:kelp
+cmd item replace block 400 200 44 container.4 with minecraft:brain_coral
+cmd item replace block 401 200 44 container.3 with raft:treasure_chest
+cmd item replace block 402 200 44 container.3 with minecraft:horn_coral_fan
+cmd item replace block 402 200 44 container.4 with raft:ship_anchor
+cmd item replace block 403 200 44 container.3 with raft:giant_clam
+cmd item replace block 403 200 44 container.4 with minecraft:kelp
+cmd item replace block 404 200 44 container.3 with minecraft:sea_pickle
+cmd item replace block 404 200 44 container.5 with minecraft:tube_coral_block
+cmd fill 405 200 44 407 202 44 minecraft:glass
+swait 5
+pose 402.5 200 49.2 180 2
+wait 100 render
+shot wall_day
+pose 407.6 200 47 118 2
+wait 10 render
+shot wall_glass
+# from below: the rails and the back of the water's surface
+pose 402.5 200 46.4 180 -40
+wait 10 render
+shot wall_look_up
+cmd time set 18000
+pose 402.5 200 49.2 180 2
+wait 20 render
+shot wall_night
+cmd fill 398 199 41 406 204 51 minecraft:stone outline
+swait 5
+wait 40 render
+shot wall_cave
+cmd fill 398 200 41 406 204 51 minecraft:air replace minecraft:stone
+cmd time set 6000
+# from afar: animals and decorations are drawn up to 48 blocks away, the tank with its water as far as the world
+cmd fill 400 280 44 404 282 44 raft:aquarium
+stock 400 280 44 404 282 44 2 1 5
+cmd item replace block 401 280 44 container.3 with minecraft:kelp
+cmd tp @p 402.5 280 89.5 180 1
+wait 2
+fly on
+fov 30
+settle
+pose 402.5 280 89.5 180 1
+wait 60 render
+shot wall_45
+pose 402.5 280 96.5 180 1
+wait 30 render
+shot wall_52
+fov 70
+# in the sea, and seen from the water
+cmd fill 415 199 40 425 204 50 minecraft:smooth_sandstone hollow
+cmd fill 416 200 41 424 203 49 minecraft:water
+cmd fill 419 200 44 421 201 45 raft:aquarium
+stock 419 200 44 421 201 45 1 0 3
+cmd item replace block 420 200 44 container.3 with minecraft:kelp
+cmd item replace block 421 200 45 container.3 with raft:sea_urchin
+cmd fill 416 204 41 424 204 49 minecraft:air
+swait 5
+fly on
+pose 420.5 200.5 48.8 180 8
+wait 60 render
+shot in_the_water
+pose 420.5 204.6 50.6 180 40
+wait 20 render
+shot from_above_the_water
+cmd fill 415 200 40 425 204 50 minecraft:air
+fly off
+# beside a real axolotl
+cmd fill 432 200 44 433 200 44 raft:aquarium
+cmd item replace block 432 200 44 container.0 with minecraft:axolotl_bucket
+cmd item replace block 433 200 44 container.3 with raft:message_in_a_bottle
+cmd item replace block 433 200 44 container.4 with minecraft:bubble_coral
+cmd summon minecraft:axolotl 434.8 200 44.6 {NoAI:1b,Variant:0,Rotation:[20f,0f]}
+swait 5
+pose 433.4 200 47.2 180 24
+wait 60 render
+shot beside_axolotl
+cmd kill @e[type=minecraft:axolotl]
+# shapes nobody plans: a ring, an arch, stairs, a cross with something on top, an overhang, two that only touch at an edge
+cmd fill 440 200 40 442 200 42 raft:aquarium
+cmd setblock 441 200 41 minecraft:air
+cmd fill 445 200 41 447 202 41 raft:aquarium
+cmd fill 446 200 41 446 201 41 minecraft:air
+cmd setblock 450 200 41 raft:aquarium
+cmd fill 451 200 41 451 201 41 raft:aquarium
+cmd fill 452 200 41 452 202 41 raft:aquarium
+cmd fill 455 200 41 457 200 41 raft:aquarium
+cmd fill 456 200 40 456 200 42 raft:aquarium
+cmd setblock 456 201 41 raft:aquarium
+cmd fill 459 200 40 459 201 42 raft:aquarium
+cmd setblock 460 201 41 raft:aquarium
+cmd setblock 461 200 43 raft:aquarium
+cmd setblock 462 200 44 raft:aquarium
+swait 5
+tanks odd shapes join | 440 200 40 462 202 44
+stock 440 200 40 462 202 44 1 1 9
+swait 5
+tanks and know what is in them | 440 200 40 462 202 44
+fly on
+pose 443.5 201.2 47.2 180 14
+wait 100 render
+shot odd_ring_arch
+pose 453.6 201.2 47.2 180 14
+wait 10 render
+shot odd_stairs_cross
+pose 459.8 201.2 47.4 180 14
+wait 10 render
+shot odd_overhang
+pose 451.5 206.5 46.5 180 48
+wait 10 render
+shot odd_from_above
+pose 447.8 200 43.4 146 -20
+wait 10 render
+shot odd_arch_from_below
+fly off
+hud on
+cmd forceload remove all
+
+# ------------------------------------------------------------------------------------------------------------------------
+log 27b: made, broken, and filled by a dropper
+cmd tp @p 480.5 200 3.5 180 20
+cmd forceload add 470 -10 490 10
+swaitfor 1200 fill 470 199 -10 490 199 10 minecraft:smooth_sandstone
+craft made as it always was | 1 raft:aquarium | minecraft:glass;minecraft:glass;minecraft:glass;minecraft:glass;minecraft:tropical_fish;minecraft:glass;minecraft:oak_planks;minecraft:sand;minecraft:spruce_planks
+checkloot a broken one is there again | raft:blocks/aquarium 30 raft:aquarium some
+cmd setblock 480 200 0 raft:aquarium
+cmd setblock 481 200 0 minecraft:dropper[facing=west]{Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1}]}
+cmd setblock 481 201 0 minecraft:redstone_block
+swait 10
+check a dropper puts a bucket in | execute if data block 480 200 0 {Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1}]} unless data block 481 200 0 {Items:[{Slot:0b}]}
+cmd setblock 481 200 0 minecraft:dropper[facing=west]{Items:[{Slot:0b,id:"minecraft:dirt",count:1}]}
+swait 10
+check but no dirt | execute if data block 481 200 0 {Items:[{Slot:0b,id:"minecraft:dirt",count:1}]} unless data block 480 200 0 {Items:[{Slot:3b}]}
+cmd forceload remove all
+# seen, but too far away for the simulation (no block ticks there)
+rd 10
+sim 5
+cmd tp @p 600.5 280 0.5 90 10
+wait 2
+fly on
+settle
+swait 60
+cmd item replace block 480 200 0 container.0 with minecraft:pufferfish_bucket
+swait 5
+wait 3
+tanks what changes far away is seen all the same | 480 200 0 480 200 0
+check there is another fish now | execute if data block 480 200 0 {Items:[{Slot:0b,id:"minecraft:pufferfish_bucket",count:1}]}
+rd 5
+sim 8
+fly off
+# a lock (only commands put one on) counts for the whole tank, like that of half a double chest
+log 27c: a lock on one of the tanks
+cmd tp @p 479.5 200 6.6 180 36
+settle
+cmd fill 478 200 4 480 200 4 raft:aquarium
+cmd item replace block 478 200 4 container.0 with minecraft:cod_bucket
+cmd data merge block 480 200 4 {lock:{items:"minecraft:trial_key"}}
+swait 5
+as Ann clear
+as Ann give 0 minecraft:trial_key
+as Ann give 1 minecraft:salmon_bucket
+as Ann use 1 478 200 4
+checkas without the key in the hand nothing goes in | Ann no window own 0=1xtrial_key 1=1xsalmon_bucket end
+as Ann open 478 200 4
+checkas and no window opens, not even from a tank without a lock | Ann no window
+as Ann use 0 478 200 4
+as Ann open 478 200 4
+checkas with the key it does | Ann slots 18 items 0:0=1xcod_bucket cursor nothing own 0=1xtrial_key 1=1xsalmon_bucket end
+as Ann close
+cmd gamemode survival @p
+cmd clear @p
+cmd item replace entity @p hotbar.0 with minecraft:pufferfish_bucket
+slot 1
+pose 479.5 200 6.6 180 36
+wait 5
+use
+swait 10
+wait 3
+checkscreen a click with a fish opens nothing either | none
+check and the fish stays in the hand | execute if items entity @p hotbar.0 minecraft:pufferfish_bucket
+cmd data remove block 480 200 4 lock
+swait 5
+use
+swait 10
+check without the lock it goes in | execute unless items entity @p hotbar.0 * if data block 479 200 4 {Items:[{Slot:0b,id:"minecraft:pufferfish_bucket",count:1}]}
+as Ann use 1 480 200 4
+checkas for the other one too | Ann no window own 0=1xtrial_key end
+as Ann clear
+cmd gamemode creative @p
+
+# ------------------------------------------------------------------------------------------------------------------------
+# 28: over a network. In a world of one's own client and server hand each other their packets as they are, on a server they
+# are written and read. A dedicated server in the same program, joined like any other.
+log 28: over a network
+server aquarium
+cmd gamerule spawn_mobs false
+cmd forceload add -20 -20 60 30
+swaitfor 1200 fill -20 199 -20 60 199 30 minecraft:smooth_sandstone
+cmd tp @p 0.5 200 2.5 180 20
+settle
+fly off
+cmd fill 0 200 0 1 200 0 raft:aquarium
+cmd item replace block 0 200 0 container.0 with minecraft:tropical_fish_bucket[minecraft:tropical_fish/pattern="clayfish",minecraft:tropical_fish/base_color="orange",minecraft:tropical_fish/pattern_color="white",minecraft:custom_name="Nemo"]
+cmd item replace block 1 200 0 container.3 with minecraft:brain_coral
+swait 10
+wait 5 render
+scene the client sees Nemo and the coral | 0 200 0 fish tropical_fish_bucket=animal things block end Block{minecraft:brain_coral}
+scene the same from the other block | 1 200 0 fish tropical_fish_bucket=animal things block end
+tanks both sides have the same | 0 200 0 1 200 0
+cmd gamemode survival @p
+cmd item replace entity @p hotbar.0 with minecraft:axolotl_bucket[minecraft:axolotl/variant="blue",minecraft:bucket_entity_data={Age:-24000,Health:9.0f}]
+cmd item replace entity @p hotbar.1 with minecraft:dirt 7
+slot 1
+pose 0.5 200 2.6 180 36
+wait 5
+use
+swait 10
+check put in by hand, with its data | execute if data block 1 200 0 {Items:[{Slot:0b,id:"minecraft:axolotl_bucket",components:{"minecraft:axolotl/variant":"blue","minecraft:bucket_entity_data":{Age:-24000}}}]}
+wait 5 render
+scene the client sees it | 1 200 0 fish axolotl_bucket=animal tropical_fish_bucket=animal things block end
+slot 2
+wait 5
+use
+swait 10
+checkscreen dirt opens the window | AquariumScreen
+checkmenu with all slots | AquariumMenu slots 12 items 0:0=1xtropical_fish_bucket 1:0=1xaxolotl_bucket 7:3=1xbrain_coral
+samemenu and the same things in them for the client
+wait 5 render
+shot net_menu
+click 586 258
+swait 5
+samemenu the axolotl hangs on the cursor
+click 676 490
+swait 5
+check from there it goes to the hotbar, with its data | execute if items entity @p hotbar.5 minecraft:axolotl_bucket[minecraft:axolotl/variant="blue"]
+check and is no longer in the tank | execute unless data block 1 200 0 {Items:[{Slot:0b}]}
+samemenu the same for both
+wait 5 render
+scene the client does not see it any more | 1 200 0 fish tropical_fish_bucket=animal things block end
+shiftclick 676 490
+swait 5
+checkmenu Shift and a click put it back into the first free slot | slots 12 items 0:0=1xtropical_fish_bucket 1:0=1xaxolotl_bucket 7:3=1xbrain_coral
+samemenu as the client thought
+shiftclick 550 258
+shiftclick 586 300
+swait 5
+checkmenu and take things out | slots 12 items 1:0=1xaxolotl_bucket
+samemenu as the client thought, too
+shiftclick 532 490
+swait 5
+checkmenu dirt has no place | slots 12 items 1:0=1xaxolotl_bucket
+samemenu nothing is made up
+as Ann give 0 minecraft:salmon_bucket
+as Ann open 0 200 0
+as Ann click i0
+as Ann click 0
+swait 5
+samemenu what somebody else puts in is there for the client
+checkmenu beside the axolotl | slots 12 items 0:0=1xsalmon_bucket 1:0=1xaxolotl_bucket
+wait 5 render
+scene and swims there | 0 200 0 fish axolotl_bucket=animal salmon_bucket=animal things  end
+as Ann click 1
+swait 5
+samemenu and what somebody else takes out is gone
+click 586 258
+swait 5
+samemenu there is nothing left to take
+checkas she has it | Ann cursor 1xaxolotl_bucket own end
+as Ann close
+as Ann clear
+cmd setblock 1 200 0 minecraft:air destroy
+swait 10
+wait 3
+checkscreen the tank changes: the window closes | none
+cmd gamemode creative @p
+cmd clear @p
+
+cmd fill 10 200 4 17 203 5 raft:aquarium
+swait 10
+stock 10 200 4 17 203 5 3 3 28
+swait 10
+tanks 64 full tanks | 10 200 4 17 203 5
+cmd item replace entity @p weapon.mainhand with minecraft:dirt
+pose 12.5 200 8 180 10
+wait 5
+use
+swait 10
+checkscreen the window of all of them | AquariumScreen
+checkmenu with six slots for each | AquariumMenu slots 384
+samemenu 384 slots, all as they are
+esc
+wait 5
+cmd clear @p
+
+cmd setblock 30 200 0 raft:aquarium{Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1,components:{"minecraft:bucket_entity_data":{Health:"many",Brain:7,Passengers:[{id:"minecraft:nobody"}]}}},{Slot:1b,id:"nomod:bucket",count:1},{Slot:3b,id:"minecraft:sea_pickle",count:1,components:{"minecraft:block_state":{pickles:"4"}}}]}
+cmd setblock 34 200 0 raft:aquarium
+pose 32 200 4 180 25
+settle
+swait 10
+scene nonsense in a bucket does not matter | 30 200 0 fish cod_bucket=animal things block end Block{minecraft:sea_pickle}[pickles=4,waterlogged=true]
+tanks both sides have the same | 30 200 0 34 200 0
+reload
+swait 10
+wait 5 render
+tanks after joining again all is as it was: near | 30 200 0 34 200 0
+tanks and the 64 | 10 200 4 17 203 5
+scene the client sees it at once | 30 200 0 fish cod_bucket=animal things block end Block{minecraft:sea_pickle}[pickles=4,waterlogged=true]
+cmd tp @p 0.5 200 2.5 180 20
+settle
+wait 5 render
+scene and the salmon | 0 200 0 fish salmon_bucket=animal things  end
+hud off
+pose 13.5 200.5 12.5 180 5
+wait 12 render
+shot net_64
 hud on
 
 checks
