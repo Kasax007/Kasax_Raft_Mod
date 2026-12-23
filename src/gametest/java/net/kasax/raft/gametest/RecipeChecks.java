@@ -2,7 +2,13 @@ package net.kasax.raft.gametest;
 
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.commands.arguments.item.ItemParser;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -38,7 +44,7 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
-/** Checks of recipes, item tags and fishing for BcScript (commands craft, recipes, tagis and fishstat). */
+/** Checks of recipes, item tags, fishing and item pipes for BcScript (commands craft, recipes, tagis, fishstat, pipe). */
 final class RecipeChecks {
     /** What a check found, and whether that is what the script wanted. */
     record Result(boolean ok, String text) {
@@ -58,6 +64,18 @@ final class RecipeChecks {
             return new ItemParser(server.registryAccess()).parse(new StringReader(text)).createItemStack(1);
         } catch (CommandSyntaxException e) {
             throw new IllegalArgumentException(text + ": " + e.getMessage());
+        }
+    }
+
+    /** Moves items through Fabric's item storage of the block, from above; returns how many went, -1 without a storage. */
+    static long pipe(MinecraftServer server, boolean in, BlockPos pos, String item, int count) {
+        Storage<ItemVariant> storage = ItemStorage.SIDED.find(player(server).level(), pos, Direction.UP);
+        if (storage == null) return -1;
+        ItemVariant what = ItemVariant.of(stack(server, item));
+        try (Transaction transaction = Transaction.openOuter()) {
+            long moved = in ? storage.insert(what, count, transaction) : storage.extract(what, count, transaction);
+            transaction.commit();
+            return moved;
         }
     }
 

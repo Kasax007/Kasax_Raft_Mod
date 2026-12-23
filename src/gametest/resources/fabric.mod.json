@@ -6,7 +6,8 @@
   "environment": "client",
   "entrypoints": {
     "fabric-client-gametest": ["net.kasax.raft.gametest.BcScript"],
-    "client": ["net.kasax.raft.gametest.KeyFix"]
+    "main": ["net.kasax.raft.gametest.ForeignAnimals"],
+    "client": ["net.kasax.raft.gametest.KeyFix", "net.kasax.raft.gametest.ForeignAnimals"]
   },
   "depends": {"fabric-client-gametest-api-v1": "*", "raft": "*"},
   "mixins": ["raft-gametest.mixins.json"]

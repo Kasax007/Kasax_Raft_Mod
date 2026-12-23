@@ -1,0 +1,614 @@
+# The aquarium (3.4.17): tanks that touch join to one, animals in buckets, decorations, one window for the whole tank.
+# Pictures: look_* empty tanks (one on its own must look as before 3.4.17), fish_* with contents, menu_*, old_*, raft_*,
+# station_*.
+rd 5
+gui 2
+world aquarium
+cmd gamerule spawn_mobs false
+cmd forceload add -20 -20 90 30
+swaitfor 1200 fill -20 199 -20 90 199 30 minecraft:smooth_sandstone
+cmd tp @p 0.5 200 2.5 180 20
+settle
+fly off
+jpg off
+
+log 1: placed by hand they join, also without sneaking (the click does not open the first one)
+cmd item replace entity @p weapon.mainhand with raft:aquarium 64
+pose 0.5 200 2.5 180 39
+wait 5
+use
+swait 10
+check the first tank stands | execute if block 0 200 0 raft:aquarium[north=false,east=false,south=false,west=false,up=false,down=false,fish=false,decoration=false]
+cmd clear @p
+hud off
+pose 0.5 200 2.6 180 32
+wait 12 render
+shot look_1
+pose 0.5 200 25.5 180 3
+wait 6 render
+shot look_1_far
+hud on
+cmd item replace entity @p weapon.mainhand with raft:aquarium 64
+pose 3.5 200 0.5 90 24
+wait 5
+use
+swait 10
+check the second one joins the first | execute if block 1 200 0 raft:aquarium[north=false,east=false,south=false,west=true]
+check and the first one the second | execute if block 0 200 0 raft:aquarium[north=false,east=true,south=false,west=false]
+checkscreen no window opened while building | none
+cmd clear @p
+
+log 2: shapes
+cmd fill 12 200 0 13 200 1 raft:aquarium
+cmd fill 20 200 0 21 200 0 raft:aquarium
+cmd setblock 20 200 1 raft:aquarium
+cmd fill 28 200 0 28 202 0 raft:aquarium
+cmd fill 36 200 0 38 201 2 raft:aquarium
+swait 10
+check 2x2: north west | execute if block 12 200 0 raft:aquarium[north=false,east=true,south=true,west=false,north_east=false,south_east=false,south_west=false,north_west=false]
+check 2x2: south east | execute if block 13 200 1 raft:aquarium[north=true,east=false,south=false,west=true,north_east=false,south_east=false,south_west=false,north_west=false]
+check L: a post in the inner corner | execute if block 20 200 0 raft:aquarium[north=false,east=true,south=true,west=false,south_east=true]
+check 3 high: bottom | execute if block 28 200 0 raft:aquarium[up=true,down=false]
+check 3 high: middle | execute if block 28 201 0 raft:aquarium[up=true,down=true]
+check 3 high: top | execute if block 28 202 0 raft:aquarium[up=false,down=true]
+check 3x3x2: the middle one below | execute if block 37 200 1 raft:aquarium[north=true,east=true,south=true,west=true,up=true,down=false]
+check 3x3x2: the middle one above | execute if block 37 201 1 raft:aquarium[north=true,east=true,south=true,west=true,up=false,down=true]
+cmd setblock 21 200 1 raft:aquarium
+swait 5
+check the L filled up: no post any more | execute if block 20 200 0 raft:aquarium[east=true,south=true,south_east=false]
+cmd setblock 21 200 1 minecraft:air
+swait 5
+check and open again: the post is back | execute if block 20 200 0 raft:aquarium[east=true,south=true,south_east=true]
+hud off
+pose 1.0 200 3.4 180 28
+wait 10 render
+shot look_2
+pose 15.0 200.6 3.6 135 33
+wait 6 render
+shot look_4
+pose 22.8 200.6 3.0 135 38
+wait 6 render
+shot look_L
+pose 30.4 200.4 2.6 138 12
+wait 6 render
+shot look_3high
+pose 41.6 201.6 5.4 135 28
+wait 6 render
+shot look_18
+hud on
+
+log 3: put in by hand, in survival (tank at 0 200 0 with the one beside it)
+cmd gamemode survival @p
+cmd item replace entity @p hotbar.0 with minecraft:tropical_fish_bucket[minecraft:tropical_fish/pattern="clayfish",minecraft:tropical_fish/base_color="orange",minecraft:tropical_fish/pattern_color="white",minecraft:custom_name="Nemo"]
+cmd item replace entity @p hotbar.1 with minecraft:kelp 12
+cmd item replace entity @p hotbar.2 with minecraft:dirt 7
+cmd item replace entity @p hotbar.3 with minecraft:axolotl_bucket[minecraft:axolotl/variant="blue",minecraft:bucket_entity_data={Age:-24000,Health:9.0f}]
+slot 1
+pose 0.5 200 2.6 180 36
+wait 5
+use
+swait 10
+check the bucket is in the clicked tank with its data | execute if data block 0 200 0 {Items:[{Slot:0b,id:"minecraft:tropical_fish_bucket",count:1,components:{"minecraft:tropical_fish/pattern":"clayfish","minecraft:tropical_fish/base_color":"orange","minecraft:tropical_fish/pattern_color":"white","minecraft:custom_name":"Nemo"}}]}
+check and no longer in the hand | execute unless items entity @s weapon.mainhand *
+check both blocks know there are fish | execute if block 0 200 0 raft:aquarium[fish=true,decoration=false] if block 1 200 0 raft:aquarium[fish=true,decoration=false]
+slot 2
+wait 5
+use
+swait 10
+check one of twelve kelp is planted | execute if data block 0 200 0 {Items:[{Slot:3b,id:"minecraft:kelp",count:1}]}
+check eleven are left | execute if items entity @s hotbar.1 minecraft:kelp[count=11]
+use
+swait 10
+check the next one goes to the tank beside it, which has none | execute if data block 1 200 0 {Items:[{Slot:3b,id:"minecraft:kelp",count:1}]}
+check both blocks know there are plants | execute if block 0 200 0 raft:aquarium[fish=true,decoration=true] if block 1 200 0 raft:aquarium[fish=true,decoration=true]
+checkscreen no window yet | none
+slot 3
+wait 5
+use
+swait 10
+checkscreen dirt opens the window | AquariumScreen
+checkmenu with the slots of both tanks | AquariumMenu slots 12 items 0:0=1xtropical_fish_bucket 6:3=1xkelp 7:3=1xkelp
+check the dirt stays in the hand | execute if items entity @s weapon.mainhand minecraft:dirt[count=7]
+wait 5 render
+shot menu_2
+
+log 4: shift click, both ways (slots 0 to 5 are for animals, 6 to 11 for decorations, 39 is the first of the hotbar)
+quickmove 41
+checkmenu dirt has no place | slots 12 items 0:0=1xtropical_fish_bucket 6:3=1xkelp 7:3=1xkelp
+quickmove 42
+checkmenu the axolotl goes to the animals | slots 12 items 0:0=1xtropical_fish_bucket 1:0=1xaxolotl_bucket 6:3=1xkelp 7:3=1xkelp
+check with its age | execute if data block 1 200 0 {Items:[{Slot:0b,id:"minecraft:axolotl_bucket",components:{"minecraft:axolotl/variant":"blue","minecraft:bucket_entity_data":{Age:-24000}}}]}
+quickmove 40
+quickmove 40
+checkmenu one kelp per click | slots 12 items 0:0=1xtropical_fish_bucket 1:0=1xaxolotl_bucket 6:3=1xkelp 7:3=1xkelp 8:4=1xkelp 9:4=1xkelp
+check eight kelp are left | execute if items entity @s hotbar.1 minecraft:kelp[count=8]
+quickmove 0
+check Nemo comes back as he was | execute if items entity @s container.* minecraft:tropical_fish_bucket[minecraft:custom_name="Nemo"]
+check and is no longer in the tank | execute unless data block 0 200 0 {Items:[{Slot:0b}]}
+quickmove 6
+quickmove 7
+quickmove 8
+quickmove 9
+quickmove 1
+checkmenu the tank is empty | AquariumMenu slots 12 items
+swait 5
+check the painted ones are back | execute if block 0 200 0 raft:aquarium[fish=false,decoration=false] if block 1 200 0 raft:aquarium[fish=false,decoration=false]
+checkresult all kelp are back | 12 | execute if items entity @s container.* minecraft:kelp
+checkresult both buckets are back | 2 | execute if items entity @s container.* #raft:aquarium_fish
+esc
+wait 5
+
+log 5: real clicks, and the window closes when the tank changes
+cmd clear @p
+cmd setblock 6 200 0 raft:aquarium{Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1},{Slot:3b,id:"raft:seashell",count:1}]}
+cmd setblock 5 200 0 raft:aquarium
+swait 5
+pose 6.5 200 3.8 180 22
+wait 5
+use
+wait 8
+checkscreen open | AquariumScreen
+cmd item replace block 5 200 0 container.1 with minecraft:pufferfish_bucket
+swait 5
+checkscreen still open when something is put in | AquariumScreen
+checkmenu and the new one is there | slots 12 items 1:0=1xcod_bucket 2:1=1xpufferfish_bucket 7:3=1xseashell
+click 586 258
+wait 5
+check the cod is on the cursor | execute unless data block 6 200 0 {Items:[{Slot:0b}]}
+cmd setblock 5 200 0 minecraft:air destroy
+swait 10
+checkscreen the window closes when a block of the tank goes | none
+check the cod on the cursor is not lost | execute if items entity @s container.* minecraft:cod_bucket
+checkresult the pufferfish and the block dropped | 2 | execute positioned 5.5 200 0.5 if entity @e[type=item,distance=..6]
+check what lies in the other block stays | execute if data block 6 200 0 {Items:[{Slot:3b,id:"raft:seashell"}]}
+cmd kill @e[type=item]
+cmd clear @p
+wait 5
+use
+wait 8
+checkscreen open again | AquariumScreen
+checkmenu only six slots now | AquariumMenu slots 6 items 3:3=1xseashell
+cmd setblock 5 200 0 raft:aquarium
+swait 5
+checkscreen it closes when the tank grows, too | none
+cmd setblock 5 200 0 minecraft:air
+cmd setblock 6 200 0 minecraft:air
+cmd clear @p
+
+log 6: a full tank opens and lets no animal out
+cmd setblock 6 200 0 raft:aquarium{Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1},{Slot:1b,id:"minecraft:cod_bucket",count:1},{Slot:2b,id:"minecraft:cod_bucket",count:1}]}
+cmd item replace entity @p weapon.mainhand with minecraft:salmon_bucket
+swait 5
+use
+wait 8
+checkscreen full: the window opens | AquariumScreen
+check the bucket stays in the hand | execute if items entity @s weapon.mainhand minecraft:salmon_bucket
+check no salmon in the air | execute unless entity @e[type=salmon]
+esc
+wait 5
+cmd clear @p
+
+log 7: breaking one block of a 2x2 by hand drops the block and its own slots, the rest stays
+cmd data merge block 12 200 0 {Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1},{Slot:3b,id:"raft:pearl",count:1}]}
+cmd data merge block 13 200 1 {Items:[{Slot:0b,id:"minecraft:tadpole_bucket",count:1},{Slot:1b,id:"minecraft:salmon_bucket",count:1},{Slot:2b,id:"minecraft:pufferfish_bucket",count:1},{Slot:3b,id:"raft:seashell",count:1},{Slot:4b,id:"minecraft:tube_coral",count:1},{Slot:5b,id:"raft:gold_coin",count:1}]}
+pose 13.5 200 4.7 180 27
+swait 5
+hold attack 34
+swait 5
+check the block is gone | execute if block 13 200 1 minecraft:air
+checkresult one block and six things lie there | 7 | execute positioned 13.5 200 1.5 if entity @e[type=item,distance=..5]
+checkresult the block | 1 | execute positioned 13.5 200 1.5 if entity @e[type=item,distance=..5,nbt={Item:{id:"raft:aquarium",count:1}}]
+checkresult the salmon | 1 | execute positioned 13.5 200 1.5 if entity @e[type=item,distance=..5,nbt={Item:{id:"minecraft:salmon_bucket",count:1}}]
+checkresult the coral | 1 | execute positioned 13.5 200 1.5 if entity @e[type=item,distance=..5,nbt={Item:{id:"minecraft:tube_coral",count:1}}]
+check the cod and the pearl stay | execute if data block 12 200 0 {Items:[{Slot:0b,id:"minecraft:cod_bucket"},{Slot:3b,id:"raft:pearl"}]}
+check the others are an L now | execute if block 12 200 0 raft:aquarium[east=true,south=true,south_east=true,fish=true,decoration=true]
+cmd kill @e[type=item]
+cmd setblock 13 200 1 raft:aquarium
+swait 5
+checkresult the new block is empty | 0 | execute if items block 13 200 1 container.* *
+
+log 8: in creative the block does not drop, its contents do (like a chest); pick block
+cmd gamemode creative @p
+fly off
+cmd setblock 6 200 0 raft:aquarium{Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1},{Slot:3b,id:"raft:seashell",count:1}]} replace
+pose 6.5 200 3.7 180 27
+swait 5
+pick
+swait 5
+check pick block gives an empty aquarium | execute if items entity @s weapon.mainhand raft:aquarium unless items entity @s weapon.mainhand raft:aquarium[minecraft:container~{items:{contains:[{items:"minecraft:cod_bucket"}]}}]
+cmd clear @p
+pick data
+swait 5
+check with Ctrl one with everything in it | execute if items entity @s weapon.mainhand raft:aquarium[minecraft:container~{items:{contains:[{items:"minecraft:cod_bucket"},{items:"raft:seashell"}]}}]
+cmd setblock 7 200 0 minecraft:stone
+pose 9.7 200 0.5 90 27
+wait 5
+use
+swait 10
+check the copy has a copy of it | execute if data block 8 200 0 {Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1},{Slot:3b,id:"raft:seashell",count:1}]} if block 8 200 0 raft:aquarium[fish=true,decoration=true]
+cmd setblock 8 200 0 minecraft:air
+cmd setblock 7 200 0 minecraft:air
+cmd clear @p
+pose 6.5 200 3.7 180 27
+wait 5
+attack
+swait 10
+check the block is gone | execute if block 6 200 0 minecraft:air
+checkresult two things lie there | 2 | execute positioned 6.5 200 0.5 if entity @e[type=item,distance=..5]
+cmd kill @e[type=item]
+cmd item replace entity @p weapon.mainhand with raft:aquarium[minecraft:custom_name="Reef"]
+pose 6.5 200 2.5 180 39
+wait 5
+use
+swait 10
+check a tank named on an anvil keeps its name | execute if data block 6 200 0 {CustomName:"Reef"}
+cmd setblock 6 200 0 minecraft:air destroy
+swait 5
+checkresult and gives it back | 1 | execute if entity @e[type=item,nbt={Item:{id:"raft:aquarium",count:1,components:{"minecraft:custom_name":"Reef"}}}]
+cmd kill @e[type=item]
+cmd clear @p
+
+log 9: hoppers
+cmd setblock 0 200 10 raft:aquarium
+cmd setblock 0 201 10 minecraft:hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:dirt",count:1},{Slot:1b,id:"minecraft:cod_bucket",count:1},{Slot:2b,id:"minecraft:brain_coral",count:2},{Slot:3b,id:"minecraft:tadpole_bucket",count:1},{Slot:4b,id:"minecraft:kelp",count:5}]}
+swait 100
+check everything that fits is in | execute if data block 0 200 10 {Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1},{Slot:1b,id:"minecraft:tadpole_bucket",count:1},{Slot:3b,id:"minecraft:brain_coral",count:1},{Slot:4b,id:"minecraft:brain_coral",count:1},{Slot:5b,id:"minecraft:kelp",count:1}]}
+checkresult five things in the tank | 5 | execute if items block 0 200 10 container.* *
+checkresult four kelp wait in the hopper | 4 | execute if items block 0 201 10 container.* minecraft:kelp
+checkresult and the dirt | 1 | execute if items block 0 201 10 container.* minecraft:dirt
+cmd setblock 4 201 10 raft:aquarium{Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1},{Slot:2b,id:"minecraft:salmon_bucket",count:1},{Slot:5b,id:"raft:seashell",count:1}]}
+cmd setblock 4 200 10 minecraft:hopper[facing=down]
+swait 60
+checkresult a hopper below empties it | 3 | execute if items block 4 200 10 container.* *
+checkresult nothing is left | 0 | execute if items block 4 201 10 container.* *
+check and the painted ones are back | execute if block 4 201 10 raft:aquarium[fish=false,decoration=false]
+
+log 10: like the pipes of other mods (Fabric's item storage)
+cmd setblock 6 200 10 raft:aquarium
+pipe only animals and decorations go in | in 6 200 10 minecraft:dirt 5 0
+pipe one bucket per slot, three slots | in 6 200 10 minecraft:cod_bucket 5 3
+pipe one coral per slot, three slots | in 6 200 10 minecraft:tube_coral 64 3
+pipe full | in 6 200 10 minecraft:kelp 1 0
+pipe out again | out 6 200 10 minecraft:cod_bucket 5 3
+checkresult the corals are left | 3 | execute if items block 6 200 10 container.* *
+
+log 11: comparator (it shows the whole tank)
+cmd setblock 10 200 10 raft:aquarium
+cmd setblock 11 200 10 minecraft:comparator[facing=west]
+swait 5
+check empty: 0 | execute if data block 11 200 10 {OutputSignal:0}
+cmd item replace block 10 200 10 container.0 with minecraft:cod_bucket
+swait 5
+check 1 of 6: 3 | execute if data block 11 200 10 {OutputSignal:3}
+cmd item replace block 10 200 10 container.1 with minecraft:cod_bucket
+cmd item replace block 10 200 10 container.2 with minecraft:cod_bucket
+cmd item replace block 10 200 10 container.3 with minecraft:kelp
+cmd item replace block 10 200 10 container.4 with minecraft:kelp
+cmd item replace block 10 200 10 container.5 with minecraft:kelp
+swait 5
+check 6 of 6: 15 | execute if data block 11 200 10 {OutputSignal:15}
+cmd setblock 10 200 11 raft:aquarium
+swait 5
+check a second block, 6 of 12: 8 | execute if data block 11 200 10 {OutputSignal:8}
+cmd item replace block 10 200 11 container.0 with minecraft:cod_bucket
+swait 5
+check a fish in the other block, 7 of 12: 9 | execute if data block 11 200 10 {OutputSignal:9}
+cmd setblock 10 200 11 minecraft:air
+swait 5
+check the other block gone, 6 of 6: 15 | execute if data block 11 200 10 {OutputSignal:15}
+
+log 12: pistons, explosions, clone, setblock
+cmd kill @e[type=item]
+cmd setblock 16 200 10 raft:aquarium{Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1}]}
+cmd setblock 15 200 10 minecraft:piston[facing=east]
+cmd setblock 14 200 10 minecraft:redstone_block
+cmd setblock 18 200 10 minecraft:sticky_piston[facing=west]
+cmd setblock 19 200 10 minecraft:redstone_block
+swait 10
+check a piston does not push it | execute if block 15 200 10 minecraft:piston[extended=false] if block 18 200 10 minecraft:sticky_piston[extended=true]
+check and it stays | execute if data block 16 200 10 {Items:[{Slot:0b,id:"minecraft:cod_bucket"}]}
+cmd setblock 19 200 10 minecraft:air
+swait 10
+check nor does a sticky one pull it | execute if block 16 200 10 raft:aquarium if block 18 200 10 minecraft:sticky_piston[extended=false]
+cmd setblock 26 200 10 raft:aquarium{Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1},{Slot:1b,id:"minecraft:salmon_bucket",count:1},{Slot:3b,id:"raft:seashell",count:1},{Slot:4b,id:"raft:pearl",count:1}]}
+cmd setblock 27 200 10 raft:aquarium{Items:[{Slot:0b,id:"minecraft:tadpole_bucket",count:1},{Slot:3b,id:"raft:gold_coin",count:1},{Slot:5b,id:"minecraft:tube_coral",count:1}]}
+swait 5
+cmd summon minecraft:tnt 27.0 201 10.5 {fuse:1}
+swait 15
+check blown up | execute if block 26 200 10 minecraft:air if block 27 200 10 minecraft:air
+checkresult all seven things are there, once | 7 | execute positioned 27.0 200 10.5 if entity @e[type=item,distance=..12,nbt=!{Item:{id:"raft:aquarium"}},nbt=!{Item:{id:"minecraft:smooth_sandstone"}}]
+checkresult the salmon | 1 | execute positioned 27.0 200 10.5 if entity @e[type=item,distance=..12,nbt={Item:{id:"minecraft:salmon_bucket",count:1}}]
+cmd kill @e[type=item]
+cmd setblock 36 200 10 raft:aquarium{Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1},{Slot:3b,id:"raft:seashell",count:1}]}
+cmd setblock 37 200 10 raft:aquarium
+swait 5
+cmd clone 36 200 10 36 200 10 36 200 14 replace move
+swait 5
+check moved with its contents, on its own there | execute if data block 36 200 14 {Items:[{Slot:0b,id:"minecraft:cod_bucket"},{Slot:3b,id:"raft:seashell"}]} if block 36 200 14 raft:aquarium[east=false,fish=true,decoration=true]
+check nothing is left where it stood | execute if block 36 200 10 minecraft:air
+check the one beside it is empty and on its own | execute if block 37 200 10 raft:aquarium[west=false,fish=false,decoration=false]
+checkresult nothing lies around | 0 | execute positioned 36.5 200 12.5 if entity @e[type=item,distance=..8]
+cmd clone 36 200 14 36 200 14 36 200 16
+swait 5
+checkresult a copy has a copy | 2 | execute if items block 36 200 16 container.* *
+cmd setblock 36 200 16 minecraft:air destroy
+swait 5
+checkresult setblock destroy: the block and two things | 3 | execute positioned 36.5 200 16.5 if entity @e[type=item,distance=..3]
+cmd kill @e[type=item]
+cmd setblock 36 200 18 minecraft:chest{Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1}]}
+cmd setblock 36 200 18 minecraft:air
+cmd setblock 36 200 14 minecraft:air
+swait 5
+checkresult setblock replace: the same as for a chest, nothing | 0 | execute positioned 36.5 200 16.5 if entity @e[type=item,distance=..6]
+
+log 13: more than 64 blocks: the window shows the 64 with the fewest steps, always the same ones
+cmd fill 60 200 -14 69 200 -5 raft:aquarium
+cmd setblock 69 200 -5 raft:aquarium{Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1}]}
+cmd setblock 60 200 -14 raft:aquarium{Items:[{Slot:0b,id:"minecraft:salmon_bucket",count:1}]}
+swait 5
+cmd item replace entity @p weapon.mainhand with minecraft:dirt
+pose 69.5 200 -2.4 180 36
+wait 5
+use
+wait 8
+checkscreen open | AquariumScreen
+checkmenu 64 blocks, the clicked one is the last, the far corner is not there | AquariumMenu slots 384 items 63:0=1xcod_bucket
+wait 5 render
+shot menu_64
+esc
+wait 5
+check the far corner has its fish | execute if data block 60 200 -14 {Items:[{Slot:0b,id:"minecraft:salmon_bucket"}]}
+check a block in the middle shows real fish, too | execute if block 65 200 -10 raft:aquarium[fish=true]
+cmd clear @p
+
+log 14: tanks as an old world has them (no block knows of the others), also across the border between two chunks
+cmd setblock 62 200 6 raft:aquarium strict
+cmd setblock 63 200 6 raft:aquarium strict
+cmd setblock 64 200 6 raft:aquarium strict
+cmd setblock 63 200 7 raft:aquarium strict
+cmd setblock 64 200 7 raft:aquarium strict
+cmd setblock 63 201 7 raft:aquarium strict
+swait 20
+check they do not know of each other yet | execute if block 63 200 6 raft:aquarium[north=false,east=false,south=false,west=false,up=false,down=false]
+hud off
+pose 66.6 201.2 10.2 145 30
+wait 10 render
+shot old_before
+
+log 15: pictures with animals and decorations
+cmd fill 0 200 0 1 200 0 minecraft:air
+cmd setblock 0 200 0 raft:aquarium{Items:[{Slot:0b,id:"minecraft:tropical_fish_bucket",count:1,components:{"minecraft:tropical_fish/pattern":"clayfish","minecraft:tropical_fish/base_color":"orange","minecraft:tropical_fish/pattern_color":"white"}},{Slot:1b,id:"minecraft:tropical_fish_bucket",count:1,components:{"minecraft:tropical_fish/pattern":"flopper","minecraft:tropical_fish/base_color":"blue","minecraft:tropical_fish/pattern_color":"yellow"}},{Slot:3b,id:"minecraft:tube_coral",count:1},{Slot:4b,id:"minecraft:seagrass",count:1},{Slot:5b,id:"raft:starfish_orange",count:1}]}
+cmd data merge block 12 200 0 {Items:[{Slot:0b,id:"minecraft:axolotl_bucket",count:1,components:{"minecraft:axolotl/variant":"lucy"}},{Slot:1b,id:"minecraft:tadpole_bucket",count:1},{Slot:3b,id:"raft:treasure_chest",count:1},{Slot:4b,id:"minecraft:kelp",count:1}]}
+cmd data merge block 13 200 0 {Items:[{Slot:0b,id:"minecraft:pufferfish_bucket",count:1},{Slot:3b,id:"minecraft:fire_coral",count:1},{Slot:4b,id:"raft:gold_coin",count:1}]}
+cmd data merge block 12 200 1 {Items:[{Slot:0b,id:"minecraft:tropical_fish_bucket",count:1,components:{"minecraft:tropical_fish/pattern":"betty","minecraft:tropical_fish/base_color":"red","minecraft:tropical_fish/pattern_color":"white"}},{Slot:3b,id:"raft:glowing_starfish_pink",count:1},{Slot:4b,id:"minecraft:seagrass",count:1}]}
+cmd data merge block 13 200 1 {Items:[{Slot:0b,id:"minecraft:cod_bucket",count:1},{Slot:3b,id:"raft:conch_shell",count:1},{Slot:4b,id:"minecraft:sea_pickle",count:1}]}
+cmd data merge block 20 200 0 {Items:[{Slot:0b,id:"minecraft:salmon_bucket",count:1,components:{"minecraft:salmon/size":"large"}},{Slot:3b,id:"minecraft:brain_coral_block",count:1},{Slot:4b,id:"minecraft:kelp",count:1}]}
+cmd data merge block 21 200 0 {Items:[{Slot:0b,id:"minecraft:axolotl_bucket",count:1,components:{"minecraft:axolotl/variant":"gold"}},{Slot:3b,id:"raft:gold_coin_pile",count:1},{Slot:4b,id:"raft:sea_anemone_purple",count:1}]}
+cmd data merge block 20 200 1 {Items:[{Slot:0b,id:"minecraft:tropical_fish_bucket",count:1,components:{"minecraft:tropical_fish/pattern":"stripey","minecraft:tropical_fish/base_color":"yellow","minecraft:tropical_fish/pattern_color":"purple"}},{Slot:3b,id:"minecraft:horn_coral",count:1},{Slot:4b,id:"raft:seashell",count:1}]}
+cmd data merge block 28 202 0 {Items:[{Slot:0b,id:"minecraft:tropical_fish_bucket",count:1,components:{"minecraft:tropical_fish/pattern":"kob","minecraft:tropical_fish/base_color":"lime","minecraft:tropical_fish/pattern_color":"blue"}},{Slot:1b,id:"minecraft:salmon_bucket",count:1}]}
+cmd data merge block 28 200 0 {Items:[{Slot:0b,id:"minecraft:axolotl_bucket",count:1,components:{"minecraft:axolotl/variant":"cyan"}},{Slot:3b,id:"minecraft:kelp",count:1},{Slot:4b,id:"minecraft:bubble_coral",count:1},{Slot:5b,id:"raft:ship_anchor",count:1}]}
+cmd data merge block 36 200 0 {Items:[{Slot:0b,id:"minecraft:axolotl_bucket",count:1,components:{"minecraft:axolotl/variant":"blue"}},{Slot:1b,id:"minecraft:cod_bucket",count:1},{Slot:3b,id:"minecraft:kelp",count:1},{Slot:4b,id:"minecraft:tube_coral",count:1}]}
+cmd data merge block 38 200 0 {Items:[{Slot:0b,id:"minecraft:pufferfish_bucket",count:1},{Slot:1b,id:"minecraft:cod_bucket",count:1},{Slot:3b,id:"minecraft:kelp",count:1},{Slot:4b,id:"minecraft:horn_coral",count:1}]}
+cmd data merge block 37 200 1 {Items:[{Slot:0b,id:"minecraft:salmon_bucket",count:1},{Slot:1b,id:"minecraft:cod_bucket",count:1},{Slot:3b,id:"raft:treasure_chest",count:1},{Slot:4b,id:"raft:gold_coin_pile",count:1}]}
+cmd data merge block 36 200 2 {Items:[{Slot:0b,id:"minecraft:tropical_fish_bucket",count:1,components:{"minecraft:tropical_fish/pattern":"clayfish","minecraft:tropical_fish/base_color":"orange","minecraft:tropical_fish/pattern_color":"white"}},{Slot:1b,id:"minecraft:tropical_fish_bucket",count:1,components:{"minecraft:tropical_fish/pattern":"flopper","minecraft:tropical_fish/base_color":"blue","minecraft:tropical_fish/pattern_color":"yellow"}},{Slot:3b,id:"minecraft:fire_coral",count:1},{Slot:4b,id:"raft:glowing_starfish_blue",count:1}]}
+cmd data merge block 38 200 2 {Items:[{Slot:0b,id:"minecraft:tropical_fish_bucket",count:1,components:{"minecraft:tropical_fish/pattern":"dasher","minecraft:tropical_fish/base_color":"cyan","minecraft:tropical_fish/pattern_color":"pink"}},{Slot:1b,id:"minecraft:tropical_fish_bucket",count:1,components:{"minecraft:tropical_fish/pattern":"blockfish","minecraft:tropical_fish/base_color":"red","minecraft:tropical_fish/pattern_color":"white"}},{Slot:3b,id:"minecraft:brain_coral_block",count:1},{Slot:4b,id:"raft:conch_shell",count:1}]}
+cmd data merge block 37 201 1 {Items:[{Slot:0b,id:"minecraft:tropical_fish_bucket",count:1,components:{"minecraft:tropical_fish/pattern":"betty","minecraft:tropical_fish/base_color":"purple","minecraft:tropical_fish/pattern_color":"yellow"}},{Slot:1b,id:"minecraft:salmon_bucket",count:1,components:{"minecraft:salmon/size":"small"}}]}
+swait 10
+check real fish and plants everywhere in the big one | execute if block 36 201 2 raft:aquarium[fish=true,decoration=true] if block 38 200 1 raft:aquarium[fish=true,decoration=true]
+pose 0.5 200 2.6 180 32
+wait 12 render
+shot fish_1
+pose 15.0 200.6 3.6 135 33
+wait 6 render
+shot fish_4
+pose 22.8 200.6 3.0 135 38
+wait 6 render
+shot fish_L
+pose 30.4 200.4 2.6 138 12
+wait 6 render
+shot fish_3high
+pose 41.6 201.6 5.4 135 28
+wait 6 render
+shot fish_18
+pose 37.5 200 25.5 180 2
+wait 6 render
+shot fish_18_far
+cmd time set 18000
+pose 41.6 201.6 5.4 135 28
+wait 25 render
+shot fish_18_night
+pose 15.0 200.6 3.6 135 33
+wait 6 render
+shot fish_4_night
+pose 0.5 200 25.5 180 3
+wait 6 render
+shot fish_1_night_far
+cmd time set 6000
+hud on
+
+log 16: saved and loaded again
+cmd forceload remove all
+reload
+settle
+check the old tanks have joined by themselves | execute if block 63 200 6 raft:aquarium[north=false,east=true,south=true,west=true,up=false,down=false,south_west=true]
+check across the border of the chunks | execute if block 64 200 6 raft:aquarium[north=false,east=false,south=true,west=true]
+check the end of the row | execute if block 62 200 6 raft:aquarium[east=true,west=false]
+check the one on top | execute if block 63 201 7 raft:aquarium[down=true,up=false,north=false]
+check and the one below it | execute if block 63 200 7 raft:aquarium[up=true,north=true,east=true]
+check Nemo's tank has everything | execute if data block 0 200 0 {Items:[{Slot:0b,id:"minecraft:tropical_fish_bucket",components:{"minecraft:tropical_fish/pattern":"clayfish"}},{Slot:1b,id:"minecraft:tropical_fish_bucket"},{Slot:3b,id:"minecraft:tube_coral"},{Slot:4b,id:"minecraft:seagrass"},{Slot:5b,id:"raft:starfish_orange"}]}
+check the big one is as it was | execute if block 37 200 1 raft:aquarium[north=true,east=true,south=true,west=true,up=true,down=false,fish=true,decoration=true]
+checkresult with its four things in the middle | 4 | execute if items block 37 200 1 container.* *
+hud off
+pose 66.6 201.2 10.2 145 30
+wait 10 render
+shot old_after
+pose 41.6 201.6 5.4 135 28
+wait 10 render
+shot fish_18_reloaded
+hud on
+cmd item replace entity @p weapon.mainhand with minecraft:cod_bucket
+pose 63.5 200 9.4 180 30
+wait 5
+use
+swait 10
+check a fish goes into the old tank | execute if block 62 200 6 raft:aquarium[fish=true] if block 64 200 7 raft:aquarium[fish=true]
+
+log 17: a raft takes tanks along: away and back with everything in them (at sea only the blocks are drawn, with the painted fish)
+cmd clear @p
+cmd gamemode creative @p
+cmd forceload add 180 -10 220 30
+swaitfor 1200 fill 192 195 0 210 199 18 minecraft:smooth_sandstone
+cmd fill 193 196 1 209 199 17 minecraft:water
+cmd fill 198 199 6 204 199 12 raft:raft_foundation
+cmd setblock 201 200 11 raft:helm[facing=north]
+cmd tp @p 201.5 200 12.4 180 20
+settle
+fly off
+cmd setblock 200 200 7 raft:aquarium{Items:[{Slot:0b,id:"minecraft:axolotl_bucket",count:1,components:{"minecraft:axolotl/variant":"blue"}},{Slot:3b,id:"raft:seashell",count:1},{Slot:4b,id:"minecraft:kelp",count:1}]}
+cmd setblock 201 200 7 raft:aquarium{Items:[{Slot:1b,id:"minecraft:cod_bucket",count:1},{Slot:5b,id:"minecraft:tube_coral",count:1}]}
+cmd setblock 201 201 7 raft:aquarium
+swait 5
+cmd gamemode survival @p
+pose 201.5 200 12.7 180 38
+wait 10 render
+shot raft_before
+use
+swaitfor 400 execute if entity @e[type=raft:vessel]
+swait 20
+check at sea: the blocks are gone from here | execute if block 200 200 7 minecraft:air if block 201 200 7 minecraft:air if block 201 201 7 minecraft:air
+checkresult nothing fell out | 0 | execute positioned 201.5 200 9.5 if entity @e[type=item,distance=..20]
+wait 10 render
+shot raft_sea
+hold sneak 20
+swait 10
+check left the helm | execute unless entity @s[nbt={RootVehicle:{}}]
+pose 201.5 200 9.8 180 20
+wait 20 render
+shot raft_sea_near
+use
+swait 10
+wait 5
+checkscreen the window opens at sea, too | AquariumScreen
+checkmenu with everything | AquariumMenu slots 18 items 1:0=1xaxolotl_bucket 3:1=1xcod_bucket 10:3=1xseashell 13:4=1xkelp 15:5=1xtube_coral
+wait 3 render
+shot raft_sea_window
+esc
+wait 5
+cmd item replace entity @p weapon.mainhand with minecraft:pufferfish_bucket
+wait 5
+use
+swait 10
+check the pufferfish has gone in | execute unless items entity @s weapon.mainhand *
+cmd item replace entity @p weapon.mainhand with minecraft:salmon_bucket
+pose 201.5 200 9.8 180 62
+wait 5
+use
+swait 60
+wait 5 render
+shot raft_sea_deck
+check a bucket is not emptied onto the deck | execute if items entity @s weapon.mainhand minecraft:salmon_bucket
+checkresult nothing was washed away | 0 | execute positioned 201.5 200 9.5 if entity @e[type=item,distance=..20]
+cmd clear @p
+pose 201.5 200 12.7 180 38
+wait 5
+sneakuse
+swaitfor 400 execute if block 200 200 7 raft:aquarium
+swait 10
+check back: joined as before | execute if block 200 200 7 raft:aquarium[east=true,fish=true,decoration=true] if block 201 200 7 raft:aquarium[west=true,up=true,fish=true,decoration=true] if block 201 201 7 raft:aquarium[down=true,fish=true,decoration=true]
+check with everything in the first | execute if data block 200 200 7 {Items:[{Slot:0b,id:"minecraft:axolotl_bucket",components:{"minecraft:axolotl/variant":"blue"}},{Slot:3b,id:"raft:seashell"},{Slot:4b,id:"minecraft:kelp"}]}
+check and in the second | execute if data block 201 200 7 {Items:[{Slot:1b,id:"minecraft:cod_bucket"},{Slot:5b,id:"minecraft:tube_coral"}]}
+check and the pufferfish | execute if data block 201 201 7 {Items:[{Slot:0b,id:"minecraft:pufferfish_bucket"}]}
+check the helm is there | execute if block 201 200 11 raft:helm
+checkresult nothing fell out | 0 | execute positioned 201.5 200 9.5 if entity @e[type=item,distance=..20]
+wait 20 render
+shot raft_after
+
+log 18: the wall of tanks in the Helix Station (ten blocks side by side): one big tank now
+cmd gamemode creative @p
+cmd forceload add 96 96 160 160
+swaitfor 1200 execute if loaded 100 200 100 if loaded 159 200 159
+cmd tp @p 150.6 204 138.9 -152 5
+swaitfor 1200 place template raft:helix_station/station_0 100 200 100
+settle
+swait 20
+fly off
+check the wall is one big tank | execute if block 152 204 135 raft:aquarium[north=true,south=true,east=false,west=false,up=true,down=false] if block 152 205 135 raft:aquarium[north=true,south=true,up=false,down=true]
+check its ends | execute if block 152 204 133 raft:aquarium[north=false,south=true] if block 152 205 137 raft:aquarium[north=true,south=false]
+hud off
+pose 150.6 204 138.9 -152 4
+wait 30 render
+shot station_wall
+cmd item replace block 152 204 134 container.0 with minecraft:axolotl_bucket[minecraft:axolotl/variant="cyan"]
+cmd item replace block 152 205 136 container.0 with minecraft:tropical_fish_bucket[minecraft:tropical_fish/pattern="clayfish",minecraft:tropical_fish/base_color="orange",minecraft:tropical_fish/pattern_color="white"]
+cmd item replace block 152 205 136 container.1 with minecraft:tropical_fish_bucket[minecraft:tropical_fish/pattern="flopper",minecraft:tropical_fish/base_color="blue",minecraft:tropical_fish/pattern_color="yellow"]
+cmd item replace block 152 205 134 container.1 with minecraft:salmon_bucket
+cmd item replace block 152 205 133 container.1 with minecraft:pufferfish_bucket
+cmd item replace block 152 204 133 container.3 with minecraft:tube_coral
+cmd item replace block 152 204 133 container.4 with minecraft:kelp
+cmd item replace block 152 204 134 container.3 with raft:treasure_chest
+cmd item replace block 152 204 135 container.3 with minecraft:fire_coral
+cmd item replace block 152 204 135 container.4 with raft:conch_shell
+cmd item replace block 152 204 136 container.3 with minecraft:kelp
+cmd item replace block 152 204 136 container.4 with raft:glowing_starfish_pink
+cmd item replace block 152 204 137 container.3 with minecraft:brain_coral
+cmd item replace block 152 204 137 container.4 with raft:gold_coin_pile
+swait 10
+wait 90 render
+shot station_wall_fish
+wait 60 render
+shot station_wall_fish_2
+hud on
+
+log 19: animals of other mods (src/gametest/.../ForeignAnimals): a bucket, a bottle from the tag, two that cannot be drawn, one from lava
+cmd gamemode creative @p
+cmd forceload add 224 0 240 15
+swaitfor 1200 fill 224 199 0 240 199 15 minecraft:smooth_sandstone
+cmd fill 231 200 5 233 200 5 raft:aquarium
+cmd tp @p 232.5 200 8.2 180 27
+settle
+fly off
+pose 232.5 200 8.2 180 27
+cmd item replace entity @p weapon.mainhand with othermod:guppy_bucket
+wait 5
+use
+swait 5
+cmd item replace entity @p weapon.mainhand with othermod:jelly_bottle
+wait 5
+use
+swait 5
+cmd item replace entity @p weapon.mainhand with othermod:ghost_bucket
+wait 5
+use
+swait 5
+cmd item replace entity @p weapon.mainhand with othermod:snail
+wait 5
+use
+swait 5
+cmd item replace entity @p weapon.mainhand with othermod:flicker_bucket
+wait 5
+use
+swait 5
+check all five are in | execute if items block 232 200 5 container.0 othermod:guppy_bucket if items block 231 200 5 container.0 othermod:jelly_bottle if items block 233 200 5 container.0 othermod:ghost_bucket if items block 232 200 5 container.1 othermod:snail if items block 231 200 5 container.1 othermod:flicker_bucket
+cmd item replace entity @p weapon.mainhand with othermod:ember_bucket
+wait 5
+use
+swait 5
+wait 3
+checkscreen an animal from lava does not go in, the window opens | AquariumScreen
+checkmenu nothing came along | AquariumMenu slots 18 items 0:0=1xjelly_bottle 1:0=1xguppy_bucket 2:0=1xghost_bucket 3:1=1xflicker_bucket 4:1=1xsnail
+wait 3 render
+shot menu_foreign
+esc
+wait 5
+cmd clear @p
+hud off
+pose 232.5 200 8.0 180 25
+wait 40 render
+shot fish_19_foreign_a
+wait 40 render
+shot fish_19_foreign_b
+wait 40 render
+shot fish_19_foreign_c
+hud on
+
+checks

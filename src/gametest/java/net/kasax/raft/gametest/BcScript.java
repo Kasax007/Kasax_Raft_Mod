@@ -93,6 +93,7 @@ import java.util.function.Function;
  * key &lt;inventory|drop|swap&gt;  press that key once
  * click &lt;x&gt; &lt;y&gt;          left click at window pixel x y;  cursor &lt;x&gt; &lt;y&gt;  move the mouse there
  * sneakuse                hold sneak and press use (sneak-use an item or block)
+ * pick [data]             pick block (middle mouse button), with data like with Ctrl held (creative: with what is in it)
  * esc                     close the open screen
  * chat on|off             show or hide the chat;  arrow left|right|up|down  press an arrow key
  * slot &lt;1-9&gt;              select a hotbar slot
@@ -316,6 +317,51 @@ public class BcScript implements FabricClientGameTest {
         });
     }
 
+    /** Runs a server command as the player: its result, 0 when it fails. */
+    private int result(String command) {
+        return need().getServer().computeOnServer(server -> {
+            try {
+                var pl = server.getPlayerList().getPlayers().getFirst();
+                return server.getCommands().getDispatcher().execute(command,
+                        pl.createCommandSourceStack().withSuppressedOutput().withPermission(net.minecraft.server.permissions.LevelBasedPermissionSet.OWNER));
+            } catch (Exception e) {
+                LOG.info("[bctest] CHECK error {}: {}", command, e.getMessage());
+                return 0;
+            }
+        });
+    }
+
+    /** The player's open container menu (server side): menu and container class, the items. */
+    private String menuText() {
+        return need().getServer().computeOnServer(server -> {
+            var pl = server.getPlayerList().getPlayers().getFirst();
+            var m = pl.containerMenu;
+            StringBuilder sb = new StringBuilder(m.getClass().getSimpleName());
+            if (m instanceof net.minecraft.world.inventory.ChestMenu cm) {
+                var c = cm.getContainer();
+                sb.append(" container ").append(c.getClass().getName()).append(" items");
+                for (int i = 0; i < c.getContainerSize(); i++) {
+                    var st = c.getItem(i);
+                    if (!st.isEmpty()) sb.append(' ').append(st.getCount()).append('x').append(BuiltInRegistries.ITEM.getKey(st.getItem()).getPath());
+                }
+            } else {
+                // any other menu: its slots outside the player's inventory (menu slot index:container slot), the
+                // filled ones with their items
+                int own = 0;
+                StringBuilder items = new StringBuilder();
+                for (var slot : m.slots) {
+                    if (slot.container instanceof net.minecraft.world.entity.player.Inventory) continue;
+                    own++;
+                    var st = slot.getItem();
+                    if (!st.isEmpty()) items.append(' ').append(slot.index).append(':').append(slot.getContainerSlot()).append('=')
+                            .append(st.getCount()).append('x').append(BuiltInRegistries.ITEM.getKey(st.getItem()).getPath());
+                }
+                sb.append(" slots ").append(own).append(" items").append(items);
+            }
+            return sb.toString();
+        });
+    }
+
     // ------------------------------------------------------------------ commands
 
     private void exec(String line) {
@@ -343,6 +389,15 @@ public class BcScript implements FabricClientGameTest {
                 if (!Files.isDirectory(dir)) throw new IllegalStateException("no saved world " + dir);
                 sp = new TestWorldSaveImpl(ctx, dir).open();
                 LOG.info("[bctest] WORLD {} opened", arg);
+                settle(40);
+            }
+            case "reload" -> {
+                // closes the world (it is saved) and opens it again
+                Path dir = need().getWorldSave().getSaveDirectory();
+                sp.close();
+                sp = null;
+                sp = new TestWorldSaveImpl(ctx, dir).open();
+                LOG.info("[bctest] WORLD {} reloaded", dir.getFileName());
                 settle(40);
             }
             case "keep" -> keep = arg;
@@ -506,7 +561,21 @@ public class BcScript implements FabricClientGameTest {
                 ctx.waitTicks(3);
                 ctx.getInput().releaseKey(o -> o.keyShift);
             }
-            case "esc" -> ctx.setScreen(() -> null);
+            case "pick" -> {
+                if (arg.equals("data")) ctx.getInput().holdControl();
+                ctx.waitTick();
+                ctx.getInput().pressKey(o -> o.keyPickItem);
+                ctx.waitTick();
+                if (arg.equals("data")) ctx.getInput().releaseControl();
+            }
+            // like the key: the server is told when the window of a container closes
+            case "esc" -> {
+                if (ctx.computeOnClient(mc -> mc.gui.screen() instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>)) {
+                    ctx.runOnClient(mc -> mc.player.closeContainer());
+                } else {
+                    ctx.setScreen(() -> null);
+                }
+            }
             case "tab" -> {
                 try {
                     openTab(arg);
@@ -528,19 +597,16 @@ public class BcScript implements FabricClientGameTest {
                 // check <label> | <command>: run a server command as the player; logs CHECK PASS when it succeeds
                 // (result > 0), CHECK FAIL otherwise. "checks" logs the totals.
                 String[] a = arg.split("\\s*\\|\\s*", 2);
-                String command = a.length > 1 ? a[1] : a[0];
-                int result = need().getServer().computeOnServer(server -> {
-                    try {
-                        var pl = server.getPlayerList().getPlayers().getFirst();
-                        return server.getCommands().getDispatcher().execute(command,
-                                pl.createCommandSourceStack().withSuppressedOutput().withPermission(net.minecraft.server.permissions.LevelBasedPermissionSet.OWNER));
-                    } catch (Exception e) {
-                        LOG.info("[bctest] CHECK error {}: {}", command, e.getMessage());
-                        return 0;
-                    }
-                });
+                int result = result(a.length > 1 ? a[1] : a[0]);
                 if (result > 0) checksPassed++; else checksFailed++;
                 LOG.info("[bctest] CHECK {} {} ({})", result > 0 ? "PASS" : "FAIL", a[0], result);
+            }
+            case "checkresult" -> {
+                // checkresult <label> | <number> | <command>: CHECK PASS when the command gives exactly that result, e.g.
+                // "execute if entity @e[type=item]" the number of dropped stacks (0 also when it fails)
+                String[] a = arg.split("\\s*\\|\\s*", 3);
+                int got = result(a[2]);
+                count(got == Integer.parseInt(a[1]), a[0], got + " (wanted " + a[1] + ")");
             }
             case "checktip" -> {
                 // checktip <label> | <text>: CHECK PASS when the tooltip of the item in the player's main hand contains
@@ -614,6 +680,16 @@ public class BcScript implements FabricClientGameTest {
                 var r = f.result(java.util.Arrays.copyOfRange(v, 1, 5));
                 count(r.ok(), a[0], r.text());
                 ctx.waitTicks(20);
+            }
+            case "pipe" -> {
+                // pipe <label> | <in|out> <x> <y> <z> <item> <count> <wanted>: tries to move that many of the item into or out
+                // of the block from above through Fabric's item storage, as the pipes of other mods do it
+                String[] a = arg.split("\\s*\\|\\s*", 2);
+                String[] t = a[1].split("\\s+");
+                BlockPos at = new BlockPos(Integer.parseInt(t[1]), Integer.parseInt(t[2]), Integer.parseInt(t[3]));
+                long moved = need().getServer().computeOnServer(server ->
+                        RecipeChecks.pipe(server, t[0].equals("in"), at, t[4], Integer.parseInt(t[5])));
+                count(moved == Integer.parseInt(t[6]), a[0], moved + " (wanted " + t[6] + ")");
             }
             case "tooltip" -> LOG.info("[bctest] TOOLTIP {}", ctx.computeOnClient(BcScript::mainHandTooltip));
             case "checks" -> LOG.info("[bctest] CHECKS passed {} failed {}", checksPassed, checksFailed);
@@ -1184,36 +1260,18 @@ public class BcScript implements FabricClientGameTest {
                 double[] v = nums(a[1]);
                 count(v[0] >= v[1] && v[0] <= v[2], a[0], f2(v[0]) + " (wanted " + f2(v[1]) + " to " + f2(v[2]) + ")");
             }
-            case "menu" -> {
-                // menu: log the player's open container menu (server side): menu and container class, the items
-                String res = need().getServer().computeOnServer(server -> {
-                    var pl = server.getPlayerList().getPlayers().getFirst();
-                    var m = pl.containerMenu;
-                    StringBuilder sb = new StringBuilder(m.getClass().getSimpleName());
-                    if (m instanceof net.minecraft.world.inventory.ChestMenu cm) {
-                        var c = cm.getContainer();
-                        sb.append(" container ").append(c.getClass().getName()).append(" items");
-                        for (int i = 0; i < c.getContainerSize(); i++) {
-                            var st = c.getItem(i);
-                            if (!st.isEmpty()) sb.append(' ').append(st.getCount()).append('x').append(BuiltInRegistries.ITEM.getKey(st.getItem()).getPath());
-                        }
-                    } else {
-                        // any other menu: its slots outside the player's inventory (menu slot index:container slot), the
-                        // filled ones with their items
-                        int own = 0;
-                        StringBuilder items = new StringBuilder();
-                        for (var slot : m.slots) {
-                            if (slot.container instanceof net.minecraft.world.entity.player.Inventory) continue;
-                            own++;
-                            var st = slot.getItem();
-                            if (!st.isEmpty()) items.append(' ').append(slot.index).append(':').append(slot.getContainerSlot()).append('=')
-                                    .append(st.getCount()).append('x').append(BuiltInRegistries.ITEM.getKey(st.getItem()).getPath());
-                        }
-                        sb.append(" slots ").append(own).append(" items").append(items);
-                    }
-                    return sb.toString();
-                });
-                LOG.info("[bctest] MENU {}", res);
+            case "menu" -> LOG.info("[bctest] MENU {}", menuText());
+            case "checkmenu" -> {
+                // checkmenu <label> | <text>: CHECK PASS when the line of the menu command contains the text
+                String[] a = arg.split("\\s*\\|\\s*", 2);
+                String menu = menuText();
+                count(menu.contains(a[1]), a[0], menu);
+            }
+            case "checkscreen" -> {
+                // checkscreen <label> | <class>: CHECK PASS when the client shows a screen of that class ("none": no screen)
+                String[] a = arg.split("\\s*\\|\\s*", 2);
+                String screen = ctx.computeOnClient(mc -> mc.gui.screen() == null ? "none" : mc.gui.screen().getClass().getSimpleName());
+                count(screen.equals(a[1]), a[0], screen);
             }
             case "quickmove" -> {
                 // quickmove <menu slot>: shift-click that slot of the player's open menu, on the server as the game does
