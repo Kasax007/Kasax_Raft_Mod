@@ -53,6 +53,8 @@ Script commands (one per line, `#` comments):
 | `checkas <label> \| <name> <text>` | passes when the line of that player contains the text (`slots 12 items 0:0=1xcod_bucket cursor nothing own end`, or `no window own ...`) |
 | `fuzz <label> \| <seed> <ticks> <actions per tick> x y z` | random actions of two players, hoppers and pipes on the aquariums of 5x3x5 blocks there; every item has a number, after every action all are counted: passes when none was lost or doubled |
 | `tanks <label> \| x0 y0 z0 x1 y1 z1 [server]` | passes when every aquarium in the box fits its neighbours and contents (worked out a second time, on its own) and the client has the same; `server`: too far away for the client |
+| `light <label> \| x0 y0 z0 x1 y1 z1 [ticks]` | passes when the light in the box is what the blocks there make of it (worked out a second time) and the client has the same, after that many ticks at the latest (100); places inside of solid blocks, where the client is wrong, are only counted |
+| `relight` | sends the light of all chunks around to the client anew; needed after `fill` in chunks that have only just been loaded, the game gets the light wrong there (with any block) |
 | `scene <label> \| x y z <text>` | passes when the line of what is drawn in that aquarium contains the text (`fish cod_bucket=animal things block item end`, then the states of those blocks) |
 | `catalog <fish\|decoration> x y z <per row>` | single aquariums with everything that goes in, three things in each (`CATALOG` lines) |
 | `stock x0 y0 z0 x1 y1 z1 <animals> <things> [seed]` | so many animals and decorations, drawn by lot, into every aquarium of the box |

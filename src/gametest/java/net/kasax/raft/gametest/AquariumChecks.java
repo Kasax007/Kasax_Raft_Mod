@@ -24,6 +24,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundLightUpdatePacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -41,6 +42,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HopperBlock;
@@ -49,9 +51,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.lighting.LightEngine;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.Shapes;
 
 import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
@@ -69,9 +73,9 @@ import java.util.TreeMap;
 import java.util.UUID;
 
 /**
- * Checks of the aquarium for BcScript (commands as, checkas, fuzz, tanks, scene, catalog, drawcost): other players with
- * a window of their own, a storm of random actions during which nothing may be lost or doubled, and a second opinion on
- * how the blocks of a tank have to look.
+ * Checks of the aquarium for BcScript (commands as, checkas, fuzz, tanks, light, scene, catalog, drawcost): other players
+ * with a window of their own, a storm of random actions during which nothing may be lost or doubled, and a second opinion
+ * on how the blocks of a tank have to look and how bright it has to be around them.
  */
 final class AquariumChecks {
     /** Other players by name. The fake players of the API are forgotten when nobody else holds on to them. */
@@ -361,6 +365,105 @@ final class AquariumChecks {
 
     static String some(List<String> list) {
         return list.size() <= 4 ? list.toString() : list.subList(0, 4) + " and " + (list.size() - 4) + " more";
+    }
+
+    // ------------------------------------------------------------------------------------------------- light
+    /** Sends the light of all chunks around the player to the client anew; returns how many chunks that are. */
+    static int relight(MinecraftServer server) {
+        ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+        ServerLevel level = (ServerLevel) player.level();
+        int[] chunks = {0};
+        player.getChunkTrackingView().forEach(at -> {
+            if (level.getChunkSource().getChunkNow(at.x(), at.z()) == null) return;
+            player.connection.send(new ClientboundLightUpdatePacket(at, level.getLightEngine(), null, null));
+            chunks[0]++;
+        });
+        return chunks[0];
+    }
+
+    /**
+     * The light of the server in a box, compared with what the rules of the game make of the blocks there (worked out here a
+     * second time) and with what the client has. The outermost layer of the box is only used as what lies around.
+     */
+    record Light(BoundingBox box, byte[] sky, byte[] block, List<String> wrong) {
+        static Light of(MinecraftServer server, BoundingBox box) {
+            ServerLevel level = level(server);
+            int places = box.getXSpan() * box.getYSpan() * box.getZSpan();
+            Light light = new Light(box, new byte[places], new byte[places], new ArrayList<>());
+            for (BlockPos pos : light.all()) {
+                light.sky[light.index(pos)] = (byte) level.getBrightness(LightLayer.SKY, pos);
+                light.block[light.index(pos)] = (byte) level.getBrightness(LightLayer.BLOCK, pos);
+            }
+            for (BlockPos pos : BlockPos.betweenClosed(box.minX() + 1, box.minY() + 1, box.minZ() + 1, box.maxX() - 1, box.maxY() - 1, box.maxZ() - 1)) {
+                BlockState state = level.getBlockState(pos);
+                light.check(level, pos, state, "sky", light.sky, underTheSky(level, pos) ? 15 : 0);
+                light.check(level, pos, state, "block", light.block, state.getLightEmission());
+            }
+            return light;
+        }
+
+        private Iterable<BlockPos> all() {
+            return BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ());
+        }
+
+        private int index(BlockPos pos) {
+            return ((pos.getY() - box.minY()) * box.getZSpan() + pos.getZ() - box.minZ()) * box.getXSpan() + pos.getX() - box.minX();
+        }
+
+        /** Every place is as bright as it shines itself, or as the brightest one beside it less what is lost on the way in. */
+        private void check(ServerLevel level, BlockPos pos, BlockState state, String kind, byte[] light, int own) {
+            int right = own;
+            for (Direction direction : Direction.values()) {
+                BlockPos beside = pos.relative(direction);
+                if (!covered(level.getBlockState(beside), state, direction.getOpposite())) {
+                    right = Math.max(right, light[index(beside)] - Math.max(1, state.getLightDampening()));
+                }
+            }
+            int is = light[index(pos)];
+            if (is != right) wrong.add("server " + kind + " " + pos.toShortString() + " is " + is + ", not " + right);
+        }
+
+        /** Whether nothing gets through between two blocks, on the way from the first to the second. */
+        private static boolean covered(BlockState from, BlockState to, Direction way) {
+            return Shapes.faceShapeOccludes(LightEngine.getOcclusionShape(from, way), LightEngine.getOcclusionShape(to, way.getOpposite()));
+        }
+
+        private static boolean underTheSky(ServerLevel level, BlockPos pos) {
+            BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos(pos.getX(), level.getMaxY(), pos.getZ());
+            BlockState above = Blocks.AIR.defaultBlockState();
+            for (; at.getY() >= pos.getY(); at.move(Direction.DOWN)) {
+                BlockState state = level.getBlockState(at);
+                if (state.getLightDampening() != 0 || covered(above, state, Direction.DOWN)) return false;
+                above = state;
+            }
+            return true;
+        }
+
+        /**
+         * What is wrong, first on the server and then on the client there; one line for every chunk of the client. Places inside
+         * of solid blocks are only counted (hidden): nobody looks in there.
+         */
+        List<String> compare(Level client, int[] hidden) {
+            List<String> found = new ArrayList<>(wrong);
+            Map<String, String> chunks = new TreeMap<>();
+            Map<String, Integer> times = new HashMap<>();
+            hidden[0] = 0;
+            for (BlockPos pos : all()) {
+                int sky = client.getBrightness(LightLayer.SKY, pos);
+                int block = client.getBrightness(LightLayer.BLOCK, pos);
+                int i = index(pos);
+                if (sky == this.sky[i] && block == this.block[i]) continue;
+                if (client.getBlockState(pos).isSolidRender()) {
+                    hidden[0]++;
+                    continue;
+                }
+                String chunk = (pos.getX() >> 4) + " " + (pos.getZ() >> 4);
+                times.merge(chunk, 1, Integer::sum);
+                chunks.putIfAbsent(chunk, pos.toShortString() + " is sky " + sky + " block " + block + ", not " + this.sky[i] + " and " + this.block[i]);
+            }
+            chunks.forEach((chunk, first) -> found.add("client chunk " + chunk + " in " + times.get(chunk) + " places, " + first));
+            return found;
+        }
     }
 
     // ------------------------------------------------------------------------------------------------- what is drawn

@@ -805,6 +805,34 @@ public class BcScript implements FabricClientGameTest {
                 if (both) wrong.addAll(ctx.computeOnClient(mc -> AquariumChecks.differences(mc.level, tanks)));
                 count(wrong.isEmpty() && !tanks.isEmpty(), a[0], tanks.size() + " tanks, wrong: " + AquariumChecks.some(wrong));
             }
+            case "light" -> {
+                // light <label> | x0 y0 z0 x1 y1 z1 [most ticks]: CHECK PASS when the light in that box is as the rules of the game say
+                // and the client has the same, at the latest after that many ticks (100)
+                String[] a = arg.split("\\s*\\|\\s*", 2);
+                double[] v = nums(a[1]);
+                BoundingBox box = BoundingBox.fromCorners(BlockPos.containing(v[0], v[1], v[2]), BlockPos.containing(v[3], v[4], v[5]));
+                int most = v.length > 6 ? (int) v[6] : 100, took = 0;
+                List<String> wrong, before = List.of();
+                int[] hidden = {0};
+                while (true) {
+                    AquariumChecks.Light light = need().getServer().computeOnServer(server -> AquariumChecks.Light.of(server, box));
+                    wrong = ctx.computeOnClient(mc -> light.compare(mc.level, hidden));
+                    if (wrong.isEmpty() || took >= most) break;
+                    before = wrong;
+                    exec("wait 5");
+                    took += 5;
+                }
+                count(wrong.isEmpty(), a[0], "after " + took + " ticks, wrong: " + AquariumChecks.some(wrong)
+                        + (wrong.isEmpty() && took > 0 ? " and before: " + AquariumChecks.some(before) : "")
+                        + (hidden[0] > 0 ? ", unseen inside of blocks: " + hidden[0] : ""));
+            }
+            case "relight" -> {
+                // relight: the client gets the light of all chunks around it anew. (The game gets it wrong there when a command puts
+                // blocks into chunks that have only just been loaded, whole chunks can lie in the dark then.)
+                int n = need().getServer().computeOnServer(AquariumChecks::relight);
+                exec("wait 20");
+                LOG.info("[bctest] RELIGHT {} chunks", n);
+            }
             case "scene" -> {
                 // scene <label> | x y z <text>: CHECK PASS when the line of what is drawn in the aquarium there contains the text
                 String[] a = arg.split("\\s*\\|\\s*", 2);
