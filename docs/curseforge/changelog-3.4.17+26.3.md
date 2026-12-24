@@ -15,6 +15,6 @@ The Aquarium is a real one now. Bring your own fish.
 
 For pack makers: the item tags `raft:aquarium_fish` and `raft:aquarium_decorations` say what goes in.
 
-On a server, everyone needs this version, because the Aquarium has changed.
+On a server with this version everyone needs it, because the Aquarium has changed. The other way round works: on a server that still has 3.4.16 you see the Aquarium the way it was there.
 
 Worlds from 3.4 load as they are.
