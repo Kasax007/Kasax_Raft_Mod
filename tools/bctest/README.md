@@ -93,3 +93,5 @@ Errors from the mod (exceptions, missing models/textures) are in `latest.log`; `
 Without the game: `python3 tools/bctest/aquarium_faces.py [heaps] [seed]` puts the parts of the aquarium's model together
 for random heaps of tanks and looks for faces that would flicker and for holes. Run it after every change to
 `tools/content/decor/aquarium.py`.
+`tools/bctest/AquariumSwimCheck.java` (how to start it stands in the file) follows animals of all sizes through random
+tanks and looks whether they ever leave the water. Run it after every change to `SwimPath`, `TankSpace` or `Swimmer`.
